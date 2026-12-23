@@ -8,9 +8,12 @@ MAXIMO = 20      # por secção
 PESQUISAS = {    # a ordem conta: uma notícia repetida fica na primeira secção que a encontrar
     "Festivais": '"festival de cinema" (Portugal OR Lisboa OR Porto)',
     "Séries": '"série portuguesa" OR "séries portuguesas"',
-    "Televisão": '(RTP OR SIC OR TVI) (audiovisual OR ficção OR documentário)',
+    "Televisão": '"televisão portuguesa" OR "audiovisual português" OR "ficção nacional" OR "documentário da RTP"',
     "Cinema": '"cinema português" OR "filme português"',
 }
+
+# fontes sobretudo de mexericos sobre celebridades
+EXCLUIR = {"TVI", "Notícias de hoje - IOL", "Notícias de hoje", "Dioguinho", "rumores.pt"}
 
 def chave(titulo):
     return " ".join(titulo.casefold().split())
@@ -35,7 +38,7 @@ def juntar(antigas, novas, hoje):
     limite = (hoje - dt.timedelta(days=DIAS)).isoformat()
     unicas = {}
     for n in antigas + novas:  # as antigas primeiro: não mudam de secção nem de data
-        if n["sortDate"] >= limite:
+        if n["sortDate"] >= limite and n.get("source") not in EXCLUIR:
             unicas.setdefault(chave(n["title"]), n)
     contagem, lista = {}, []
     for n in sorted(unicas.values(), key=lambda n: n["sortDate"], reverse=True):
