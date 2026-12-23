@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
       - run: python atualizar.py
       - name: Guardar e publicar
+
         run: |
           git diff --quiet noticias.json && exit 0
           git config user.name "github-actions[bot]"
