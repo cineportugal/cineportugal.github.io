@@ -6,7 +6,8 @@ from email.utils import parsedate_to_datetime
 FICHEIRO = "noticias.json"
 EXCLUIDAS = "excluidas.txt"  # endereços de notícias retiradas, um por linha: não voltam a entrar
 DIAS = 60        # notícias mais antigas do que isto saem do site
-MAXIMO = 20      # por secção
+MAXIMO = 40      # por secção
+PAGINAS = 4      # páginas de cada feed: quem não as tem repete a primeira ou dá erro, e fica por aí
 MODELO = "claude-opus-5-6"
 CONTEXTOS = 15   # máximo de textos novos por execução, para limitar o custo
 RESUMO = 420     # máximo de letras copiadas de cada artigo: é um excerto, o artigo lê-se na fonte
@@ -250,19 +251,24 @@ if __name__ == "__main__":
     conhecidas = {n.get("url") for n in antigas} | excluidas
     novas, falhas = [], 0
     for fonte, url in FEEDS.items():
-        try:
-            for n in ler(abrir(url), fonte):
+        for pagina in range(1, PAGINAS + 1):
+            try:
+                itens = list(ler(abrir(url if pagina == 1 else f"{url}?paged={pagina}"), fonte))
+            except Exception as e:
+                if pagina == 1:  # as seguintes podem não existir
+                    falhas += 1
+                    print(f"::warning::{fonte}: falhou ({e})")
+                break
+            for n in itens:
                 if n["url"] in conhecidas or not n["url"].startswith("https://"):
                     continue
+                conhecidas.add(n["url"])  # o mesmo artigo pode vir em duas páginas
                 if relevante(n["title"], " ".join(n["resumo"])):
                     if fonte not in SEM_PAGINA:
                         completar(n)
                     if not n["img"].startswith("https://"):
                         n["img"] = ""
                     novas.append(n)
-        except Exception as e:
-            falhas += 1
-            print(f"::warning::{fonte}: falhou ({e})")
     if falhas == len(FEEDS):  # nada recolhido: mantém o que existe e assinala o erro
         sys.exit("Nenhum site respondeu.")
     lista = juntar(antigas, novas, dt.date.today())
