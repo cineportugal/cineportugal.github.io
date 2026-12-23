@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency: noticias
 
@@ -21,13 +20,10 @@ jobs:
           python-version: "3.12"
       - run: python atualizar.py
       - name: Guardar e publicar
-        env:
-          GH_TOKEN: ${{ github.token }}
+
         run: |
           git diff --quiet noticias.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Atualizar notícias" noticias.json
           git push
-          # um push feito pelo Actions não reconstrói o GitHub Pages sozinho
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
