@@ -2330,7 +2330,7 @@ function renderHome() {
   const sorted = [...ALL_ARTICLES].sort((a, b) => (b.sortDate || "").localeCompare(a.sortDate || ""));
   // destaque: a notícia com imagem mais recente; se tiver mais de 14 dias, a mais recente de todas
   const recente = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-  const lead = sorted.find(a => a.img && a.sortDate >= recente) || sorted[0];
+  const lead = sorted.find(a => !a.auto && a.img && a.sortDate >= recente) || sorted[0];
   const rail = sorted.filter(a => a.id !== lead.id).slice(0, 4);
 
   document.getElementById("homeHero").innerHTML = `
@@ -3839,6 +3839,12 @@ document.addEventListener("DOMContentLoaded", () => {
         date: new Date(n.sortDate).toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" }), sortDate: n.sortDate,
         section: n.section || "Cinema", category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português", ptSub: "", readTime: "1 min", fig: "A", img: "", wikiFile: "", imgCredit: "",
         sourcePoints: [n.title], analysis: "Lê a notícia completa em " + n.source + ".", auto: true }));
+      // o Google Notícias não envia imagens: empresta uma do arquivo, sempre a mesma para cada notícia
+      const fotos = BASE_ARTICLES.filter(a => a.img);
+      items.forEach(n => {
+        const f = fotos[parseInt(n.id.slice(-6), 16) % fotos.length];
+        if (f) Object.assign(n, { img: f.img, wikiFile: f.wikiFile, imgCredit: "Imagem ilustrativa · " + f.imgCredit });
+      });
       const limit = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
       const own = BASE_ARTICLES.filter(a => items.length < 12 || a.sortDate >= limit);
       ALL_ARTICLES = [...own, ...items];
