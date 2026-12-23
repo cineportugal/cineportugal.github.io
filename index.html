@@ -968,12 +968,6 @@ footer { border-top: 6px solid var(--vermelho); padding-block: 30px 44px; font-s
   55% { filter: grayscale(.2) blur(3px) brightness(1.08) saturate(1.4); transform: scale(1.035); }
   to { filter: grayscale(0) blur(0px) brightness(1) saturate(1); transform: scale(1); }
 }
-.brilho::before {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, .36) 50%, transparent 68%); transform: translateX(-101%);
-  animation: brilho 1.5s cubic-bezier(.4, 0, .2, 1) calc(var(--atraso, 0ms) + .4s) forwards;
-}
-@keyframes brilho { to { transform: translateX(101%); } }
 
 body.modal-open { overflow: hidden; }
 .modal-backdrop {
@@ -3558,7 +3552,6 @@ function rebuildLoupeClone() {
   clone.classList.remove("loupe-active");
   clone.querySelector(".masthead")?.classList.remove("colado");
   clone.querySelectorAll("img.veu, img.luz").forEach(img => { img.classList.remove("veu", "luz"); img.classList.add("luz-feita"); });
-  clone.querySelectorAll(".brilho").forEach(el => el.classList.remove("brilho"));
   clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
   clone.querySelectorAll("a, button, input").forEach(el => el.setAttribute("tabindex", "-1"));
   clone.querySelectorAll(".reveal").forEach(el => {
@@ -3907,14 +3900,9 @@ function initScrollDynamics() {
 function initRevelarFotos() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const revelar = (img, ordem) => {
-    const moldura = img.parentElement;
-    moldura.style.setProperty("--atraso", `${Math.min(ordem, 4) * 110}ms`);
-    moldura.classList.add("brilho");
+    img.style.setProperty("--atraso", `${Math.min(ordem, 4) * 110}ms`);
     img.classList.replace("veu", "luz");
-    img.addEventListener("animationend", () => {
-      img.classList.replace("luz", "luz-feita");
-      moldura.classList.remove("brilho");
-    }, { once: true });
+    img.addEventListener("animationend", () => img.classList.replace("luz", "luz-feita"), { once: true });
   };
   const vista = new IntersectionObserver(entradas => entradas.filter(e => e.isIntersecting).forEach((e, ordem) => {
     const img = e.target;
