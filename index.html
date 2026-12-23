@@ -927,6 +927,19 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 
 .empty-state { padding: 36px 20px; text-align: center; border-top: 1px solid var(--rule-light); border-bottom: 1px solid var(--rule-light); font-family: var(--font-mono); font-size: 12px; color: var(--muted); grid-column: 1 / -1; }
 
+.salas { margin-top: 40px; }
+.salas-zona { border-left: 4px solid var(--z); border-top: 1px solid var(--rule-light); padding-left: 12px; margin-bottom: 8px; }
+.salas-zona summary { cursor: pointer; padding: 10px 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; text-transform: uppercase; }
+.salas-zona summary span { font-size: 13px; font-weight: 400; color: var(--muted); text-transform: none; }
+.salas-zona ul { list-style: none; margin: 0; padding: 0 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 24px; }
+.salas-zona li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule-light); font-size: 14.5px; }
+.salas-zona li span { grid-column: 1; font-size: 13px; color: var(--muted); }
+.salas-zona li a { grid-column: 2; grid-row: 1 / span 2; }
+.z-Ilhas { --z: #3f7f5f; }
+.festivals-grid.plataformas { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); margin-bottom: 12px; }
+.plataformas .fest-poster { min-height: 120px; }
+.sobre { max-width: 68ch; }
+.sobre h2 { margin: 26px 0 0; }
 footer { border-top: 2px solid var(--rule); padding-block: 30px 44px; font-size: 13.5px; color: var(--muted); background: var(--bg); }
 .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: baseline; }
 .footer-brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--ink); text-transform: uppercase; }
@@ -1210,6 +1223,7 @@ body { transition: none; }
         <button type="button" class="nav-btn" data-view="festivais">Festivais</button>
         <button type="button" class="nav-btn" data-view="eventos">Eventos</button>
         <button type="button" class="nav-btn" data-view="estreias">Estreias</button>
+        <button type="button" class="nav-btn" data-view="ondever">Onde ver</button>
         <button type="button" class="nav-btn" data-view="realizadores">Realizadores &amp; Técnicos</button>
         <button type="button" class="nav-btn" data-view="publico">Público &amp; Factos</button>
       </nav>
@@ -1224,8 +1238,10 @@ body { transition: none; }
         <button type="button" class="nav-btn" data-view="festivais">Festivais</button>
         <button type="button" class="nav-btn" data-view="eventos">Eventos</button>
         <button type="button" class="nav-btn" data-view="estreias">Estreias</button>
+        <button type="button" class="nav-btn" data-view="ondever">Onde ver</button>
         <button type="button" class="nav-btn" data-view="realizadores">Realizadores &amp; Técnicos</button>
         <button type="button" class="nav-btn" data-view="publico">Público &amp; Factos</button>
+        <button type="button" class="nav-btn" data-view="sobre">Sobre</button>
       </div>
       <form class="mobile-search-box" id="mobileSearchForm" role="search">
         <input type="search" id="mobileSearchInput" placeholder="Notícias, filmes, pessoas..." aria-label="Pesquisar no site">
@@ -1405,6 +1421,13 @@ body { transition: none; }
       </div>
       <div class="cal-shell" id="calendarShell" role="region" aria-label="Calendário de estreias"></div>
       <div id="estreiasContainer"></div>
+      <div class="salas">
+        <h2 class="fest-year-title">Cinemas e cineclubes pelo país</h2>
+        <p class="event-note">Nas grandes cadeias, veja a sala mais perto no site de cada uma:</p>
+        <div class="fest-actions" id="salasCadeias" style="margin-bottom:18px"></div>
+        <div id="salasLista"></div>
+        <p class="event-note">Lista confirmada em dezembro de 2026. Confirme as sessões antes de sair de casa.</p>
+      </div>
     </section>
 
     <!-- 7. REALIZADORES & TÉCNICOS -->
@@ -1429,6 +1452,40 @@ body { transition: none; }
     </section>
 
     <!-- PESQUISA -->
+    <section class="view" id="view-ondever">
+      <div class="section-head">
+        <div class="section-head-left">
+          <div class="section-kicker">Em casa</div>
+          <h1>Onde ver</h1>
+        </div>
+        <span class="section-kicker is-muted" id="ondeverCount"></span>
+      </div>
+      <p class="fest-about">Onde encontrar cinema, séries e televisão portuguesa para ver em casa.</p>
+      <div class="festivals-grid plataformas" id="plataformasGrid"></div>
+      <div id="ondeverTitulos"></div>
+    </section>
+
+    <section class="view" id="view-sobre">
+      <div class="section-head">
+        <div class="section-head-left">
+          <div class="section-kicker">O que é e como se faz</div>
+          <h1>Sobre o CinePortugal</h1>
+        </div>
+      </div>
+      <div class="sobre">
+        <p class="fest-about">O CinePortugal é um arquivo digital independente que reúne num só lugar o que se passa no cinema e no audiovisual português: notícias, estreias, festivais, eventos e as pessoas que os fazem.</p>
+        <h2 class="article-sec-label">De onde vêm as notícias</h2>
+        <p class="fest-about">Todos os dias o site recolhe notícias publicadas por RTP, C7nema, Cinema Sétima Arte, Magazine.HD, Séries da TV e Observador. Mostramos o título, um excerto curto, a fotografia e o nome da fonte, com ligação ao artigo original. Os textos e as fotografias pertencem aos seus autores.</p>
+        <h2 class="article-sec-label">Contexto e análise</h2>
+        <p class="fest-about">Nas notícias recolhidas automaticamente, o texto "Contexto &amp; Análise" é escrito com inteligência artificial, a partir de pesquisa. Pode conter erros: confirme sempre nas fontes.</p>
+        <div id="contacto" hidden>
+          <h2 class="article-sec-label">Contacto, correções e pedidos de remoção</h2>
+          <p class="fest-about">Para sugestões ou erros, ou se é autor(a) de um texto ou de uma fotografia e quer que o retiremos, escreva para <a class="source-link"></a>.</p>
+        </div>
+        <p class="event-note" id="creditoTmdb" hidden><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg" alt="The Movie Database (TMDB)" width="140" height="10" loading="lazy" style="display:block;margin-bottom:6px">Datas, cartazes e disponibilidade dos filmes: TMDB e JustWatch. Este site usa a API do TMDB, mas não é aprovado nem certificado pelo TMDB.</p>
+      </div>
+    </section>
+
     <section class="view" id="view-noticias">
       <div class="section-head">
         <div class="section-head-left">
@@ -1487,7 +1544,7 @@ body { transition: none; }
         <div class="footer-brand">CinePortugal</div>
         <div>Arquivo digital independente dedicado ao cinema português, séries, televisão, estreias e festivais.</div>
       </div>
-      <div class="footer-meta">Notícias com ligação à fonte original · Fotografias: Wikimedia Commons e fontes creditadas</div>
+      <div class="footer-meta">Notícias com ligação à fonte original · Fotografias: Wikimedia Commons e fontes creditadas · <button type="button" class="source-link" data-view="sobre">Sobre e contacto</button></div>
     </div>
   </footer>
 </div>
@@ -1509,6 +1566,7 @@ body { transition: none; }
           </svg>
           <span id="loupeToggleLabel">Lupa</span>
         </button>
+        <button type="button" class="modal-close" id="modalShareBtn">Partilhar</button>
         <button type="button" class="modal-close" id="modalCloseBtn">Fechar <span class="tecla">[ESC]</span></button>
       </div>
     </div>
@@ -2212,20 +2270,92 @@ const RELEASE_DATA = {
   }
 };
 
-function getDayData(dayId) {
-  if (RELEASE_DATA[dayId]) return RELEASE_DATA[dayId];
+// o calendário trabalha com datas AAAA-MM-DD; a programação escrita à mão usa "DD-mês" (dez = 2026, restantes = 2027)
+const MES_CHAVE = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const diaISO = k => { const [d, m] = k.split("-"); return `${m === "dez" ? 2026 : 2027}-${String(MES_CHAVE.indexOf(m) + 1).padStart(2, "0")}-${d}`; };
+const diaCurto = iso => { const m = MES_CHAVE[+iso.slice(5, 7) - 1]; return `${iso.slice(8)} ${m[0].toUpperCase()}${m.slice(1)}`; };
+const nomeDoDia = iso => `${["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"][new Date(iso + "T12:00").getDay()]}, ${diaCurto(iso)} ${iso.slice(0, 4)}`;
+const DIAS = Object.fromEntries(Object.entries(RELEASE_DATA).map(([k, v]) => [diaISO(k), v]));
+function getDayData(iso) {
   // dia sem programação recolhida: fica vazio, não se inventam horários
-  const [mon, abbr, ano] = { dez: [11, "Dez", 2026], jan: [0, "Jan", 2027], fev: [1, "Fev", 2027], mar: [2, "Mar", 2027] }[dayId.slice(-3)];
-  const d = parseInt(dayId, 10);
-  const semana = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"][new Date(ano, mon, d).getDay()];
-  return { fullDate: `${semana}, ${String(d).padStart(2, "0")} ${abbr} ${ano}`, badge: "", posters: [], others: [] };
+  return DIAS[iso] || { fullDate: nomeDoDia(iso), badge: "", posters: [], others: [] };
 }
-console.assert(getDayData("28-dez").fullDate === "Segunda, 28 Dez 2026" && !getDayData("28-dez").others.length, "getDayData");
-const JAN_TABS = [
-  { id: "07-jan", label: "07 Jan (5)" },
-  { id: "14-jan", label: "14 Jan (5)" },
-  { id: "21-jan", label: "21 Jan (6)" }
+console.assert(diaISO("07-jan") === "2027-01-07" && getDayData("2026-12-28").fullDate === "Segunda, 28 Dez 2026" && !getDayData("2026-12-28").others.length, "getDayData");
+
+/* ==================== CINEMAS E CINECLUBES (confirmados em dez 2026) ==================== */
+// [nome, cidade, site] — sem site, a ligação abre a sala no mapa
+const SALAS = {
+  Norte: [["Batalha Centro de Cinema", "Porto"], ["Cinema Trindade", "Porto"], ["Cineclube do Porto", "Porto"], ["Lucky Star – Cineclube de Braga", "Braga"], ["Cineclube de Guimarães", "Guimarães", "https://cineclubeguimaraes.org/"], ["Cineclube de Joane", "Famalicão"], ["Cineclube Octopus", "Póvoa de Varzim"], ["Cineclube de Vila do Conde", "Vila do Conde"], ["Cineclube de Amarante", "Amarante"]],
+  Centro: [["Cinemateca Portuguesa", "Lisboa", "https://www.cinemateca.pt/"], ["Cinema Ideal", "Lisboa"], ["Cinema Medeia Nimas", "Lisboa", "https://medeiafilmes.com/"], ["Cinema São Jorge", "Lisboa"], ["Cineclube Vilafranquense", "Vila Franca de Xira"], ["Cinema Charlot", "Setúbal"], ["Casa do Cinema de Coimbra", "Coimbra"], ["Teatro Académico de Gil Vicente", "Coimbra"], ["Cineclube de Viseu", "Viseu"], ["Cineclube de Avanca", "Avanca"], ["Cineclube de Leiria", "Leiria"], ["Cineclube de Pombal", "Pombal"], ["Cineclube das Caldas da Rainha", "Caldas da Rainha"], ["Cineclube de Santarém", "Santarém"], ["Cineclube de Torres Novas", "Torres Novas"], ["Espalhafitas – Cineclube de Abrantes", "Abrantes"]],
+  Sul: [["Pax Julia – Teatro Municipal", "Beja"], ["Cineclube de Faro", "Faro"], ["Cineclube de Tavira", "Tavira"], ["Algarcine", "Portimão"], ["Algarcine", "Lagos"]],
+  Ilhas: [["Screenings Funchal", "Funchal", "https://screenings.pt/"], ["Cineclube da Ilha Terceira", "Terceira"]]
+};
+const CADEIAS = [["Cinemas NOS", "https://cinemas.nos.pt/"], ["UCI", "https://www.ucicinemas.pt/"], ["Cinema City", "https://www.cinemacity.pt/"], ["Castello Lopes", "https://castellolopescinemas.pt/"]];
+function renderSalas() {
+  const fora = (href, texto) => `<a class="fest-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(texto)} ↗</a>`;
+  document.getElementById("salasCadeias").innerHTML = CADEIAS.map(([nome, url]) => fora(url, nome)).join("");
+  document.getElementById("salasLista").innerHTML = Object.entries(SALAS).map(([zona, lista]) => `
+    <details class="salas-zona z-${zona}"${innerWidth > 720 ? " open" : ""}>
+      <summary>${zona} <span>${lista.length} salas</span></summary>
+      <ul>${lista.map(([nome, cidade, site]) => `<li><strong>${esc(nome)}</strong><span>${esc(cidade)}</span>${fora(site || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${nome}, ${cidade}`), site ? "Site" : "Mapa")}</li>`).join("")}</ul>
+    </details>`).join("");
+}
+
+/* ==================== ONDE VER + ESTREIAS AUTOMÁTICAS (filmes.json, escrito por atualizar.py) ==================== */
+const PLATAFORMAS_PT = [
+  ["RTP Play", "Gratuito", "#1f3a5f", "https://www.rtp.pt/play/", "Em direto e a pedido: séries, documentários e programas da RTP."],
+  ["RTP Arquivos", "Gratuito", "#17494d", "https://arquivos.rtp.pt/", "Décadas de televisão portuguesa para rever."],
+  ["Cinemateca Digital", "Gratuito", "#7a1c1c", "https://digital.cinemateca.pt/", "Filmes digitalizados do arquivo da Cinemateca Portuguesa."],
+  ["Filmin", "Subscrição e aluguer", "#3f2a52", "https://www.filmin.pt/", "Cinema de autor e independente, incluindo filmes portugueses."],
+  ["OPTO", "Gratuito e pago", "#8a4b12", "https://opto.sic.pt/", "Séries, novelas e programas da SIC."],
+  ["TVI Player", "Gratuito", "#2f4f2f", "https://tviplayer.iol.pt/", "Novelas, séries e programas da TVI."]
 ];
+const https = u => /^https:\/\//.test(u || "") ? u : "";
+function renderOndeVer(titulos = []) {
+  document.getElementById("plataformasGrid").innerHTML = PLATAFORMAS_PT.map(([nome, tipo, cor, url, desc]) => `
+    <article class="fest-card reveal" style="--cor:${cor}">
+      <div class="fest-poster"><span class="fest-city">${tipo}</span><h2 class="fest-name">${nome}</h2></div>
+      <div class="fest-stub"><p class="fest-desc">${desc}</p><div class="fest-actions"><a class="fest-link" href="${url}" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div></div>
+    </article>`).join("");
+  document.getElementById("ondeverCount").textContent = titulos.length ? `${titulos.length} ${titulos.length === 1 ? "título" : "títulos"}` : "";
+  document.getElementById("ondeverTitulos").innerHTML = titulos.length ? `
+    <h2 class="fest-year-title" style="margin-top:36px">Filmes e séries portugueses disponíveis agora</h2>
+    <div class="posters-grid">${titulos.map(t => `
+      <article class="poster-card reveal">
+        <div class="poster-art${https(t.poster) ? " has-real-poster" : ""}">
+          ${https(t.poster) ? `<img class="poster-real-img" src="${esc(t.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+          <div class="poster-top"><span class="poster-venue-badge">${esc(t.tipo)}${t.ano ? " · " + esc(t.ano) : ""}</span></div>
+          <div class="poster-bottom"><h3 class="poster-title">${esc(t.titulo)}</h3></div>
+        </div>
+        <div class="poster-meta">
+          ${t.plataformas.length ? `<div class="poster-meta-info">Ver em: ${esc(t.plataformas.join(", "))}</div>` : ""}
+          ${t.alugar.length ? `<div class="poster-meta-info">Alugar ou comprar: ${esc(t.alugar.join(", "))}</div>` : ""}
+          ${https(t.url) ? `<a class="poster-imdb-btn" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer"><span>Onde ver</span> <span class="imdb-tag">↗</span></a>` : ""}
+        </div>
+      </article>`).join("")}
+    </div>
+    <p class="event-note">Disponibilidade em Portugal segundo a JustWatch, através do TMDB.</p>` : "";
+  observeReveals();
+}
+// o que está escrito à mão manda: só entram estreias que ainda não estejam no calendário
+function juntarEstreias(estreias) {
+  const jaHa = new Set(Object.values(DIAS).flatMap(d => [...d.posters, ...d.others]).flatMap(f => [slug(f.title), slug(f.originalTitle || "")]).filter(Boolean));
+  estreias.forEach(e => {
+    const nomes = [slug(e.titulo || ""), slug(e.original || "")].filter(Boolean);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.data) || !e.titulo || nomes.some(n => jaHa.has(n))) return;
+    nomes.forEach(n => jaHa.add(n));
+    const dia = DIAS[e.data] ||= { fullDate: nomeDoDia(e.data), badge: "", posters: [], others: [], auto: true };
+    dia.posters.push({ id: "tmdb-" + e.id, title: e.titulo, originalTitle: e.original, year: e.ano, venue: "Nos cinemas",
+      director: e.realizador, runtime: e.duracao ? e.duracao + " min" : "", img: https(e.poster), synopsis: e.sinopse });
+    if (dia.auto || /estr\.$/.test(dia.badge)) dia.badge = `${new Set([...dia.posters, ...dia.others].map(f => f.title)).size} estr.`;
+  });
+}
+function juntarFilmes({ estreias = [], ondever = [] }) {
+  juntarEstreias(estreias);
+  renderOndeVer(ondever);
+  document.getElementById("creditoTmdb").hidden = !(estreias.length || ondever.length);
+  renderEstreias(); // também fora da secção: abrir as Estreias não volta a desenhar o calendário
+}
 
 /* ==================== 6 INDICADORES & 4 FACTOS ==================== */
 const STATS = [
@@ -2256,10 +2386,8 @@ const porData = () => [...ALL_ARTICLES].sort((a, b) => (b.sortDate || "").locale
 // alguns artigos antigos só têm o endereço da página principal da fonte: não lhe chamar "publicação original"
 const soSite = u => /^https:\/\/[^/]+\/?$|\/seccao\/|rtp\.pt\/(play|rtp2)\/?$/.test(u);
 console.assert(soSite("https://doclisboa.org/") && !soSite("https://www.dn.pt/cultura/noticia"), "soSite");
-// abre as estreias no dia de hoje; fora do calendário (dez 2026 a mar 2027) fica no primeiro dia
-const HOJE = new Date();
-const MES_HOJE = { "2026-11": "dez", "2027-0": "jan", "2027-1": "fev", "2027-2": "mar" }[`${HOJE.getFullYear()}-${HOJE.getMonth()}`];
-let activeReleaseDayId = MES_HOJE ? `${String(HOJE.getDate()).padStart(2, "0")}-${MES_HOJE}` : "21-dez";
+// abre as estreias no dia de hoje; o calendário começa a 21 dez 2026
+let activeReleaseDayId = [new Date().toLocaleDateString("sv-SE"), "2026-12-21"].sort()[1];
 let activeCreatorRole = "Todos";
 let activeChartCategory = "Todos";
 let g04Mode = "count";
@@ -2275,10 +2403,15 @@ const VIEW_TITLES = {
   festivais: "Festivais — CinePortugal",
   eventos: "Eventos — CinePortugal",
   estreias: "Estreias & Programação — CinePortugal",
+  ondever: "Onde ver — CinePortugal",
   realizadores: "Realizadores & Técnicos — CinePortugal",
   noticias: "Pesquisa — CinePortugal",
-  publico: "Público & Factos — CinePortugal"
+  publico: "Público & Factos — CinePortugal",
+  sobre: "Sobre e contacto — CinePortugal"
 };
+
+// email público do site: aparece em "Sobre e contacto" quando preenchido
+const CONTACTO_EMAIL = "";
 
 function esc(str) {
   return String(str || "")
@@ -2361,6 +2494,41 @@ function renderFestivalYear(list) {
 let activeEventZone = "Todas";
 const hojeISO = () => new Date().toLocaleDateString("sv-SE");
 
+/* ==================== PARTILHAR E GUARDAR NO CALENDÁRIO ==================== */
+const urlSite = hash => location.origin + location.pathname + hash;
+async function partilhar(title, url, botao) {
+  if (navigator.share) {
+    try { return await navigator.share({ title, url }); }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(url); botao.textContent = "Ligação copiada"; }
+  catch (e) { prompt("Copie a ligação:", url); }
+}
+const soDigitos = iso => iso.replaceAll("-", "");
+const diaSeguinte = iso => new Date(Date.parse(iso) + 864e5).toISOString().slice(0, 10);
+const textoICS = t => String(t || "").replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+function fazerICS({ titulo, inicio, fim = inicio, local = "", url = "" }) {
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CinePortugal//PT", "BEGIN:VEVENT",
+    `UID:${slug(titulo)}-${inicio}@cineportugal`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`,
+    `DTSTART;VALUE=DATE:${soDigitos(inicio)}`, `DTEND;VALUE=DATE:${soDigitos(diaSeguinte(fim))}`,
+    `SUMMARY:${textoICS(titulo)}`, `LOCATION:${textoICS(local)}`, `URL:${url}`,
+    "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+}
+console.assert(fazerICS({ titulo: "A, B", inicio: "2027-01-31" }).includes("DTEND;VALUE=DATE:20270201\r\nSUMMARY:A\\, B"), "fazerICS");
+function guardarNoCalendario(item) {
+  const fim = item.fim || item.inicio;
+  // o Android não abre bem ficheiros .ics: usa o Google Calendar
+  if (/Android/i.test(navigator.userAgent)) {
+    window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(item.titulo)}&dates=${soDigitos(item.inicio)}/${soDigitos(diaSeguinte(fim))}&location=${encodeURIComponent(item.local || "")}&details=${encodeURIComponent(item.url || "")}`, "_blank", "noopener");
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([fazerICS(item)], { type: "text/calendar" }));
+  a.download = slug(item.titulo) + ".ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 function eventosFuturos() {
   const festivais = FESTIVALS.filter(f => f.fim).map(f => ({ zona: f.zona, inicio: f.inicio, fim: f.fim, nome: f.name, local: f.local, desc: f.desc, url: f.url }));
   return [...EVENTOS, ...festivais].filter(e => e.fim >= hojeISO()).sort((a, b) => a.inicio.localeCompare(b.inicio));
@@ -2397,7 +2565,11 @@ function cartaoEvento(e) {
       <h3>${esc(e.nome)}</h3>
       <p class="event-place">${e.zona} · ${esc(e.local)}</p>
       <p>${esc(e.desc)}</p>
-      <a class="fest-link" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Saber mais ↗</a>
+      <div class="fest-actions">
+        <a class="fest-link" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Saber mais ↗</a>
+        <button type="button" class="fest-link" data-partilhar="${slug(e.nome)}">Partilhar</button>
+        ${e.soMes || eventoLongo(e) ? "" : `<button type="button" class="fest-link" data-calendario="${slug(e.nome)}">Guardar no calendário</button>`}
+      </div>
     </div>
   </article>`;
 }
@@ -2573,9 +2745,9 @@ async function hydrateRealPosters() {
     if (frame.dataset.hydrated) return;
     frame.dataset.hydrated = "1";
     const queries = (frame.dataset.wikiQueries || "").split("|").filter(Boolean);
-    if (!queries.length) return;
     const key = queries.join("|");
-    let imgUrl = posterCache[key];
+    let imgUrl = frame.dataset.img || posterCache[key];
+    if (!imgUrl && !queries.length) return;
     if (imgUrl === undefined) {
       imgUrl = await fetchSummaryImage(queries);
       posterCache[key] = imgUrl;
@@ -2650,8 +2822,8 @@ function renderPosterCard(p, fallbackYear = "2026") {
   const metaLine = buildMetaParts(p);
 
   return `
-    <article class="poster-card reveal">
-      <div class="poster-art" id="poster-frame-${esc(p.id)}" data-wiki-queries="${esc((p.wikiQueries || []).join("|"))}">
+    <article class="poster-card reveal"${p.synopsis ? ` data-sinopse="${esc(p.synopsis)}"` : ""}>
+      <div class="poster-art" id="poster-frame-${esc(p.id)}" data-wiki-queries="${esc((p.wikiQueries || []).join("|"))}" data-img="${esc(p.img || "")}">
         <div class="poster-top">
           <span class="poster-venue-badge">${esc(p.venue)}</span>
         </div>
@@ -2674,16 +2846,15 @@ function renderPosterCard(p, fallbackYear = "2026") {
 function renderCalendarShell() {
   const shell = document.getElementById("calendarShell");
   if (!shell) return;
-  // Dezembro 2026 começa numa Terça-feira (offset 1 numa grelha Seg–Dom)
-  const M = [["dez",2026,11,"Dezembro"],["jan",2027,0,"Janeiro"],["fev",2027,1,"Fevereiro"],["mar",2027,2,"Março"]];
-  const mi = Math.max(0, M.findIndex(m => activeReleaseDayId.endsWith(m[0])));
-  const [key, yr, mon, mname] = M[mi];
-  const first = m => m === 0 ? "21-dez" : `01-${M[m][0]}`;
+  const meses = mesesEntre("2026-12-01", [...Object.keys(DIAS), "2027-03-31"].sort().pop());
+  const mi = Math.max(0, meses.indexOf(activeReleaseDayId.slice(0, 7)));
+  const [yr, mm] = meses[mi].split("-").map(Number), mon = mm - 1, mname = MESES[mon];
+  const primeiro = ym => Object.keys(DIAS).filter(d => d.startsWith(ym)).sort()[0] || ym + "-01";
   let cells = `<button type="button" class="cal-day is-empty" disabled aria-hidden="true"></button>`.repeat((new Date(yr, mon, 1).getDay() + 6) % 7);
   for (let d = 1; d <= new Date(yr, mon + 1, 0).getDate(); d++) {
-    const id = `${String(d).padStart(2, "0")}-${key}`;
-    const isSpecial = Boolean(RELEASE_DATA[id]);
-    const badge = isSpecial ? RELEASE_DATA[id].badge : "";
+    const id = `${meses[mi]}-${String(d).padStart(2, "0")}`;
+    const isSpecial = Boolean(DIAS[id]);
+    const badge = isSpecial ? DIAS[id].badge : "";
     const isActive = activeReleaseDayId === id;
     cells += `
       <button type="button" class="cal-day${isSpecial ? " has-highlight" : ""}${isActive ? " is-active" : ""}" data-rday="${id}" aria-pressed="${isActive}">
@@ -2695,15 +2866,17 @@ function renderCalendarShell() {
       </button>
     `;
   }
-  const janHtml = JAN_TABS.map(j => `
-    <button type="button" class="cal-jan-pill${activeReleaseDayId === j.id ? " is-active" : ""}" data-rday="${j.id}">
-      ${esc(j.label)}
+  // as próximas quintas-feiras (dia de estreias) que já têm filmes
+  const proximas = Object.keys(DIAS).filter(d => d >= hojeISO() && new Date(d + "T12:00").getDay() === 4).sort().slice(0, 4);
+  const pills = proximas.map(d => `
+    <button type="button" class="cal-jan-pill${activeReleaseDayId === d ? " is-active" : ""}" data-rday="${d}">
+      ${diaCurto(d)} (${new Set([...DIAS[d].posters, ...DIAS[d].others].map(f => f.title)).size})
     </button>
   `).join("");
 
   shell.innerHTML = `
     <div class="cal-header">
-      <div class="cal-nav"><button type="button" class="cal-arrow" aria-label="Mês anterior" ${mi ? `data-rday="${first(mi-1)}"` : "disabled"}>‹</button><h2 class="cal-title">${mname} ${yr} — Grande Lisboa</h2><button type="button" class="cal-arrow" aria-label="Mês seguinte" ${mi < 3 ? `data-rday="${first(mi+1)}"` : "disabled"}>›</button></div>
+      <div class="cal-nav"><button type="button" class="cal-arrow" aria-label="Mês anterior" ${mi ? `data-rday="${primeiro(meses[mi - 1])}"` : "disabled"}>‹</button><h2 class="cal-title">${mname} ${yr} — Grande Lisboa</h2><button type="button" class="cal-arrow" aria-label="Mês seguinte" ${mi < meses.length - 1 ? `data-rday="${primeiro(meses[mi + 1])}"` : "disabled"}>›</button></div>
       <div class="cal-legend">
         <span class="cal-legend-item"><i class="cal-dot"></i>Estreia / Programação detalhada</span>
         <span class="cal-legend-item"><i class="cal-dot is-premiere"></i>Horários nos sites dos cinemas</span>
@@ -2713,10 +2886,10 @@ function renderCalendarShell() {
       <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
     </div>
     <div class="cal-grid" role="group" aria-label="Dias de ${mname} de ${yr}">${cells}</div>
-    <div class="cal-jan-bar">
-      <span class="cal-jan-label">Próximas estreias Jan 2027:</span>
-      ${janHtml}
-    </div>
+    ${pills ? `<div class="cal-jan-bar">
+      <span class="cal-jan-label">Próximas estreias:</span>
+      ${pills}
+    </div>` : ""}
   `;
 }
 
@@ -2800,13 +2973,12 @@ function renderCreators() {
 // pessoas, festivais, eventos e filmes que correspondem à pesquisa: [tipo, nome, atributo do botão]
 function outrosResultados(q) {
   const tem = (...t) => semAcentos(t.join(" ")).includes(q);
-  const iso = id => { const [d, m] = id.split("-"); return { dez: "2026-12", jan: "2027-01", fev: "2027-02", mar: "2027-03" }[m] + "-" + d; };
   const filmes = new Map();
-  const dias = Object.keys(RELEASE_DATA).sort((a, b) => iso(a).localeCompare(iso(b)));
+  const dias = Object.keys(DIAS).sort();
   // cada filme aponta para a próxima data; se já passaram todas, para a mais recente
-  [...dias.filter(d => iso(d) >= hojeISO()), ...dias.filter(d => iso(d) < hojeISO()).reverse()].forEach(d =>
-    [...RELEASE_DATA[d].posters, ...RELEASE_DATA[d].others].forEach(f => {
-      if (!filmes.has(f.title) && tem(f.title, f.originalTitle, f.director)) filmes.set(f.title, ["Estreias", `${f.title} — ${RELEASE_DATA[d].fullDate}`, `data-filme="${d}"`]);
+  [...dias.filter(d => d >= hojeISO()), ...dias.filter(d => d < hojeISO()).reverse()].forEach(d =>
+    [...DIAS[d].posters, ...DIAS[d].others].forEach(f => {
+      if (!filmes.has(f.title) && tem(f.title, f.originalTitle, f.director)) filmes.set(f.title, ["Estreias", `${f.title} — ${DIAS[d].fullDate}`, `data-filme="${d}"`]);
     }));
   return [
     ...CREATORS.filter(c => tem(c.name, c.role, ...(c.works || []).map(w => w.title))).map(c => ["Perfil", `${c.name} — ${c.role}`, `data-creator="${esc(c.id)}"`]),
@@ -3493,6 +3665,7 @@ function openModal(type, id) {
   attachMediaGuards();
   hydrateCreatorPortraits("#modalBody");
   if (sheet) sheet.scrollTop = 0;
+  document.getElementById("modalShareBtn").textContent = "Partilhar";
   activeModalType = type;
   const jaAberta = modal.classList.contains("is-open");
   if (!jaAberta) focoAntes = document.activeElement;
@@ -3540,8 +3713,19 @@ const ROTAS = { article: "artigo", creator: "perfil", festival: "festival" };
 let vista = "inicio", focoAntes = null;
 const urlVista = v => v === "inicio" ? location.pathname + location.search : "#" + v;
 
+function abrirData(tipo, chave) {
+  const vistaDestino = tipo === "dia" ? "estreias" : "eventos";
+  const ev = tipo === "evento" && eventosFuturos().find(x => slug(x.nome) === chave);
+  if (tipo === "dia" && /^\d{4}-\d{2}-\d{2}$/.test(chave)) activeReleaseDayId = chave;
+  if (ev) { activeEventMonth = [ev.inicio, hojeISO()].sort()[1].slice(0, 7); activeEventDay = ""; }
+  history.replaceState(null, "", "#" + vistaDestino);
+  openView(vistaDestino);
+  if (tipo === "dia") renderEstreias(); else renderEventos();
+}
+
 function abrirEndereco() {
-  const [, tipo, chave] = /^#(artigo|perfil|festival)\/(.+)$/.exec(location.hash) || [];
+  const [, tipo, chave] = /^#(artigo|perfil|festival|dia|evento)\/(.+)$/.exec(location.hash) || [];
+  if (tipo === "dia" || tipo === "evento") return abrirData(tipo, chave);
   if (tipo) {
     const type = Object.keys(ROTAS).find(k => ROTAS[k] === tipo);
     const id = type === "festival" ? String(FESTIVALS.findIndex(f => slug(f.name) === chave)) : decodeURIComponent(chave);
@@ -3717,6 +3901,15 @@ document.addEventListener("click", e => {
     if (wrap) wrap.innerHTML = getG04Svg();
     return;
   }
+  const agBtn = e.target.closest("[data-partilhar], [data-calendario]");
+  if (agBtn) {
+    const ev = eventosFuturos().find(x => slug(x.nome) === (agBtn.dataset.partilhar || agBtn.dataset.calendario));
+    if (!ev) return;
+    const url = urlSite("#evento/" + slug(ev.nome));
+    if (agBtn.dataset.calendario) guardarNoCalendario({ titulo: ev.nome, inicio: ev.inicio, fim: ev.fim, local: ev.local, url });
+    else partilhar(ev.nome, url, agBtn);
+    return;
+  }
   const filmeBtn = e.target.closest("[data-filme]");
   if (filmeBtn) { activeReleaseDayId = filmeBtn.dataset.filme; openView("estreias"); renderEstreias(); return; }
   const eventoBtn = e.target.closest("[data-evento]");
@@ -3732,6 +3925,7 @@ document.addEventListener("click", e => {
 });
 
 document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
+document.getElementById("modalShareBtn")?.addEventListener("click", e => partilhar(document.title, location.href, e.currentTarget));
 document.getElementById("editorialModal")?.addEventListener("click", e => { if (e.target.id === "editorialModal") closeModal(); });
 document.getElementById("modalPrevBtn")?.addEventListener("click", e => { if (e.currentTarget.dataset.jumpId && activeModalType) openModal(activeModalType, e.currentTarget.dataset.jumpId); });
 document.getElementById("modalNextBtn")?.addEventListener("click", e => { if (e.currentTarget.dataset.jumpId && activeModalType) openModal(activeModalType, e.currentTarget.dataset.jumpId); });
@@ -3867,6 +4061,14 @@ document.getElementById("themeToggle")?.addEventListener("click", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderAll();
+  renderSalas();
+  renderOndeVer();
+  if (CONTACTO_EMAIL) {
+    const a = document.querySelector("#contacto a");
+    a.textContent = CONTACTO_EMAIL;
+    a.href = "mailto:" + CONTACTO_EMAIL;
+    document.getElementById("contacto").hidden = false;
+  }
   syncLoupeUI();
   initScrollDynamics();
   aplicarTema(document.documentElement.getAttribute("data-theme"));
@@ -4033,6 +4235,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "O Adjunto": "Um jovem ajudante de xerife fica na mira de criminosos quando desaparece o cadáver que lhe cabia vigiar."
   };
   const box = document.getElementById("filmBox");
+  let filme = null;
   document.getElementById("estreiasContainer").addEventListener("click", e => {
     const hit = e.target.closest(".poster-art, .poster-meta-title, .release-day-title");
     if (!hit) return;
@@ -4040,16 +4243,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = card.querySelector(".poster-meta-title, .release-day-title").textContent.trim();
     const img = card.querySelector("img");
     const q = encodeURIComponent(title);
-    box.innerHTML = `${img ? `<img src="${esc(img.src)}" alt="">` : ""}<h3>${esc(title)}</h3><p>${esc(SYN[title] || "Sinopse ainda não disponível.")}</p>
+    box.innerHTML = `${img ? `<img src="${esc(img.src)}" alt="">` : ""}<h3>${esc(title)}</h3><p>${esc(SYN[title] || card.dataset.sinopse || "Sinopse ainda não disponível.")}</p>
       <a class="poster-imdb-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}+trailer">Trailer ↗</a>
       <a class="poster-imdb-btn" target="_blank" rel="noopener" href="https://www.imdb.com/find/?q=${q}">Fotos no IMDb ↗</a>
-      <button type="button" class="poster-imdb-btn">Fechar</button>`;
+      <button type="button" class="poster-imdb-btn" data-f="partilhar">Partilhar</button>
+      <button type="button" class="poster-imdb-btn" data-f="calendario">Guardar no calendário</button>
+      <button type="button" class="poster-imdb-btn" data-f="fechar">Fechar</button>`;
+    filme = { titulo: title, inicio: activeReleaseDayId, local: card.querySelector(".poster-venue-badge, .venue-chip")?.textContent.trim() || "", url: urlSite("#dia/" + activeReleaseDayId) };
     box.showModal();
     history.pushState({ filme: true }, ""); // o "voltar" fecha a ficha em vez de mudar de secção
   });
   box.addEventListener("close", () => { if (history.state?.filme) history.back(); });
   addEventListener("popstate", () => box.open && box.close());
-  box.addEventListener("click", e => { if (e.target === box || e.target.closest("button")) box.close(); });
+  box.addEventListener("click", e => {
+    const acao = e.target.closest("[data-f]")?.dataset.f;
+    if (e.target === box || acao === "fechar") box.close();
+    if (acao === "partilhar") partilhar(`${filme.titulo} — no cinema a ${diaCurto(filme.inicio)}`, filme.url, e.target.closest("button"));
+    if (acao === "calendario") guardarNoCalendario({ ...filme, titulo: `${filme.titulo} (cinema)` });
+  });
 })();
 </script>
 
@@ -4081,6 +4292,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let seenData = "";
   const dataCurta = iso => { const [a, m, d] = iso.split("-"); return `${d} ${MESES[m - 1].slice(0, 3)} ${a}`; };
   console.assert(dataCurta("2026-12-07") === "07 Dez 2026", "dataCurta");
+  fetch("filmes.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => d && juntarFilmes(d)).catch(e => console.warn("filmes.json:", e));
   const load = async () => {
     try {
       const txt = await (await fetch("noticias.json?t=" + Date.now())).text();
