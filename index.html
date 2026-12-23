@@ -3841,10 +3841,25 @@ document.addEventListener("DOMContentLoaded", () => {
         date: new Date(n.sortDate).toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" }), sortDate: n.sortDate,
         section: n.section || "Cinema", category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português", ptSub: "", readTime: "1 min", fig: "A", img: "", wikiFile: "", imgCredit: "",
         sourcePoints: [], analysis: n.contexto || "", auto: true }));
-      // o Google Notícias não envia imagens: empresta uma do arquivo, sempre a mesma para cada notícia
-      const fotos = BASE_ARTICLES.filter(a => a.img);
+      // o Google Notícias não envia imagens: banco de fotografias do arquivo, escolhidas pelo tema do título
+      // (cada entrada: palavras do título e os ids dos artigos cujas fotografias servem esse tema)
+      const BANCO = [
+        [/goya/, ["goya-porque-hoje-e-sabado"]],
+        [/roterd/, ["canto-cadafalso"]],
+        [/cinemateca|arquivo|restaur|retrospetiva/, ["cinemateca-prr-miragaia", "rtp2-ciclo-cinema-autor-2026"]],
+        [/curtas|vila do conde/, ["premio-curtas-agencia-2026"]],
+        [/bilhet|bilheteira|espectadores|audiencias de cinema/, ["salas-novembro-2026", "estudo-60-por-cento"]],
+        [/madeira|acores|\bilhas?\b/, ["ilhas-100-anos"]],
+        [/coimbra/, ["velho-salazar"]],
+        [/guarda/, ["ensino-superior-guarda"]],
+        [/festival|mostra|premio|oscar|vence|nomea/, ["doclisboa-2026-palmares", "blockbusters-recorde", "se-eu-quiser-choro-rtp-play", "santo-antonio-balanco-2026"]],
+        [/lisboa|alfama/, ["lisbon-noir-t2-prime", "rtp-lab-series-em-serie-2026"]],
+      ];
+      const GERAL = ["estudo-60-por-cento", "cinemateca-prr-miragaia", "salas-novembro-2026", "santo-antonio-balanco-2026", "se-eu-quiser-choro-rtp-play"];
       items.forEach(n => {
-        const f = fotos[parseInt(n.id.slice(-6), 16) % fotos.length];
+        const titulo = n.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const ids = (BANCO.find(([re]) => re.test(titulo)) || [0, GERAL])[1];
+        const f = BASE_ARTICLES.find(a => a.id === ids[parseInt(n.id.slice(-6), 16) % ids.length]);
         if (f) Object.assign(n, { img: f.img, wikiFile: f.wikiFile, imgCredit: "Imagem ilustrativa · " + f.imgCredit });
       });
       const limit = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
