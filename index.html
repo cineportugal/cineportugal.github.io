@@ -2328,7 +2328,9 @@ function renderBreaking() {
 
 function renderHome() {
   const sorted = [...ALL_ARTICLES].sort((a, b) => (b.sortDate || "").localeCompare(a.sortDate || ""));
-  const lead = sorted.find(a => a.id === "premio-curtas-agencia-2026") || sorted[0];
+  // destaque: a notícia com imagem mais recente; se tiver mais de 14 dias, a mais recente de todas
+  const recente = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+  const lead = sorted.find(a => a.img && a.sortDate >= recente) || sorted[0];
   const rail = sorted.filter(a => a.id !== lead.id).slice(0, 4);
 
   document.getElementById("homeHero").innerHTML = `
@@ -3756,7 +3758,23 @@ document.addEventListener("DOMContentLoaded", () => {
     "Ink: O Preço da Notícia": "Danny Boyle recria a ascensão do jornal The Sun sob Rupert Murdoch.",
     "Cobarde": "Durante a Primeira Guerra Mundial, um jovem soldado descobre um grupo que faz teatro atrás da frente.",
     "Filhos de Sangue e Osso": "Zélie luta para devolver a magia ao seu povo no reino de Orïsha.",
-    "Beekeeper: O Protetor 2": "Adam Clay volta à ação nesta sequela de The Beekeeper."
+    "Beekeeper: O Protetor 2": "Adam Clay volta à ação nesta sequela de The Beekeeper.",
+    "A Savana e a Montanha": "Os habitantes de Covas do Barroso descobrem que uma empresa britânica quer abrir uma enorme mina de lítio junto às suas casas e unem-se para defender a terra.",
+    "Nobuko": "Uma jovem professora cheia de energia chega a uma escola conservadora e enfrenta-a com ideias progressistas.",
+    "O Dia Mais Curto": "Programa coletivo de curtas-metragens, em sessão com os realizadores.",
+    "Nugget Jim's Partner / The Gun Woman": "Dois westerns mudos de Frank Borzage: um jovem rico expulso de casa vai parar ao Oeste; e uma dura dona de saloon é traída pelo homem em quem confiou.",
+    "Secrets": "Uma mulher recorda uma vida de dificuldades na fronteira americana ao lado de um marido infiel.",
+    "O Natal numa Caixa de Sapatos": "Sessão de Natal integrada na programação da Cinemateca Júnior.",
+    "Angry Birds 3: O Filme": "Red e os companheiros regressam para uma nova aventura, em que ele enfrenta uma fase da vida até então desconhecida.",
+    "Jumanji: Mundo Aberto": "Novo capítulo da saga de aventuras Jumanji.",
+    "A Última Tentação de Becky": "Agora agente da CIA, Becky infiltra-se numa família na Polónia e tem de travar o plano de lançar um Quarto Reich.",
+    "Zero D.C.: O Nascimento de Cristo": "Drama histórico sobre o nascimento de Jesus no tempo do rei Herodes.",
+    "Aqui": "Simón assume a responsabilidade por David, uma criança que conhece na travessia para uma nova vida.",
+    "David Bowie: O Último Acto": "Documentário sobre os últimos anos de criação de David Bowie.",
+    "Rose": "Durante a Guerra dos Trinta Anos, uma mulher que vive como homem chega a uma aldeia isolada para reclamar uma herança em nome de um soldado morto.",
+    "Amílcar": "Documentário sobre Amílcar Cabral, líder da luta pela independência da Guiné-Bissau e de Cabo Verde.",
+    "Notre salut": "Em 1940, na França de Vichy, um homem procura o seu lugar no novo regime.",
+    "Bunker": "A decisão de um arquiteto de construir um bunker para um milionário da tecnologia põe o seu casamento à prova."
   };
   const box = document.getElementById("filmBox");
   document.getElementById("estreiasContainer").addEventListener("click", e => {
@@ -3766,7 +3784,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = card.querySelector(".poster-meta-title, .release-day-title").textContent.trim();
     const img = card.querySelector("img");
     const q = encodeURIComponent(title);
-    box.innerHTML = `${img ? `<img src="${esc(img.src)}" alt="">` : ""}<h3>${esc(title)}</h3><p>${esc(SYN[title] || "Sinopse ainda por adicionar.")}</p>
+    box.innerHTML = `${img ? `<img src="${esc(img.src)}" alt="">` : ""}<h3>${esc(title)}</h3><p>${esc(SYN[title] || "Sinopse ainda não disponível.")}</p>
       <a class="poster-imdb-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}+trailer">Trailer ↗</a>
       <a class="poster-imdb-btn" target="_blank" rel="noopener" href="https://www.imdb.com/find/?q=${q}">Fotos no IMDb ↗</a>
       <button type="button" class="poster-imdb-btn">Fechar</button>`;
@@ -3811,7 +3829,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const items = found.filter(n => /^https:\/\//.test(n.url)).map(n => ({
         id: n.id, title: n.title, excerpt: "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
         date: new Date(n.sortDate).toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" }), sortDate: n.sortDate,
-        section: "Cinema", category: "Cinema Português", ptSub: "Salas", readTime: "1 min", fig: "A", img: "", wikiFile: "", imgCredit: "",
+        section: n.section || "Cinema", category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português", ptSub: "", readTime: "1 min", fig: "A", img: "", wikiFile: "", imgCredit: "",
         sourcePoints: [n.title], analysis: "Lê a notícia completa em " + n.source + ".", auto: true }));
       const limit = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
       const own = BASE_ARTICLES.filter(a => items.length < 12 || a.sortDate >= limit);
