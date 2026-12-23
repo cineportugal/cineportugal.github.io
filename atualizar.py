@@ -94,6 +94,17 @@ def ler(xml, fonte):
                "url": url, "section": seccao(titulo, fonte), "resumo": frases(descricao), "img": imagem,
                "sortDate": parsedate_to_datetime(i.findtext("pubDate")).date().isoformat()}
 
+def mais_leve(imagem, pagina):
+    """A mesma fotografia com cerca de 1024 px de largura, se a página a oferecer: pesa bem menos que a original."""
+    base, ext = os.path.splitext(imagem)
+    igual = re.escape(base.removesuffix("-scaled")) + r"-\d+x\d+" + re.escape(ext)
+    menores = [(int(w), u) for u, w in re.findall(r"""(https://[^\s"',]+)\s+(\d+)w""", pagina)
+               if 1000 <= int(w) <= 1400 and re.fullmatch(igual, u)]
+    return min(menores)[1] if menores else imagem
+
+assert mais_leve("https://a/f.jpg", "https://a/f-300x169.jpg 300w, https://a/f-1024x576.jpg 1024w") == "https://a/f-1024x576.jpg"
+assert mais_leve("https://a/f.jpg", "https://a/outra-1024x576.jpg 1024w") == "https://a/f.jpg"
+
 def completar(noticia):
     """Vai à página do artigo buscar a fotografia e o resumo que o feed não trouxe."""
     try:
@@ -101,7 +112,7 @@ def completar(noticia):
     except Exception as e:
         print(f"{noticia['url']}: sem página ({e})", file=sys.stderr)
         return
-    noticia["img"] = meta(pagina, "og:image") or noticia["img"]
+    noticia["img"] = mais_leve(meta(pagina, "og:image") or noticia["img"], pagina)
     resumo = frases(meta(pagina, "og:description"))
     if len(" ".join(resumo)) > len(" ".join(noticia["resumo"])):
         noticia["resumo"] = resumo
