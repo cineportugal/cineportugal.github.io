@@ -1,10 +1,12 @@
 """Recolhe notícias de cinema e audiovisual português (Google Notícias) para noticias.json."""
-import json, hashlib, sys, urllib.request, urllib.parse, datetime as dt, xml.etree.ElementTree as ET
+import json, hashlib, os, sys, urllib.request, urllib.parse, datetime as dt, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
 DIAS = 60        # notícias mais antigas do que isto saem do site
 MAXIMO = 20      # por secção
+MODELO = "claude-opus-5-6"
+CONTEXTOS = 15   # máximo de textos novos por execução, para limitar o custo
 PESQUISAS = {    # a ordem conta: uma notícia repetida fica na primeira secção que a encontrar
     "Festivais": '"festival de cinema" (Portugal OR Lisboa OR Porto)',
     "Séries": '"série portuguesa" OR "séries portuguesas"',
@@ -48,6 +50,36 @@ def juntar(antigas, novas, hoje):
             lista.append(n)
     return lista
 
+def pedir(cliente, noticia):
+    """Devolve um parágrafo de contexto, ou "" se não houver factos confirmados."""
+    mensagens = [{"role": "user", "content":
+        f"Notícia: {noticia['title']}\nFonte: {noticia['source']}\nData: {noticia['sortDate']}\n\n"
+        "Pesquisa na web e escreve, em português europeu, 2 a 4 frases de contexto que ajudem o leitor "
+        "e que o título não diz. Usa só factos que encontrares nas fontes. Sem títulos, listas, ligações "
+        "nem markdown. Responde apenas com o parágrafo; se não confirmares do que trata a notícia, "
+        "responde apenas SEM CONTEXTO."}]
+    for _ in range(3):  # pause_turn: a pesquisa continua no pedido seguinte
+        r = cliente.beta.messages.create(
+            model=MODELO, max_tokens=8000, messages=mensagens,
+            output_config={"effort": "low"},
+            tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 3}],
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+        if r.stop_reason != "pause_turn":
+            break
+        mensagens.append({"role": "assistant", "content": r.content})
+    if r.stop_reason != "end_turn":
+        return ""
+    texto = "".join(b.text for b in r.content if b.type == "text").strip()
+    return "" if "SEM CONTEXTO" in texto else texto
+
+def contextualizar(lista, cliente):
+    for n in [n for n in lista if "contexto" not in n][:CONTEXTOS]:
+        try:
+            n["contexto"] = pedir(cliente, n)
+        except Exception as e:  # as notícias são guardadas mesmo que o contexto falhe
+            print(f"Contexto: falhou ({e})", file=sys.stderr)
+            break
+
 if __name__ == "__main__":
     novas, falhas = [], 0
     for seccao, consulta in PESQUISAS.items():
@@ -64,6 +96,9 @@ if __name__ == "__main__":
     except FileNotFoundError:
         antigas = []
     lista = juntar(antigas, novas, dt.date.today())
+    if os.environ.get("ANTHROPIC_API_KEY"):  # sem chave, o site funciona sem os textos de contexto
+        import anthropic
+        contextualizar(lista, anthropic.Anthropic())
     with open(FICHEIRO, "w", encoding="utf-8") as f:
         json.dump(lista, f, ensure_ascii=False, indent=1)
     print(f"{len(lista)} notícias guardadas ({falhas} pesquisas falharam).")

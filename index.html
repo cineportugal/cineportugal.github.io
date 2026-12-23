@@ -868,7 +868,8 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .article-title { margin: 8px 0 12px; font-family: var(--font-display); font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 800; line-height: 0.98; }
 .article-deck { margin: 0 0 20px; font-size: 18px; color: var(--ink-soft); line-height: 1.45; }
 .article-section { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule-light); }
-.article-section.is-analysis { border-top: 0; border-left: 3px solid var(--accent); padding: 6px 0 6px 18px; margin-top: 24px; }
+.article-section.is-analysis { border-top: 0; border-left: 3px solid var(--accent); background: var(--surface); padding: 16px 18px 6px; margin-top: 24px; }
+.article-section.is-analysis small { display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
 .article-sec-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 .article-section p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.65; }
 .article-source-bar { margin-top: 24px; padding: 14px 16px; background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11px; }
@@ -3232,14 +3233,15 @@ function openModal(type, id) {
       <h1 class="article-title">${esc(a.title)}</h1>
       <p class="article-deck">${esc(a.excerpt)}</p>
       ${renderMedia(a, "ratio-wide", true)}
-      <div class="article-section">
+      ${pointsHtml ? `<div class="article-section">
         <h2 class="article-sec-label">Na fonte original</h2>
         ${pointsHtml}
-      </div>
-      <div class="article-section is-analysis">
+      </div>` : ""}
+      ${a.analysis ? `<div class="article-section is-analysis">
         <h2 class="article-sec-label">Contexto &amp; Análise</h2>
         <p>${esc(a.analysis)}</p>
-      </div>
+        ${a.auto ? "<small>Texto gerado por IA a partir de pesquisa na web. Pode conter erros.</small>" : ""}
+      </div>` : ""}
       <div class="article-source-bar">
         <span>Fonte: <strong>${esc(a.source)}</strong></span>
         <a class="source-link" href="${esc(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">Abrir publicação original ↗</a>
@@ -3838,7 +3840,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id: n.id, title: n.title, excerpt: "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
         date: new Date(n.sortDate).toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" }), sortDate: n.sortDate,
         section: n.section || "Cinema", category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português", ptSub: "", readTime: "1 min", fig: "A", img: "", wikiFile: "", imgCredit: "",
-        sourcePoints: [n.title], analysis: "Lê a notícia completa em " + n.source + ".", auto: true }));
+        sourcePoints: [], analysis: n.contexto || "", auto: true }));
       // o Google Notícias não envia imagens: empresta uma do arquivo, sempre a mesma para cada notícia
       const fotos = BASE_ARTICLES.filter(a => a.img);
       items.forEach(n => {
