@@ -2214,7 +2214,10 @@ let ALL_ARTICLES = [...BASE_ARTICLES];
 let activeCinemaSub = "Todos";
 let activeFestType = "Todos";
 let activeFestRegion = "Todas";
-let activeReleaseDayId = "21-dez";
+// abre as estreias no dia de hoje; fora do calendário (dez 2026 a mar 2027) fica no primeiro dia
+const HOJE = new Date();
+const MES_HOJE = { "2026-11": "dez", "2027-0": "jan", "2027-1": "fev", "2027-2": "mar" }[`${HOJE.getFullYear()}-${HOJE.getMonth()}`];
+let activeReleaseDayId = MES_HOJE ? `${String(HOJE.getDate()).padStart(2, "0")}-${MES_HOJE}` : "21-dez";
 let activeCreatorRole = "Todos";
 let activeChartCategory = "Todos";
 let g04Mode = "count";
@@ -3234,13 +3237,13 @@ function openModal(type, id) {
       <p class="article-deck">${esc(a.excerpt)}</p>
       ${renderMedia(a, "ratio-wide", true)}
       ${pointsHtml ? `<div class="article-section">
-        <h2 class="article-sec-label">Na fonte original</h2>
+        <h2 class="article-sec-label">${a.auto ? "O essencial" : "Na fonte original"}</h2>
         ${pointsHtml}
       </div>` : ""}
       ${a.analysis ? `<div class="article-section is-analysis">
         <h2 class="article-sec-label">Contexto &amp; Análise</h2>
         <p>${esc(a.analysis)}</p>
-        ${a.auto ? "<small>Texto gerado por IA a partir de pesquisa na web. Pode conter erros.</small>" : ""}
+        ${a.auto ? "<small>O essencial e o contexto são gerados por IA a partir de pesquisa na web. Podem conter erros.</small>" : ""}
       </div>` : ""}
       <div class="article-source-bar">
         <span>Fonte: <strong>${esc(a.source)}</strong></span>
@@ -3840,7 +3843,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id: n.id, title: n.title, excerpt: "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
         date: new Date(n.sortDate).toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" }), sortDate: n.sortDate,
         section: n.section || "Cinema", category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português", ptSub: "", readTime: "1 min", fig: "A", img: "", wikiFile: "", imgCredit: "",
-        sourcePoints: [], analysis: n.contexto || "", auto: true }));
+        sourcePoints: n.pontos || [], analysis: n.contexto || "", auto: true }));
       // o Google Notícias não envia imagens: banco de fotografias do arquivo, escolhidas pelo tema do título
       // (cada entrada: palavras do título e os ids dos artigos cujas fotografias servem esse tema)
       const BANCO = [

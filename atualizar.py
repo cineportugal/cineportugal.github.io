@@ -1,5 +1,5 @@
 """Recolhe notícias de cinema e audiovisual português (Google Notícias) para noticias.json."""
-import json, hashlib, os, sys, urllib.request, urllib.parse, datetime as dt, xml.etree.ElementTree as ET
+import json, hashlib, os, re, sys, unicodedata, urllib.request, urllib.parse, datetime as dt, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
@@ -15,7 +15,20 @@ PESQUISAS = {    # a ordem conta: uma notícia repetida fica na primeira secçã
 }
 
 # fontes sobretudo de mexericos sobre celebridades
-EXCLUIR = {"TVI", "Notícias de hoje - IOL", "Notícias de hoje", "Dioguinho", "rumores.pt"}
+EXCLUIR = {"TVI", "Notícias de hoje - IOL", "Notícias de hoje", "Dioguinho", "rumores.pt",
+           "pravdapt.com", "GZH", "TV Pampa", "Folha de Pernambuco", "A Gazeta"}
+# o Google Notícias procura no texto todo; o título tem de falar de cinema ou audiovisual
+TEMA = re.compile(r"filme|cinema|series?\b|televis|documentari|curtas?\b|metrage|realizador|\batri[zc]|\bator(es)?\b|"
+                  r"novela|oscar|goya|berlinale|cannes|fantasporto|indielisboa|doclisboa|motelx|tribeca|"
+                  r"\brtp\d?\b|\bsic\b|\btvi\b|animacao|festival de (veneza|roterdao|berlim)")
+
+def relevante(noticia):
+    titulo = unicodedata.normalize("NFD", noticia["title"].lower()).encode("ascii", "ignore").decode()
+    return (noticia.get("source") not in EXCLUIR and bool(TEMA.search(titulo))
+            and not titulo.startswith("onde ver"))  # guias de desporto na televisão
+
+assert relevante({"title": "Série portuguesa na Berlinale"})
+assert not relevante({"title": "Banco do Japão sobe taxa de juro"})
 
 def chave(titulo):
     return " ".join(titulo.casefold().split())
@@ -40,7 +53,7 @@ def juntar(antigas, novas, hoje):
     limite = (hoje - dt.timedelta(days=DIAS)).isoformat()
     unicas = {}
     for n in antigas + novas:  # as antigas primeiro: não mudam de secção nem de data
-        if n["sortDate"] >= limite and n.get("source") not in EXCLUIR:
+        if n["sortDate"] >= limite and relevante(n):
             unicas.setdefault(chave(n["title"]), n)
     contagem, lista = {}, []
     for n in sorted(unicas.values(), key=lambda n: n["sortDate"], reverse=True):
@@ -50,13 +63,22 @@ def juntar(antigas, novas, hoje):
             lista.append(n)
     return lista
 
+def separar(texto):
+    """Separa a resposta em (pontos, contexto); ([], "") se não vier no formato pedido."""
+    antes, marca, depois = texto.partition("CONTEXTO:")
+    pontos = [l.strip()[2:].strip() for l in antes.splitlines() if l.strip().startswith("- ")]
+    return (pontos, depois.strip()) if marca and pontos else ([], "")
+
+assert separar("- a\n- b\nCONTEXTO: c") == (["a", "b"], "c")
+
 def pedir(cliente, noticia):
-    """Devolve um parágrafo de contexto, ou "" se não houver factos confirmados."""
+    """Devolve (pontos, contexto); vazios se não houver factos confirmados."""
     mensagens = [{"role": "user", "content":
         f"Notícia: {noticia['title']}\nFonte: {noticia['source']}\nData: {noticia['sortDate']}\n\n"
-        "Pesquisa na web e escreve, em português europeu, 2 a 4 frases de contexto que ajudem o leitor "
-        "e que o título não diz. Usa só factos que encontrares nas fontes. Sem títulos, listas, ligações "
-        "nem markdown. Responde apenas com o parágrafo; se não confirmares do que trata a notícia, "
+        "Pesquisa esta notícia na web e escreve em português europeu, só com factos que encontrares "
+        "nas fontes. Primeiro, 2 ou 3 linhas começadas por '- ' com o essencial da notícia, uma frase "
+        "cada. Depois uma linha começada por 'CONTEXTO:' com 2 a 3 frases que expliquem o que a notícia "
+        "não diz. Sem mais texto, ligações nem markdown. Se não confirmares do que trata a notícia, "
         "responde apenas SEM CONTEXTO."}]
     for _ in range(3):  # pause_turn: a pesquisa continua no pedido seguinte
         r = cliente.beta.messages.create(
@@ -68,16 +90,15 @@ def pedir(cliente, noticia):
             break
         mensagens.append({"role": "assistant", "content": r.content})
     if r.stop_reason != "end_turn":
-        return ""
-    texto = "".join(b.text for b in r.content if b.type == "text").strip()
-    return "" if "SEM CONTEXTO" in texto else texto
+        return [], ""
+    return separar("".join(b.text for b in r.content if b.type == "text"))
 
 def contextualizar(lista, cliente):
     for n in [n for n in lista if "contexto" not in n][:CONTEXTOS]:
         try:
-            n["contexto"] = pedir(cliente, n)
+            n["pontos"], n["contexto"] = pedir(cliente, n)
         except Exception as e:  # as notícias são guardadas mesmo que o contexto falhe
-            print(f"Contexto: falhou ({e})", file=sys.stderr)
+            print(f"::warning::Contexto falhou: {type(e).__name__}: {e}")  # aparece no resumo do Actions
             break
 
 if __name__ == "__main__":
@@ -99,6 +120,8 @@ if __name__ == "__main__":
     if os.environ.get("ANTHROPIC_API_KEY"):  # sem chave, o site funciona sem os textos de contexto
         import anthropic
         contextualizar(lista, anthropic.Anthropic())
+    else:
+        print("::notice::Sem ANTHROPIC_API_KEY: as notícias ficam sem texto de contexto.")
     with open(FICHEIRO, "w", encoding="utf-8") as f:
         json.dump(lista, f, ensure_ascii=False, indent=1)
     print(f"{len(lista)} notícias guardadas ({falhas} pesquisas falharam).")
