@@ -278,8 +278,8 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   width: 100%; height: 100%; object-fit: cover;
   filter: var(--img-filter); transition: filter 0.3s ease, transform 0.35s ease;
 }
-.story-click:hover .media-frame img,
-.media-frame:hover img { filter: var(--img-filter-hover); transform: scale(1.025); }
+.story-click:hover .media-frame img:not(.veu),
+.media-frame:hover img:not(.veu) { filter: var(--img-filter-hover); transform: scale(1.025); }
 .media-fallback {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   justify-content: space-between; padding: 16px; background: var(--surface); color: var(--ink-soft);
@@ -622,7 +622,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   transition: filter 0.3s ease, transform 0.35s ease;
   z-index: 1;
 }
-.poster-card:hover .poster-art img.poster-real-img {
+.poster-card:hover .poster-art img.poster-real-img:not(.veu) {
   transform: scale(1.03);
 }
 .poster-art.has-real-poster::after {
@@ -786,8 +786,8 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   border: 3px solid var(--img-border); overflow: hidden; margin-bottom: 10px;
 }
 .creator-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: grayscale(100%) contrast(1.1); transition: filter 0.3s ease, transform 0.35s ease; }
-.creator-card:hover .creator-portrait img,
-.creator-portrait:hover img { filter: grayscale(0%) contrast(1.06); transform: scale(1.025); }
+.creator-card:hover .creator-portrait img:not(.veu),
+.creator-portrait:hover img:not(.veu) { filter: grayscale(0%) contrast(1.06); transform: scale(1.025); }
 .photo-credit { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 7px 5px; background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; font-size: 10px; line-height: 1.25; }
 .creator-portrait:not(:has(img)) .photo-credit { display: none; }
 .creator-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; background: var(--surface); }
@@ -959,15 +959,13 @@ footer { border-top: 6px solid var(--vermelho); padding-block: 30px 44px; font-s
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--reveal-delay, 0ms); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-/* cada fotografia chega como por trás de vidro fosco e clareia até à cor (initRevelarFotos) */
-.media-frame img.veu, .poster-art img.veu, .creator-portrait img.veu { filter: grayscale(1) blur(16px) brightness(1.2); transform: scale(1.14); }
-.media-frame img.luz, .poster-art img.luz, .creator-portrait img.luz { animation: revelar 2.2s cubic-bezier(.25, .8, .25, 1) var(--atraso, 0ms) both; }
-.media-frame img.luz-feita, .poster-art img.luz-feita, .creator-portrait img.luz-feita { filter: grayscale(0) contrast(1.02); }
-@keyframes revelar {
-  from { filter: grayscale(1) blur(16px) brightness(1.2) saturate(1); transform: scale(1.14); }
-  55% { filter: grayscale(.2) blur(3px) brightness(1.08) saturate(1.4); transform: scale(1.035); }
-  to { filter: grayscale(0) blur(0px) brightness(1) saturate(1); transform: scale(1); }
+/* cada fotografia ganha nitidez e cor à medida que sobe no ecrã: initRevelarFotos dá o --p, de 0 a 1 */
+.media-frame img.veu, .poster-art img.veu, .creator-portrait img.veu {
+  filter: grayscale(calc(1 - var(--p, 0))) blur(calc((1 - var(--p, 0)) * 16px)) brightness(calc(1.2 - var(--p, 0) * .2)) saturate(calc(1 + var(--p, 0) * (1 - var(--p, 0)) * 1.6));
+  transform: scale(calc(1.14 - var(--p, 0) * .14));
+  transition: filter 1s cubic-bezier(.25, .8, .25, 1), transform 1s cubic-bezier(.25, .8, .25, 1);
 }
+.media-frame img.luz-feita, .poster-art img.luz-feita, .creator-portrait img.luz-feita { filter: none; }
 
 body.modal-open { overflow: hidden; }
 .modal-backdrop {
@@ -1153,6 +1151,7 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
     transition: none !important; transform: none !important; opacity: 1 !important;
   }
   .chart-block:not(.is-drawn) .donut-arc { stroke-dasharray: none; }
+  .media-frame img.veu, .poster-art img.veu, .creator-portrait img.veu { transform: none; }
 }
 
 .kw { color: var(--kw); font-weight: inherit; }
@@ -3551,7 +3550,7 @@ function rebuildLoupeClone() {
   clone.removeAttribute("id");
   clone.classList.remove("loupe-active");
   clone.querySelector(".masthead")?.classList.remove("colado");
-  clone.querySelectorAll("img.veu, img.luz").forEach(img => { img.classList.remove("veu", "luz"); img.classList.add("luz-feita"); });
+  clone.querySelectorAll("img.veu").forEach(img => img.classList.replace("veu", "luz-feita"));
   clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
   clone.querySelectorAll("a, button, input").forEach(el => el.setAttribute("tabindex", "-1"));
   clone.querySelectorAll(".reveal").forEach(el => {
@@ -3896,25 +3895,31 @@ function initScrollDynamics() {
   }, { passive: true });
 }
 
-// cada fotografia chega desfocada e clareia até à cor quando entra no ecrã; com menos movimento, nada muda
+// cada fotografia ganha nitidez e cor à medida que sobe no ecrã (ou quando aparece), e já não volta atrás
 function initRevelarFotos() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const revelar = (img, ordem) => {
-    img.style.setProperty("--atraso", `${Math.min(ordem, 4) * 110}ms`);
-    img.classList.replace("veu", "luz");
-    img.addEventListener("animationend", () => img.classList.replace("luz", "luz-feita"), { once: true });
-  };
-  const vista = new IntersectionObserver(entradas => entradas.filter(e => e.isIntersecting).forEach((e, ordem) => {
-    const img = e.target;
-    vista.unobserve(img);
-    if (img.complete) revelar(img, ordem);
-    else img.addEventListener("load", () => revelar(img, ordem), { once: true });
-  }), { threshold: 0.12 });
+  if (!("IntersectionObserver" in window)) return;
+  const vista = new IntersectionObserver(entradas => entradas.forEach(e => {
+    const moldura = e.target, img = moldura.querySelector(":scope > img");
+    if (!e.isIntersecting || !img) return;
+    // completa com a moldura quase toda à vista, ou quase dois terços de ecrã; nas janelas, logo que aparece
+    const todo = moldura.closest("#modalBody") || e.boundingClientRect.top < 0;
+    const p = todo ? 1 : Math.min(1, e.intersectionRect.height / Math.min(moldura.offsetHeight * .95, innerHeight * .65));
+    img.p = Math.max(img.p || 0, p);
+    const aplicar = () => {
+      img.style.setProperty("--p", img.p.toFixed(3));
+      if (img.p < 1) return;
+      vista.unobserve(moldura);
+      img.addEventListener("transitionend", () => img.classList.replace("veu", "luz-feita"), { once: true });
+    };
+    if (img.complete) aplicar();
+    else img.addEventListener("load", aplicar, { once: true });
+  }), { threshold: Array.from({ length: 41 }, (_, i) => i / 40) });
   const preparar = () => document.querySelectorAll(".media-frame > img, .poster-art > img, .creator-portrait > img").forEach(img => {
     if (img.dataset.luz) return;
     img.dataset.luz = "1";
     img.classList.add("veu");
-    vista.observe(img);
+    vista.unobserve(img.parentElement); // voltar a observar dá logo o estado atual
+    vista.observe(img.parentElement);
   });
   new MutationObserver(preparar).observe(document.body, { childList: true, subtree: true });
   preparar();
