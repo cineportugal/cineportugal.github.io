@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f3f2ed">
 <meta name="description" content="CinePortugal — Jornal independente de cinema português, séries, televisão, festivais, estreias com programação detalhada na Grande Lisboa, realizadores e técnicos, e estatísticas interativas.">
 <title>CinePortugal — Jornal de Cinema Português</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230f0f0e'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='36' fill='%23f3f2ed'%3EC%3Ctspan fill='%23c9605a'%3EP%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23c22f2a'/%3E%3Cpath fill='%23fff' d='M480.6200866699219 -8.048538208007812Q830.722412109375 -8.048538208007812 881.0455322265625 171.75466918945312Q931.3685913085938 351.557861328125 931.3685913085938 563.693359375H582.3825073242188Q582.3825073242188 318.184814453125 557.8211669921875 277.4830627441406Q533.2598876953125 236.7813262939453 480.26849365234375 236.7813262939453Q426.0770263671875 236.7813262939453 398.9820251464844 280.7560729980469Q371.88702392578125 324.7308349609375 371.88702392578125 679.3572998046875Q371.88702392578125 1031.244873046875 399.624267578125 1074.679931640625Q427.36151123046875 1118.1148681640625 480.26849365234375 1118.1148681640625Q533.611328125 1118.1148681640625 557.9969482421875 1077.73486328125Q582.3825073242188 1037.35498046875 582.3825073242188 786.9736938476562H931.3685913085938Q931.3685913085938 1009.5325317382812 881.7847900390625 1186.2386474609375Q832.2010498046875 1362.9447021484375 479.2142333984375 1362.9447021484375Q134.37124633789062 1362.9447021484375 79.37540435791016 1182.559326171875Q24.379558563232422 1002.1740112304688 24.379558563232422 679.3572998046875Q24.379558563232422 357.9706726074219 79.47247314453125 174.9610595703125Q134.5653839111328 -8.048538208007812 480.6200866699219 -8.048538208007812ZM1047.3973541259766 0.0H1394.1531982421875V351.51092529296875H1624.309326171875Q1856.4991455078125 351.51092529296875 1888.78564453125 510.85894775390625Q1921.0721435546875 670.2069702148438 1921.0721435546875 852.8641967773438Q1921.0721435546875 1033.76416015625 1889.5249633789062 1191.882080078125Q1857.977783203125 1350.0 1624.309326171875 1350.0H1047.3973541259766V0.0ZM1394.1531982421875 596.3408203125V1105.170166015625H1503.7074890136719Q1548.140625 1105.170166015625 1561.9071655273438 1051.6624755859375Q1575.6737060546875 998.1547241210938 1575.6737060546875 851.87353515625Q1575.6737060546875 704.2892456054688 1562.646484375 650.3150634765625Q1549.6192626953125 596.3408203125 1503.7074890136719 596.3408203125H1394.1531982421875Z' transform='matrix%280.03480 0 0 -0.03480 16.15 73.49%29'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://cineportugal.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
@@ -165,7 +165,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
   gap: 16px; padding-block: 20px 16px;
 }
-.masthead-note { font-size: 13px; color: var(--muted); max-width: 240px; line-height: 1.35; }
 .brand-btn { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .brand-sub {
   font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
@@ -1148,15 +1147,6 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
 .x-label { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; margin-bottom: 8px; } .x-label input { display: block; width: 100%; accent-color: #8b1a1a; }
 .x-chart .chart-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
 
-.logo4 { display: block; width: clamp(130px, 12vw, 170px); height: auto; overflow: visible; font-family: var(--font-display); font-weight: 800; fill: var(--ink); }
-.logo4 .pt { fill: #8b1a1a; } html[data-theme="dark"] .logo4 .pt { fill: #c9605a; }
-@media (max-width: 720px) {
-  .masthead-tools { flex-direction: column; align-items: flex-end; }
-  .logo4 { width: 86px; }
-  .masthead-tools .menu-btn { order: 1; }
-  .masthead-tools .theme-toggle { order: 2; width: 124px; white-space: nowrap; justify-content: center; padding: 7px 12px; }
-  .masthead-tools .theme-toggle #themeLabel { display: inline; }
-}
 .cal-day.has-highlight:not(.is-active) { background: rgba(139,26,26,.14); border-color: #8b1a1a; }
 .cal-dot { width: 9px; height: 9px; flex: none; border-radius: 1px; transform: rotate(45deg); background: #8b1a1a; }
 .cal-dot.is-premiere { background: transparent; border: 1.5px solid var(--muted); border-radius: 50%; width: 7px; height: 7px; opacity: .7; transform: none; }
@@ -1179,6 +1169,34 @@ body { transition: none; }
 .wheel { height: 52px; }
 .brand-sub { text-wrap: balance; }
 #editorialModal:not(.is-open) { transition: opacity .4s ease, visibility 0s linear .4s; }
+.marca { display: block; height: auto; }
+.marca .m-fundo { fill: #c22f2a; } .marca .m-cine, .marca .m-port { fill: #fff; }
+html[data-theme="dark"] .marca .m-fundo { fill: var(--ink); }
+html[data-theme="dark"] .marca .m-cine { fill: var(--bg); }
+html[data-theme="dark"] .marca .m-port { fill: #c22f2a; }
+.marca-linha { width: clamp(270px, 29vw, 390px); }
+.marca-quad { display: none; width: 88px; }
+.ico { display: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico .i-sol, .ico .i-x, html[data-theme="dark"] .ico .i-lua, .menu-btn[aria-expanded="true"] .ico .i-menu { display: none; }
+html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x { display: inline; }
+@media (min-width: 721px) {
+  .masthead-top { grid-template-columns: auto minmax(0, 1fr); padding-block: 18px 14px; }
+  .brand-btn { align-items: flex-start; text-align: left; gap: 7px; }
+  .primary-nav { justify-content: flex-start; }
+}
+@media (min-width: 1100px) { .primary-nav { justify-content: space-between; } }
+@media (max-width: 720px) {
+  .marca-linha { display: none; }
+  .marca-quad { display: block; }
+  .masthead-top { grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: start; padding-block: 12px 10px; }
+  .masthead-tools { display: contents; }
+  .brand-btn { grid-column: 2; grid-row: 1; justify-self: center; align-items: center; text-align: center; gap: 7px; min-width: 0; }
+  .brand-sub { white-space: nowrap; font-size: 8px; letter-spacing: 0.04em; }
+  .masthead-tools .theme-toggle, .masthead-tools .menu-btn { grid-row: 1; width: 44px; height: 44px; margin-top: 22px; padding: 0; justify-content: center; border: 1px solid var(--rule-light); background: transparent; }
+  .masthead-tools .theme-toggle { grid-column: 1; }
+  .masthead-tools .menu-btn { grid-column: 3; }
+  .masthead-tools .ico { display: block; }
+}
 </style>
 </head>
 <body>
@@ -1191,9 +1209,8 @@ body { transition: none; }
   <header class="masthead">
     <div class="wrap">
       <div class="masthead-top">
-        <div class="masthead-note" aria-hidden="true"></div>
         <button type="button" class="brand-btn" data-view="inicio" title="Voltar ao início">
-          <svg class="logo4" viewBox="0 0 300 140" role="img" aria-label="CinePortugal"></svg>
+          <svg class="marca marca-linha" viewBox="-243 -230 9424 1810" role="img" aria-label="CinePortugal"><rect class="m-fundo" x="-243" y="-230" width="9424" height="1810"/><g transform="matrix(1 0 0 -1 0 1350)"><path class="m-cine" d="M356.0 -8.0Q683.4 -8.0 691.7 174.9Q700.1 357.8 700.1 569.1L385.4 569.1Q385.4 286.4 381.8 253.5Q378.1 220.7 357.5 220.7Q336.6 220.7 333.4 253.9Q330.1 287.2 330.1 679.7Q330.1 1068.9 334.2 1101.7Q338.2 1134.4 357.5 1134.4Q378.1 1134.4 381.8 1101.3Q385.4 1068.3 385.4 779.6L700.1 779.6Q700.1 1003.6 692.6 1183.3Q685.2 1363.1 354.3 1363.1Q33.6 1363.1 25.5 1182.0Q17.3 1000.9 17.3 679.7Q17.3 360.3 25.6 176.2Q33.8 -8.0 356.0 -8.0ZM779.2 0.0L1035.8 0.0L1154.0 1350.0L779.2 1350.0L779.2 0.0ZM1116.7 0.0L1425.8 0.0L1523.9 1121.4L1531.6 1121.4L1501.8 0.0L1994.7 0.0L2112.8 1350.0L1802.0 1350.0L1698.0 238.9L1693.9 238.9L1719.8 1350.0L1234.8 1350.0L1116.7 0.0ZM2074.7 0.0L2600.9 0.0L2600.9 228.7L2447.9 228.7L2447.9 570.8L2596.2 570.8L2596.2 795.4L2447.9 795.4L2447.9 1121.3L2600.9 1121.3L2600.9 1350.0L2192.8 1350.0L2074.7 0.0Z"/><path class="m-port" d="M2836.7 0.0L3191.2 0.0L3191.2 350.7L3347.6 350.7Q3580.5 350.7 3585.4 520.4Q3590.2 690.1 3590.2 853.3Q3590.2 1014.5 3586.3 1182.2Q3582.4 1350.0 3347.6 1350.0L2836.7 1350.0L2836.7 0.0ZM3191.2 608.0L3191.2 1092.8L3211.5 1092.8Q3232.4 1092.8 3234.2 1048.1Q3235.9 1003.4 3235.9 852.3Q3235.9 699.3 3235.1 653.6Q3234.3 608.0 3211.5 608.0L3191.2 608.0ZM4022.6 -8.2Q4381.8 -8.2 4391.5 179.4Q4401.2 367.0 4401.2 675.9Q4401.2 986.8 4391.5 1175.4Q4381.8 1363.9 4022.6 1363.9Q3663.4 1363.9 3654.6 1176.4Q3645.9 988.8 3645.9 675.9Q3645.9 367.0 3655.6 179.4Q3665.3 -8.2 4022.6 -8.2ZM4022.6 249.0Q4006.4 249.0 4001.5 274.8Q3996.6 300.5 3996.6 675.9Q3996.6 1063.0 4001.5 1084.8Q4006.4 1106.7 4022.6 1106.7Q4040.7 1106.7 4045.7 1084.8Q4050.6 1063.0 4050.6 675.9Q4050.6 300.5 4045.7 274.8Q4040.7 249.0 4022.6 249.0ZM4456.7 0.0L4813.2 0.0L4813.2 577.3L4980.0 577.3Q5206.0 577.3 5210.3 703.8Q5214.6 830.3 5214.6 942.3Q5214.6 1058.3 5210.6 1204.1Q5206.6 1350.0 4979.3 1350.0L4456.7 1350.0L4456.7 0.0ZM4873.0 0.0L5231.7 0.0L5160.2 643.6L4824.8 614.5L4873.0 0.0ZM4813.2 795.0L4813.2 1092.8L4834.7 1092.8Q4855.3 1092.8 4856.7 1056.1Q4858.1 1019.4 4858.1 942.0Q4858.1 868.4 4857.7 831.7Q4857.2 795.0 4834.7 795.0L4813.2 795.0ZM5402.4 0.0L5756.9 0.0L5756.9 1092.8L5896.9 1092.8L5896.9 1350.0L5262.3 1350.0L5262.3 1092.8L5402.4 1092.8L5402.4 0.0ZM6335.3 -6.1Q6542.1 -6.1 6628.2 60.7Q6714.3 127.5 6714.3 276.5L6714.3 1350.0L6359.7 1350.0L6359.7 326.4Q6359.7 289.3 6355.8 270.2Q6352.0 251.2 6335.3 251.2Q6318.6 251.2 6314.8 270.3Q6310.9 289.4 6310.9 326.4L6310.9 1350.0L5956.3 1350.0L5956.3 276.5Q5956.3 127.5 6042.4 60.7Q6128.5 -6.1 6335.3 -6.1ZM7094.7 -8.0Q7257.3 -6.1 7310.4 92.8L7361.5 0.0L7528.1 0.0L7528.1 706.1L7156.7 706.1L7156.7 470.2L7187.1 470.2L7187.1 468.1Q7187.3 310.4 7180.6 279.8Q7173.8 249.2 7157.5 249.2Q7133.1 249.2 7128.8 301.7Q7124.6 354.2 7124.6 650.9Q7124.6 1055.3 7129.3 1081.0Q7134.0 1106.8 7149.7 1106.8Q7168.0 1106.8 7170.4 1082.8Q7172.8 1058.9 7173.5 846.8L7528.1 846.8Q7527.5 994.2 7519.6 1179.1Q7511.7 1363.9 7149.6 1363.9Q6787.8 1363.9 6778.8 1177.9Q6769.9 991.8 6769.9 680.0Q6769.9 379.9 6779.0 185.9Q6788.1 -8.0 7094.7 -8.0ZM7575.5 0.0L7932.7 0.0L7943.4 312.5L7992.3 312.5L8002.0 0.0L8359.2 0.0L8242.3 1351.9L7688.6 1351.9L7575.5 0.0ZM7946.9 569.1L7964.5 1099.2L7970.3 1099.2L7988.9 569.1L7946.9 569.1ZM8409.7 0.0L8920.9 0.0L8920.9 253.4L8764.2 253.4L8764.2 1350.0L8409.7 1350.0L8409.7 0.0Z"/></g></svg><svg class="marca marca-quad" viewBox="0 0 1000 1000" role="img" aria-label="CinePortugal"><rect class="m-fundo" width="1000" height="1000"/><path class="m-cine" d="M356.0 -8.0Q683.4 -8.0 691.7 174.9Q700.1 357.8 700.1 569.1L385.4 569.1Q385.4 286.4 381.8 253.5Q378.1 220.7 357.5 220.7Q336.6 220.7 333.4 253.9Q330.1 287.2 330.1 679.7Q330.1 1068.9 334.2 1101.7Q338.2 1134.4 357.5 1134.4Q378.1 1134.4 381.8 1101.3Q385.4 1068.3 385.4 779.6L700.1 779.6Q700.1 1003.6 692.6 1183.3Q685.2 1363.1 354.3 1363.1Q33.6 1363.1 25.5 1182.0Q17.3 1000.9 17.3 679.7Q17.3 360.3 25.6 176.2Q33.8 -8.0 356.0 -8.0ZM751.2 0.0L1007.8 0.0L1126.0 1350.0L751.2 1350.0L751.2 0.0ZM1073.9 0.0L1383.0 0.0L1481.1 1121.4L1488.8 1121.4L1459.0 0.0L1951.9 0.0L2070.0 1350.0L1759.2 1350.0L1655.2 238.9L1651.1 238.9L1677.0 1350.0L1192.0 1350.0L1073.9 0.0ZM2016.9 0.0L2543.1 0.0L2543.1 228.7L2390.1 228.7L2390.1 570.8L2538.4 570.8L2538.4 795.4L2390.1 795.4L2390.1 1121.3L2543.1 1121.3L2543.1 1350.0L2135.0 1350.0L2016.9 0.0Z" transform="matrix(0.34841 0 0 -0.35206 53.97 535.29)"/><path class="m-port" d="M12.0 0.0H360.0V352.0H502.0Q732.0 352.0 732.0 523.0Q732.0 694.0 732.0 854.0Q732.0 1012.0 733.0 1181.0Q734.0 1350.0 502.0 1350.0H12.0V0.0ZM360.0 606.0V1096.0H366.0Q384.0 1096.0 384.0 1051.0Q384.0 1006.0 384.0 853.0155029296875Q384.0 698.0 385.0 652.0Q386.0 606.0 366.0 606.0H360.0ZM1125.0 -8.0Q1481.0 -8.0 1482.0 180.0Q1483.0 368.0 1483.0 676.0Q1483.0 986.0 1482.0 1175.0Q1481.0 1364.0 1125.0 1364.0Q769.0 1364.0 769.0 1176.0Q769.0 988.0 769.0 676.0Q769.0 368.0 770.0 180.0Q771.0 -8.0 1125.0 -8.0ZM1125.0 246.0Q1115.0 246.0 1114.0 270.0Q1113.0 294.0 1113.0 676.0Q1113.0 1070.0 1114.0 1090.0Q1115.0 1110.0 1125.0 1110.0Q1137.0 1110.0 1138.0 1090.0Q1139.0 1070.0 1139.0 676.0Q1139.0 294.0 1138.0 270.0Q1137.0 246.0 1125.0 246.0ZM1518.0 0.0H1868.0V582.0H2020.0Q2244.0 582.0 2243.0 709.0Q2242.0 836.0 2242.0 944.0Q2242.0 1056.0 2243.0 1203.0Q2244.0 1350.0 2018.0 1350.0H1518.0V0.0ZM1908.0 0.0H2258.0L2204.0 644.0L1876.0 614.0L1908.0 0.0ZM1868.0 796.0V1096.0H1874.0Q1892.0 1096.0 1892.0 1059.0Q1892.0 1022.0 1892.0 944.0Q1892.0 870.0 1893.0 833.0Q1894.0 796.0 1874.0 796.0H1868.0ZM2394.0 0.0H2742.0V1096.0H2866.0V1350.0H2270.0V1096.0H2394.0V0.0ZM3265.0 -6.0Q3463.0 -6.0 3544.0 58.0Q3625.0 122.0 3625.0 264.0V1350.0H3277.0V314.0Q3277.0 282.0 3276.0 265.0Q3275.0 248.0 3265.0 248.0Q3255.0 248.0 3254.0 265.0Q3253.0 282.0 3253.0 314.0V1350.0H2905.0V264.0Q2905.0 122.0 2986.0 58.0Q3067.0 -6.0 3265.0 -6.0ZM3964.0 -8.0Q4118.0 -6.0 4168.0 90.0L4219.0 0.0H4380.0V704.0H4026.0V470.0H4047.0V468.0Q4048.0 307.0 4043.5 276.5Q4039.0 246.0 4028.0 246.0Q4009.0 246.0 4008.5 297.5Q4008.0 349.0 4008.0 650.0Q4008.0 1062.0 4009.0 1086.0Q4010.0 1110.0 4020.0 1110.0Q4033.0 1110.0 4032.5 1086.5Q4032.0 1063.0 4032.0 846.0H4380.0Q4380.0 991.0 4380.5 1177.5Q4381.0 1364.0 4020.0 1364.0Q3661.0 1364.0 3660.5 1177.5Q3660.0 991.0 3660.0 680.0Q3660.0 381.0 3661.0 186.5Q3662.0 -8.0 3964.0 -8.0ZM4407.0 0.0H4757.0L4764.0 314.0H4791.0L4797.0 0.0H5147.0L5049.0 1352.0H4501.0L4407.0 0.0ZM4763.0 568.0 4774.0 1100.0H4780.0L4792.0 568.0H4763.0ZM5177.0 0.0H5659.0V250.0H5525.0V1350.0H5177.0V0.0Z" transform="matrix(0.15583 0 0 -0.26646 58.13 940.00)"/></svg>
           <span class="brand-sub">Cinema · Séries · Televisão · Festivais · Estreias</span>
         </button>
         <div class="masthead-tools">
@@ -1209,9 +1226,9 @@ body { transition: none; }
             <span id="loupeGlobalLabel">Lupa</span>
           </button>
           <button type="button" class="theme-toggle" id="themeToggle" title="Alternar entre tema claro e escuro">
-            <span id="themeLabel">Câmara Escura</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="i-lua" d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10z"/><g class="i-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span id="themeLabel">Câmara Escura</span>
           </button>
-          <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+          <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menu" title="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="i-menu" d="M3 6h18M3 12h18M3 18h18"/><path class="i-x" d="M5 5l14 14M19 5L5 19"/></svg></button>
         </div>
       </div>
 
@@ -4337,27 +4354,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 </script>
 
-<script>
-(() => {
-  // Logótipo: alinha os contornos reais das letras, não as caixas
-  const svg = document.querySelector(".logo4"), c = document.createElement("canvas").getContext("2d"), W = 300;
-  const draw = () => {
-    const fam = getComputedStyle(svg).fontFamily, ink = (t, size) => { c.font = `800 ${size}px ${fam}`; return c.measureText(t); };
-    const top = ink("CINE", 100), k = W / (top.actualBoundingBoxLeft + top.actualBoundingBoxRight), big = 100 * k;
-    const h = top.actualBoundingBoxAscent * k, size = big * .27;
-    const L = [..."PORTUGAL"].map(ch => ({ ch, m: ink(ch, size) }));
-    const width = l => l.m.actualBoundingBoxLeft + l.m.actualBoundingBoxRight;
-    const inset = 3;
-    const gap = (W - inset - L.reduce((n, l) => n + width(l), 0)) / (L.length - 1);
-    const y = h + Math.max(...L.map(l => l.m.actualBoundingBoxAscent)) + h * .13;
-    let x = inset;
-    svg.innerHTML = `<text x="${top.actualBoundingBoxLeft * k}" y="${h}" font-size="${big}">CINE</text>` + L.map(l => {
-      const out = `<text class="pt" x="${x + l.m.actualBoundingBoxLeft}" y="${y}" font-size="${size}">${l.ch}</text>`; x += width(l) + gap; return out; }).join("");
-    svg.setAttribute("viewBox", `0 0 ${W} ${y + 3}`);
-  };
-  draw(); document.fonts.load('800 100px "Barlow Condensed"').then(draw, draw); document.fonts.ready.then(draw); document.fonts.addEventListener("loadingdone", draw);
-})();
-</script>
+
 
 
 
