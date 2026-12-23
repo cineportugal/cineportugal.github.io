@@ -1,5 +1,6 @@
-"""Recolhe notícias de cinema e audiovisual português, dos feeds dos próprios sites, para noticias.json."""
-import json, hashlib, html, os, re, sys, unicodedata, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+"""Recolhe notícias de cinema e audiovisual português, dos feeds dos próprios sites, para noticias.json.
+Com a chave do TMDB, escreve também filmes.json: próximas estreias e o que se pode ver em casa."""
+import json, hashlib, html, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
@@ -8,8 +9,11 @@ MAXIMO = 20      # por secção
 MODELO = "claude-opus-5-6"
 CONTEXTOS = 15   # máximo de textos novos por execução, para limitar o custo
 RESUMO = 420     # máximo de letras copiadas de cada artigo: é um excerto, o artigo lê-se na fonte
+TMDB = "https://api.themoviedb.org/3/"
+CARTAZ = "https://image.tmdb.org/t/p/w500"
+INICIO = dt.date(2026, 12, 1)  # primeiro mês do calendário do site
+# a filmSPOT saiu: as condições do site não permitem reutilizar textos nem imagens sem autorização escrita
 FEEDS = {
-    "filmSPOT": "https://filmspot.pt/feed/",
     "C7nema": "https://c7nema.net/feed/",
     "Cinema Sétima Arte": "https://www.cinema7arte.com/feed/",
     "RTP": "https://www.rtp.pt/noticias/rss/cultura",
@@ -60,8 +64,8 @@ assert relevante("Série portuguesa na Berlinale", "")
 assert not relevante("Morreu Clint Eastwood", "O ator norte-americano morreu aos 96 anos.")
 assert frases("<p>Um. Dois.</p> O post X aparece primeiro no Y.") == ["Um.", "Dois."]
 
-def abrir(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+def abrir(url, cabecalhos=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", **(cabecalhos or {})})
     return urllib.request.urlopen(req, timeout=30).read()
 
 def meta(pagina, nome):
@@ -108,7 +112,7 @@ def juntar(antigas, novas, hoje):
     limite = (hoje - dt.timedelta(days=DIAS)).isoformat()
     unicas = {}
     for n in antigas + novas:  # as antigas primeiro: não mudam de secção nem de data
-        if n["sortDate"] >= limite and "resumo" in n:  # sem resumo: recolha antiga do Google
+        if n["sortDate"] >= limite and "resumo" in n and n.get("source") in FEEDS:  # sem resumo: recolha antiga do Google
             unicas.setdefault(chave(n["title"]), n)
     contagem, lista = {}, []
     for n in sorted(unicas.values(), key=lambda n: n["sortDate"], reverse=True):
@@ -149,6 +153,87 @@ def contextualizar(lista, cliente):
             print(f"::warning::Contexto falhou: {type(e).__name__}: {e}")  # aparece no resumo do Actions
             break
 
+def tmdb(chave, caminho, **pedido):
+    cabecalhos = {"Accept": "application/json"}
+    if len(chave) > 40:  # "API Read Access Token" (comprido); a "API Key" (curta) vai no endereço
+        cabecalhos["Authorization"] = "Bearer " + chave
+    else:
+        pedido["api_key"] = chave
+    return json.loads(abrir(TMDB + caminho + "?" + urllib.parse.urlencode({"language": "pt-PT", **pedido}), cabecalhos))
+
+def data_pt(filme, de, ate):
+    """Primeiro dia, dentro do intervalo, em que o filme chega às salas portuguesas (tipos 2 e 3)."""
+    dias = (d["release_date"][:10] for r in filme.get("release_dates", {}).get("results", []) if r["iso_3166_1"] == "PT"
+            for d in r["release_dates"] if d["type"] in (2, 3))
+    return min((d for d in dias if de <= d <= ate), default="")
+
+assert data_pt({"release_dates": {"results": [{"iso_3166_1": "PT", "release_dates": [
+    {"type": 1, "release_date": "2027-01-01T00:00:00.000Z"}, {"type": 3, "release_date": "2027-01-07T00:00:00.000Z"}]}]}},
+    "2027-01-01", "2027-02-01") == "2027-01-07"
+
+def cartaz(item):
+    return CARTAZ + item["poster_path"] if item.get("poster_path") else ""
+
+def estreias(chave, hoje):
+    de, ate = max(hoje - dt.timedelta(days=60), INICIO).isoformat(), (hoje + dt.timedelta(days=120)).isoformat()
+    ids, pagina, paginas = [], 1, 1
+    while pagina <= min(paginas, 25):
+        r = tmdb(chave, "discover/movie", region="PT", with_release_type="2|3", page=pagina,
+                 **{"release_date.gte": de, "release_date.lte": ate})
+        ids += [f["id"] for f in r["results"]]
+        paginas, pagina = r["total_pages"], pagina + 1
+    lista = []
+    for i in dict.fromkeys(ids):
+        try:
+            f = tmdb(chave, f"movie/{i}", append_to_response="release_dates,credits,translations")
+        except urllib.error.URLError:  # um filme com problemas não pára os outros
+            continue
+        data = data_pt(f, de, ate)
+        if not data:
+            continue
+        sinopse = f.get("overview") or next((t["data"]["overview"] for t in f.get("translations", {}).get("translations", [])
+                                             if t["iso_639_1"] == "pt" and t["data"].get("overview")), "")  # serve a do Brasil
+        lista.append({"id": i, "data": data, "titulo": f["title"], "original": f.get("original_title", ""),
+                      "ano": (f.get("release_date") or data)[:4], "duracao": f.get("runtime") or 0,
+                      "realizador": ", ".join(p["name"] for p in f.get("credits", {}).get("crew", []) if p["job"] == "Director"),
+                      "sinopse": sinopse, "poster": cartaz(f)})
+    return sorted(lista, key=lambda e: e["data"])
+
+def servicos(portugal, *formas):
+    return list(dict.fromkeys(p["provider_name"] for forma in formas for p in portugal.get(forma, [])))
+
+def ondever(chave):
+    """Filmes e séries portugueses mais procurados que se podem ver em casa, em Portugal."""
+    lista = []
+    for caminho, tipo, extra in (("movie", "Filme", {}), ("tv", "Série", {"without_genres": "10763|10764|10767"})):
+        # sem noticiários, reality shows nem talk shows
+        r = tmdb(chave, "discover/" + caminho, with_origin_country="PT", watch_region="PT", sort_by="popularity.desc",
+                 with_watch_monetization_types="flatrate|free|ads|rent|buy", **extra)
+        for item in r["results"]:
+            try:
+                f = tmdb(chave, f"{caminho}/{item['id']}", append_to_response="watch/providers")
+            except urllib.error.URLError:
+                continue
+            pt = f.get("watch/providers", {}).get("results", {}).get("PT", {})
+            ver, alugar = servicos(pt, "flatrate", "free", "ads"), servicos(pt, "rent", "buy")
+            if ver or alugar:
+                lista.append({"titulo": f.get("title") or f.get("name"), "tipo": tipo,
+                              "ano": (f.get("release_date") or f.get("first_air_date") or "")[:4],
+                              "poster": cartaz(f), "plataformas": ver, "alugar": alugar, "url": pt.get("link", "")})
+    return lista
+
+def atualizar_filmes(chave):
+    try:
+        filmes = {"estreias": estreias(chave, dt.date.today()), "ondever": ondever(chave)}
+        if not filmes["estreias"]:
+            raise ValueError("a resposta não trouxe estreias")
+    except Exception as e:  # as notícias já estão guardadas; o ficheiro anterior fica como está
+        print(f"::warning::TMDB falhou: {type(e).__name__}: {e}")
+        return
+    with open("filmes.json", "w", encoding="utf-8") as f:
+        json.dump(filmes, f, ensure_ascii=False, indent=1)
+    print(f"{len(filmes['estreias'])} estreias e {len(filmes['ondever'])} títulos para ver em casa.")
+
 if __name__ == "__main__":
     try:
         with open(FICHEIRO, encoding="utf-8") as f:
@@ -182,3 +267,7 @@ if __name__ == "__main__":
     with open(FICHEIRO, "w", encoding="utf-8") as f:
         json.dump(lista, f, ensure_ascii=False, indent=1)
     print(f"{len(lista)} notícias guardadas ({falhas} pesquisas falharam).")
+    if os.environ.get("TMDB_API_KEY"):
+        atualizar_filmes(os.environ["TMDB_API_KEY"].strip())
+    else:
+        print("::notice::Sem TMDB_API_KEY: as estreias continuam só as escritas à mão.")
