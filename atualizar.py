@@ -4,6 +4,7 @@ import json, hashlib, html, os, re, sys, unicodedata, urllib.error, urllib.parse
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
+EXCLUIDAS = "excluidas.txt"  # endereços de notícias retiradas, um por linha: não voltam a entrar
 DIAS = 60        # notícias mais antigas do que isto saem do site
 MAXIMO = 20      # por secção
 MODELO = "claude-opus-5-6"
@@ -240,7 +241,13 @@ if __name__ == "__main__":
             antigas = json.load(f)
     except FileNotFoundError:
         antigas = []
-    conhecidas = {n.get("url") for n in antigas}
+    try:
+        with open(EXCLUIDAS, encoding="utf-8") as f:
+            excluidas = set(f.read().split())
+    except FileNotFoundError:
+        excluidas = set()
+    antigas = [n for n in antigas if n.get("url") not in excluidas]
+    conhecidas = {n.get("url") for n in antigas} | excluidas
     novas, falhas = [], 0
     for fonte, url in FEEDS.items():
         try:
