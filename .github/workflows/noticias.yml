@@ -22,11 +22,13 @@ jobs:
       - run: python atualizar.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       - name: Guardar e publicar
-
         run: |
-          git diff --quiet noticias.json && exit 0
+          git add noticias.json
+          if [ -f filmes.json ]; then git add filmes.json; fi
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Atualizar notícias" noticias.json
+          git commit -m "Atualizar notícias"
           git push
