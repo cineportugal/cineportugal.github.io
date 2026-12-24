@@ -1337,14 +1337,37 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
 .jg-conta small { font-size: 1.5rem; text-transform: uppercase; color: var(--ink); }
 .jg-barra { height: 10px; margin-bottom: 12px; background: var(--rule-light); }
 .jg-barra i { display: block; width: 0; height: 100%; background: var(--vermelho); transition: width .4s ease; }
-.jg-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 10px; list-style: none; margin: 16px 0 0; padding: 0; }
-.jg-cromo { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; width: 100%; height: 100%; min-height: 134px; padding: 10px; text-align: left; background: var(--surface); color: var(--ink); border: 3px solid var(--img-border); transition: transform .2s ease; }
+/* a parede de quadrados: 10 por fila no computador, 3 no telemóvel; quem já viu o filme cola lá a fotografia */
+.jg-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
+@media (min-width: 1100px) { .jg-grelha { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+.jg-cromo { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; width: 100%; height: 100%; min-height: 134px; padding: 10px; text-align: left; background: var(--surface); color: var(--ink); border: 3px solid var(--img-border); transition: transform .2s ease; scroll-margin: calc(var(--faixa, 60px) + 14px) 0 24px; }
 .jg-cromo:hover { transform: translateY(-3px) rotate(-.6deg); }
-.jg-cromo small { font: 600 11px var(--font-mono); color: var(--muted); }
+.jg-cromo small { display: flex; justify-content: space-between; gap: 6px; font: 600 11px var(--font-mono); color: var(--muted); }
+.jg-cromo small b { font-weight: inherit; }
 .jg-cromo strong { font: 800 1.45rem/.98 var(--font-display); font-stretch: 62%; text-transform: uppercase; }
+.jg-grelha .jg-cromo { min-height: 0; aspect-ratio: 1; gap: 4px; padding: 6px 7px 7px; }
+.jg-grelha .jg-cromo small { font-size: 10px; }
+.jg-grelha .jg-cromo strong { font-size: 1.06rem; line-height: .95; }
 .jg-cromo.visto { background: var(--vermelho); color: #fff; }
 .jg-cromo.visto small { color: #fff; }
-.jg-selo { position: absolute; top: 6px; right: 6px; padding: 2px 6px; border: 2px solid #fff; font: 700 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(7deg); }
+.jg-cromo.visto small span { visibility: hidden; }
+.jg-cromo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jg-cromo.com-foto, .jg-grelha .jg-cromo.com-foto { padding: 0; background: #111110; }
+.jg-cromo.com-foto small { position: relative; align-self: flex-start; padding: 3px 6px; background: rgba(0,0,0,.66); }
+.jg-cromo.com-foto small span { display: none; }
+.jg-cromo.com-foto strong { position: relative; align-self: flex-start; max-width: calc(100% - 9px); padding: 5px 9px 6px 8px; background: var(--vermelho); }
+.jg-selo { position: absolute; top: 6px; right: 6px; padding: 2px 6px; border: 2px solid #fff; background: var(--vermelho); font: 700 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(7deg); }
+.jg-grelha .jg-selo { top: 5px; right: 4px; padding: 1px 4px; border-width: 1.5px; font-size: 8.5px; }
+/* os quadrados chegam em cascata ao abrir; o cromo novo pousa, e o carimbo a seguir */
+.jg-grelha.a-chegar li { animation: cromo-chega .45s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 13ms); }
+.jg-cromo.colar { z-index: 1; }
+.jg-cromo.colar:not(.com-foto) { animation: cromo-cola .55s .3s cubic-bezier(.22,1.2,.36,1) both; }
+.jg-cromo.colar > img { animation: cromo-cola .55s .3s cubic-bezier(.22,1.2,.36,1) both; }
+.jg-cromo.colar strong { animation: varre .35s .72s cubic-bezier(.65,0,.35,1) both; }
+.jg-cromo.colar .jg-selo { animation: cromo-selo .4s 1s cubic-bezier(.22,1.4,.36,1) both; }
+@keyframes cromo-chega { from { opacity: 0; transform: translateY(16px) scale(.9); } }
+@keyframes cromo-cola { from { opacity: 0; transform: rotate(-9deg) scale(1.55); } }
+@keyframes cromo-selo { from { opacity: 0; transform: rotate(7deg) scale(2.3); } }
 #filmBox .jg-titulo { margin: 4px 0 0; font-size: 2.6rem; }
 
 .jg-hoje { margin: 0 0 28px; padding: 16px 16px 18px; background: #111110; color: #f3f2ed; border: 5px solid var(--img-border); }
@@ -1362,7 +1385,159 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
 @media (prefers-reduced-motion: reduce) {
   .jg-pistas .nova, .jg-carimbo { animation: none; }
   .jg-barra i, .jg-cromo { transition: none; }
+  .jg-grelha.a-chegar li, .jg-cromo.colar:not(.com-foto), .jg-cromo.colar > img, .jg-cromo.colar .jg-selo { animation-name: aparece; }
   .jg-cromo:hover { transform: none; }
+}
+/* ==================== ESTA SEMANA (início) ==================== */
+@property --abre { syntax: "<angle>"; inherits: false; initial-value: 30deg; }
+.sem { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 6px 0 46px; }
+.sem > * { position: relative; min-height: 316px; }
+.sem-capa { display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px 18px; background: var(--vermelho); color: #fff; overflow: hidden; }
+.sem-capa::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 215deg at 100% 0, transparent 0 8deg, rgba(255,255,255,.13) 8deg var(--abre, 30deg), transparent var(--abre, 30deg)); pointer-events: none; }
+.sem-capa h2 { margin: 0; font: 800 4.7rem/.84 var(--font-display); font-stretch: 60%; text-transform: uppercase; }
+.sem-capa h2 small { display: block; margin-top: 10px; font-size: 1.62rem; line-height: 1; font-stretch: 70%; }
+.sem-capa p { margin: 0; font: 600 15px var(--font-body); }
+.sem-foto { display: block; text-align: left; }
+.sem-foto.larga { grid-column: span 2; }
+.sem-foto .media-frame { position: absolute; inset: 0; display: block; width: auto; aspect-ratio: auto; border-width: 4px; }
+.sem-foto .media-fallback strong, .ff-foto .media-fallback strong { display: none; }
+.sem-cred { position: absolute; z-index: 2; top: 4px; right: 4px; padding: 3px 9px; background: rgba(0,0,0,.66); color: #fff; font: 400 10px var(--font-mono); }
+.sem-bloco { position: absolute; z-index: 2; left: 0; bottom: 0; width: calc(100% - 26px); padding: 14px 18px; background: var(--vermelho); color: #fff; transition: background-color .2s ease; }
+.sem-foto:hover .sem-bloco { background: #a82824; }
+.larga .sem-bloco { width: 47%; }
+.sem-tag { display: block; margin-bottom: 5px; font: 700 12.5px var(--font-body); }
+.sem-bloco strong, .sem-cheio strong { display: block; font: 800 2rem/.94 var(--font-display); font-stretch: 66%; text-transform: uppercase; }
+.larga .sem-bloco strong { font-size: 3.4rem; }
+.sem-bloco strong + span, .sem-cheio strong + span { display: block; margin-top: 6px; font: 500 14px/1.35 var(--font-body); }
+.sem-cheio { display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px; text-align: left; color: #fff; transition: transform .25s ease; }
+.sem-cheio.sair { background: #17494d; }
+.sem-cheio.sabia { background: #111110; }
+html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
+.sem-luzes { display: grid; grid-template-columns: repeat(var(--col), 1fr); gap: 4px; margin-bottom: 14px; }
+.sem-luzes i { aspect-ratio: 1; background: #3b3934; }
+.sem-luzes i.on { background: var(--vermelho); }
+/* ao chegar ao ecrã, uma vez: o feixe abre, os blocos entram da esquerda e os quadrados acendem-se um a um */
+.sem-capa.a-vista::after { animation: feixe 1.3s .15s cubic-bezier(.22,1,.36,1) backwards; }
+.sem-bloco:not(.a-vista) { opacity: 0; } /* não com clip-path: o observador deixava de o ver */
+.sem-bloco.a-vista { animation: varre .55s .1s cubic-bezier(.65,0,.35,1) backwards; }
+.sem-luzes:not(.a-vista) i.on { background: #3b3934; }
+.sem-luzes.a-vista i.on { animation: acende .3s calc(.2s + var(--i) * 11ms) ease-out backwards; }
+@keyframes feixe { from { --abre: 8deg; } }
+@keyframes acende { from { background: #3b3934; } 60% { background: #ff8a7d; } }
+@media (max-width: 980px) {
+  .sem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sem-capa { grid-column: span 2; min-height: 190px; }
+}
+@media (max-width: 720px) {
+  .sem { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 40px; }
+  .sem > * { min-height: 0; }
+  .sem-capa, .sem-foto.larga { grid-column: auto; }
+  .sem-capa { gap: 22px; padding: 14px 16px 16px; }
+  .sem-foto { min-height: 300px; }
+  .larga .sem-bloco { width: calc(100% - 60px); }
+  .larga .sem-bloco strong { font-size: 3rem; }
+  .sem-cheio { gap: 26px; padding: 16px 18px 18px; }
+}
+
+/* ==================== PESSOAS E RTP PLAY ==================== */
+.area { margin-bottom: 44px; }
+.area-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+@media (min-width: 981px) { .creators-grid.amostra > :nth-child(n+4) { display: none; } }
+.rtp-grelha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 18px; list-style: none; margin: 0 0 18px; padding: 0; }
+.rtp-grelha a { position: relative; display: block; color: inherit; text-decoration: none; }
+.rtp-grelha .media-frame { display: block; }
+.rtp-grelha strong { display: block; margin-top: 9px; font: 700 1.3rem/1.05 var(--font-display); }
+.rtp-grelha a:hover strong { color: var(--accent-texto); }
+.rtp-grelha a > span:last-child { display: block; margin-top: 4px; font: 500 13.5px/1.35 var(--font-body); color: var(--muted); }
+.rtp-grelha em { position: absolute; z-index: 2; top: 3px; left: 3px; padding: 3px 8px; background: var(--vermelho); color: #fff; font: 700 11.5px var(--font-body); }
+#rtpMais { margin: 0 0 14px; }
+@media (max-width: 980px) { .rtp-grelha { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .creators-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .creator-name { font-size: 1.25rem; }
+  .rtp-grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+}
+
+/* ==================== PÁGINA DE UM FILME ==================== */
+.ff-voltar { margin: -18px 0 4px; }
+.ff-topo { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; margin-bottom: 34px; }
+.ff-foto { position: relative; container-type: inline-size; }
+.ff-foto .media-frame { aspect-ratio: 16 / 9; border-width: 4px; }
+.ff-cred { position: absolute; z-index: 2; top: 0; right: 0; max-width: 100%; padding: 4px 9px; background: rgba(0,0,0,.66); color: #fff; font: 400 10px/1.35 var(--font-mono); text-decoration: none; }
+.ff-cred:hover, .ff-cred:focus-visible { text-decoration: underline; }
+.ff-nome { position: relative; z-index: 2; width: fit-content; max-width: calc(100% - 60px); margin-top: -92px; padding: 16px 44px 18px 24px; background: var(--vermelho); color: #fff; }
+.ff-nome span { font: 700 14px var(--font-body); }
+.ff-nome h1 { margin: 8px 0 -.02em; font: 800 3.4rem/.82 var(--font-display); font-size: clamp(2.6rem, calc((100cqw - 130px) / (var(--n) * .43)), var(--teto)); font-stretch: 60%; text-transform: uppercase; }
+/* sem fotografia: o próprio título faz de cartaz, com o feixe do projetor */
+.ff-foto.cartaz .ff-nome { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; max-width: none; min-height: min(56cqw, 470px); margin: 0; overflow: hidden; border: 4px solid var(--img-border); }
+.ff-foto.cartaz .ff-nome::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 215deg at 100% 0, transparent 0 8deg, rgba(255,255,255,.13) 8deg 30deg, transparent 30deg); pointer-events: none; }
+.ff-bil .jg-vermelho { padding: 18px 18px 22px; }
+.ff-bil .jg-titulo { font-size: 2.9rem; }
+.ff-bil .jg-canhoto { padding: 16px 18px 12px; background: var(--surface); }
+.ff-linha { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--rule-light); color: var(--ink); font: 600 15px var(--font-body); text-decoration: none; }
+.ff-linha:hover { color: var(--accent-texto); }
+.ff-linha span { color: var(--muted); font-weight: 500; font-size: 13.5px; text-align: right; }
+.ff-nota { margin: 4px 0 6px; font: 500 14px/1.45 var(--font-body); color: var(--ink-soft); }
+.ff-bil .jg-cta { width: 100%; min-height: 46px; margin-top: 16px; }
+.ff-bil .jg-cta[aria-pressed="true"] { background: var(--vermelho); }
+.ff-estado { margin: 9px 0 0; font: 600 14px/1.4 var(--font-body); color: var(--accent-texto); }
+.ff-estado:empty { display: none; }
+.ff-dois { display: flex; justify-content: space-between; margin-top: 4px; }
+.ff-dois .jg-lk { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
+.ff-visto { position: absolute; z-index: 1; top: 16px; right: 14px; display: none; padding: 3px 10px 4px; border: 3px solid #fff; font: 800 1.5rem/1 var(--font-display); font-stretch: 66%; text-transform: uppercase; transform: rotate(7deg); }
+.ff-bil.visto .ff-visto { display: block; animation: cromo-selo .45s cubic-bezier(.22,1.4,.36,1) both; }
+.ff-carimbo { width: fit-content; margin: 40px auto 0; padding: 10px 20px 12px; border: 5px solid var(--vermelho); color: var(--vermelho); font: 800 1.95rem/.96 var(--font-display); font-stretch: 66%; text-transform: uppercase; text-align: center; transform: rotate(-5deg); opacity: 0; }
+.ff-carimbo.a-vista { opacity: 1; animation: jg-carimbo .5s cubic-bezier(.22,1.4,.36,1) both; }
+.ff-meio { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; margin-bottom: 40px; }
+.ff-meio.so-texto { grid-template-columns: minmax(0, 760px); }
+.ff-hist { margin: 0; font: 500 21px/1.5 var(--font-body); color: var(--ink); }
+.ff-texto { margin: 14px 0 0; font: 400 17px/1.6 var(--font-body); color: var(--ink-soft); }
+.ff-meio .bio-facts { margin: 22px 0 0; }
+.ff-meio .bio-facts button { color: inherit; font: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--accent-texto); text-underline-offset: 3px; }
+.ff-elenco { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-items: start; }
+.ff-pessoa { display: block; text-align: left; }
+.ff-pessoa strong { display: block; margin-top: 8px; font: 700 1.3rem/1.05 var(--font-display); }
+.ff-pessoa > span { display: block; margin-top: 3px; font: 500 13px var(--font-body); color: var(--muted); }
+.ff-pessoa:hover strong { color: var(--accent-texto); }
+.ff-equipa { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 12px; }
+.ff-equipa button { min-height: 40px; font: 600 14px var(--font-body); text-align: left; }
+.ff-equipa button:hover { color: var(--accent-texto); }
+/* as outras imagens do filme passam numa fita de película; os furos deslizam com ela */
+.ff-fita { --furos: linear-gradient(90deg, transparent 7px, #f4f3f1 7px 19px, transparent 19px); display: flex; align-items: center; gap: 10px; margin: 0 0 40px; padding: 25px 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #8a8a86 #111110; background: var(--furos) 0 8px / 26px 8px repeat-x local, var(--furos) 0 calc(100% - 8px) / 26px 8px repeat-x local, #111110; }
+.ff-fita .media-frame { flex: var(--r) 1 0; min-width: calc(205px * var(--r)); aspect-ratio: var(--r); border: 0; scroll-snap-align: center; }
+.ff-meio .ff-fita { margin: 28px 0 0; }
+.ff-mais { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0 0 10px; padding: 0; }
+.ff-sobe { display: block; overflow: hidden; }
+#view-filme.a-entrar .ff-nome { animation: varre .5s .28s cubic-bezier(.65,0,.35,1) both; }
+#view-filme.a-entrar .ff-nome h1 { animation: sobe .6s .46s cubic-bezier(.22,1,.36,1) both; }
+#view-filme.a-entrar .ff-bil > .jg-vermelho, #view-filme.a-entrar .ff-bil > .jg-canhoto { animation: imprime .5s .4s cubic-bezier(.33,1,.68,1) both; }
+#view-filme.a-entrar .ff-bil > .jg-canhoto { animation-delay: .62s; animation-duration: .6s; }
+@keyframes varre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sobe { from { opacity: 0; transform: translateY(34%); } }
+@keyframes imprime { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-8px 0 0 0); } }
+@keyframes aparece { from { opacity: 0; } }
+@media (max-width: 980px) {
+  .ff-topo { grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; }
+  .ff-meio { gap: 28px; }
+  .ff-mais { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .ff-voltar { margin-top: -10px; }
+  .ff-topo, .ff-meio, .ff-meio.so-texto { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ff-foto .media-frame { aspect-ratio: 4 / 4.2; }
+  .ff-nome { max-width: calc(100% - 20px); margin-top: -66px; padding: 12px 16px 14px; }
+  .ff-nome h1 { font-size: clamp(2.6rem, calc((100cqw - 54px) / (var(--p) * .43)), 5.2rem); }
+  .ff-foto.cartaz .ff-nome { min-height: 88cqw; }
+  .ff-carimbo { margin-top: 28px; }
+  .ff-hist { font-size: 18px; }
+  .ff-texto { font-size: 16px; }
+  .ff-fita { margin-inline: calc(var(--pad) * -1); }
+  .ff-fita .media-frame { min-width: calc(165px * var(--r)); }
+  .ff-mais { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sem-bloco.a-vista, .sem-capa.a-vista::after { animation-name: aparece; }
+  .ff-bil.visto .ff-visto, .ff-carimbo.a-vista, #view-filme.a-entrar .ff-nome h1 { animation-name: aparece; }
 }
 </style>
 </head>
@@ -1406,11 +1581,10 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
         <button type="button" class="nav-btn" data-view="cinema">Cinema</button>
         <button type="button" class="nav-btn" data-view="series">Séries</button>
         <button type="button" class="nav-btn" data-view="televisao">Televisão</button>
-        <button type="button" class="nav-btn" data-view="festivais">Festivais</button>
-        <button type="button" class="nav-btn" data-view="eventos">Eventos</button>
+        <button type="button" class="nav-btn" data-view="eventos">Festivais &amp; Eventos</button>
         <button type="button" class="nav-btn" data-view="estreias">Estreias</button>
         <button type="button" class="nav-btn" data-view="ondever">Onde ver</button>
-        <button type="button" class="nav-btn" data-view="realizadores">Realizadores &amp; Técnicos</button>
+        <button type="button" class="nav-btn" data-view="realizadores">Pessoas</button>
         <button type="button" class="nav-btn" data-view="publico">Público &amp; Factos</button>
       </nav>
     </div>
@@ -1424,11 +1598,10 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
         <button type="button" class="nav-btn" data-view="cinema">Cinema</button>
         <button type="button" class="nav-btn" data-view="series">Séries</button>
         <button type="button" class="nav-btn" data-view="televisao">Televisão</button>
-        <button type="button" class="nav-btn" data-view="festivais">Festivais</button>
-        <button type="button" class="nav-btn" data-view="eventos">Eventos</button>
+        <button type="button" class="nav-btn" data-view="eventos">Festivais &amp; Eventos</button>
         <button type="button" class="nav-btn" data-view="estreias">Estreias</button>
         <button type="button" class="nav-btn" data-view="ondever">Onde ver</button>
-        <button type="button" class="nav-btn" data-view="realizadores">Realizadores &amp; Técnicos</button>
+        <button type="button" class="nav-btn" data-view="realizadores">Pessoas</button>
         <button type="button" class="nav-btn" data-view="publico">Público &amp; Factos</button>
         <button type="button" class="nav-btn" data-view="sobre">Sobre</button>
       </div>
@@ -1467,6 +1640,7 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
         </div>
       </div>
       <div id="homeHero"></div>
+      <section class="sem" id="homeSemana" aria-label="Esta semana no cinema português"></section>
 
       <div class="section-head" style="margin-bottom:0">
         <div class="section-head-left">
@@ -1516,7 +1690,7 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
             <span class="section-kicker">Principais &amp; Underground</span>
             <h2>Festivais em Portugal</h2>
           </div>
-          <button type="button" class="section-action" data-view="festivais">Ver os 16 festivais →</button>
+          <button type="button" class="section-action" data-view="festivais">Os 16 festivais e a agenda →</button>
         </div>
         <div class="festivals-grid is-teaser" id="homeFestivalsTeaser"></div>
       </div>
@@ -1574,9 +1748,12 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
         <button type="button" class="poster-imdb-btn" id="jgPartilharCaderneta">Partilhar</button>
       </div>
       <div class="jg-barra" aria-hidden="true"><i id="jgBarra"></i></div>
-      <p class="fest-about">Quantos já viu? Toque num filme para saber mais e marcá-lo. Fica guardado só neste navegador.</p>
+      <p class="fest-about">Cada quadrado é um filme português. Toque num para o conhecer; se já o viu, marque-o e o quadrado fica preenchido. Fica guardado só neste navegador.</p>
       <ul class="jg-grelha" id="jgGrelha"></ul>
     </section>
+
+    <!-- A página de um filme da Caderneta (#filme/<chave>), desenhada por pintarFilme -->
+    <section class="view" id="view-filme"></section>
 
     <!-- 2. CINEMA -->
     <section class="view" id="view-cinema">
@@ -1625,10 +1802,13 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
     <section class="view" id="view-festivais">
       <div class="section-head">
         <div class="section-head-left">
-          <div class="section-kicker">Mapa Nacional · Circuito Comercial &amp; Underground</div>
-          <h1>Festivais</h1>
+          <h1>Festivais &amp; Eventos</h1>
         </div>
         <span class="section-kicker is-muted" id="festivalsCount"></span>
+      </div>
+      <div class="filter-row jg-abas">
+        <button type="button" class="filter-btn" data-view="eventos">Agenda</button>
+        <button type="button" class="filter-btn is-active" data-view="festivais" aria-current="page">Os 16 festivais</button>
       </div>
       <div class="filter-row" id="festTypeFilters">
         <span class="filter-group-label">Circuito:</span>
@@ -1651,9 +1831,13 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
     <section class="view" id="view-eventos">
       <div class="section-head">
         <div class="section-head-left">
-          <h1>Eventos</h1>
+          <h1>Festivais &amp; Eventos</h1>
         </div>
         <span class="section-kicker is-muted" id="eventosCount"></span>
+      </div>
+      <div class="filter-row jg-abas">
+        <button type="button" class="filter-btn is-active" data-view="eventos" aria-current="page">Agenda</button>
+        <button type="button" class="filter-btn" data-view="festivais">Os 16 festivais</button>
       </div>
       <div class="filter-row" id="eventZoneFilters" style="margin-bottom:22px">
         <span class="filter-group-label">Região:</span>
@@ -1670,10 +1854,15 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
     <section class="view" id="view-estreias">
       <div class="section-head">
         <div class="section-head-left">
-          <div class="section-kicker">Grande Lisboa · Cinemateca Portuguesa · Medeia Nimas · Cinemas NOS · UCI</div>
+          <div class="section-kicker">Lisboa · Porto · Todo o país</div>
           <h1>Estreias &amp; Programação</h1>
         </div>
         <span class="section-kicker is-muted" id="estreiasCount"></span>
+      </div>
+      <div class="filter-row" id="zonaFilters">
+        <span class="filter-group-label">Zona:</span>
+        <button type="button" class="filter-btn is-active" data-zona-sala="Grande Lisboa" aria-pressed="true">Grande Lisboa</button>
+        <button type="button" class="filter-btn" data-zona-sala="Grande Porto" aria-pressed="false">Grande Porto</button>
       </div>
       <div class="cal-shell" id="calendarShell" role="region" aria-label="Calendário de estreias"></div>
       <div id="estreiasContainer"></div>
@@ -1690,21 +1879,24 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
     <section class="view" id="view-realizadores">
       <div class="section-head">
         <div class="section-head-left">
-          <div class="section-kicker">Autores &amp; Ofícios do Cinema Português</div>
-          <h1>Realizadores &amp; Técnicos</h1>
+          <div class="section-kicker">Quem faz o cinema português</div>
+          <h1>Pessoas</h1>
         </div>
         <span class="section-kicker is-muted" id="creatorsCount"></span>
       </div>
       <div class="filter-row" id="creatorsFilters">
         <button type="button" class="filter-btn is-active" data-role="Todos">Todos</button>
+        <button type="button" class="filter-btn" data-role="Atores &amp; atrizes">Atores &amp; atrizes</button>
         <button type="button" class="filter-btn" data-role="Realização">Realização</button>
         <button type="button" class="filter-btn" data-role="Direção de Fotografia">Direção de Fotografia</button>
         <button type="button" class="filter-btn" data-role="Direção de Som">Direção de Som</button>
         <button type="button" class="filter-btn" data-role="Montagem">Montagem</button>
         <button type="button" class="filter-btn" data-role="Argumento">Argumento</button>
+        <button type="button" class="filter-btn" data-role="Música">Música</button>
+        <button type="button" class="filter-btn" data-role="Animação">Animação</button>
         <button type="button" class="filter-btn" data-role="Produção">Produção</button>
       </div>
-      <div class="creators-grid" id="creatorsGrid"></div>
+      <div id="creatorsGrid"></div>
     </section>
 
     <!-- PESQUISA -->
@@ -1730,8 +1922,10 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
         </div>
         <div class="jg-sugestao" id="jgSugestao" aria-live="polite"></div>
       </div>
-      <div class="festivals-grid plataformas" id="plataformasGrid"></div>
+      <div id="rtpGratis"></div>
       <div id="ondeverTitulos"></div>
+      <h2 class="fest-year-title">As plataformas</h2>
+      <div class="festivals-grid plataformas" id="plataformasGrid"></div>
     </section>
 
     <section class="view" id="view-sobre">
@@ -2135,6 +2329,119 @@ const CREATORS = [
 ];
 
 /* ==================== CALENDÁRIO COMPLETO DE DEZEMBRO 2026 + GRANDE LISBOA ==================== */
+/* ==================== OS 50 FILMES DA CADERNETA ==================== */
+// [título, ano, realização, elenco, história, disposição], por ordem de ano. Não mudar a ordem: dela saem o número
+// do cromo e o filme de cada dia. Factos confirmados na filmspot.pt e noutras fontes a 24 de dezembro de 2026.
+// A história não pode conter palavras do título (há uma verificação no jogo). O paginas.py também lê estas duas listas.
+const FILMES_PT = [
+  ["A Canção de Lisboa", 1933, "Cottinelli Telmo", "Vasco Santana e Beatriz Costa", "Um estudante de Medicina que pouco liga aos estudos namora uma costureira.", "rir"],
+  ["O Pai Tirano", 1941, "António Lopes Ribeiro", "Vasco Santana, Ribeirinho e Leonor Maia", "Um empregado de sapataria esconde da rapariga de quem gosta que faz teatro amador.", "rir"],
+  ["Aniki Bóbó", 1942, "Manoel de Oliveira", "Nascimento Fernandes, Fernanda Matos e Horácio Silva", "Dois miúdos do Porto disputam a atenção da mesma menina, e um deles rouba uma boneca para a conquistar.", "emocionar"],
+  ["O Pátio das Cantigas", 1942, "Francisco Ribeiro (Ribeirinho)", "Vasco Santana, António Silva e Ribeirinho", "A vida de um bairro popular da capital em pleno tempo dos Santos Populares.", "rir"],
+  ["O Costa do Castelo", 1943, "Arthur Duarte", "António Silva, Milú e Curado Ribeiro", "Um rapaz rico faz-se passar por motorista para se aproximar de uma rapariga e vai viver na pensão dos padrinhos dela.", "rir"],
+  ["A Menina da Rádio", 1944, "Arthur Duarte", "Maria Matos, António Silva e Maria Eugénia", "Dois comerciantes vizinhos que não se podem ver têm filhos apaixonados e com jeito para a música.", "musica"],
+  ["O Leão da Estrela", 1947, "Arthur Duarte", "António Silva, Milú e Maria Eugénia", "Um adepto fanático do Sporting leva a família ao Porto e finge ser rico.", "rir"],
+  ["Os Verdes Anos", 1963, "Paulo Rocha", "Rui Gomes e Isabel Ruth", "Um jovem sapateiro chegado da província conhece uma empregada doméstica.", "emocionar"],
+  ["Belarmino", 1964, "Fernando Lopes", "Baptista-Bastos e Albano Martins", "Retrato, entre o documentário e a ficção, de um antigo pugilista.", "diferente"],
+  ["Kilas, o Mau da Fita", 1980, "José Fonseca e Costa", "Mário Viegas e Lia Gama", "Um pequeno vigarista que imita os gangsters do cinema mete-se numa teia de espiões.", "rir"],
+  ["A Ilha dos Amores", 1982, "Paulo Rocha", "Luís Miguel Cintra, Clara Joana e Zita Duarte", "Inspirado na vida do escritor Wenceslau de Moraes, que trocou Portugal pelo Japão.", "historia"],
+  ["O Lugar do Morto", 1984, "António-Pedro Vasconcelos", "Ana Zanatti, Pedro Oliveira e Teresa Madruga", "Um jornalista adormece no carro junto ao mar e acorda no meio de um crime.", "suspense"],
+  ["Recordações da Casa Amarela", 1989, "João César Monteiro", "João César Monteiro, Manuela de Freitas e Luís Miguel Cintra", "Um pobre diabo de meia-idade vive numa pensão barata da zona ribeirinha, de onde acaba expulso.", "diferente"],
+  ["Vale Abraão", 1993, "Manoel de Oliveira", "Leonor Silveira, Luís Miguel Cintra e Ruy de Carvalho", "Ema, presa a um casamento sem amor, tem três amantes e uma desilusão que não passa.", "diferente"],
+  ["Casa de Lava", 1994, "Pedro Costa", "Inês de Medeiros, Isaach de Bankolé e Pedro Hestnes", "Uma enfermeira acompanha um operário em coma no regresso a Cabo Verde.", "diferente"],
+  ["Três Irmãos", 1994, "Teresa Villaverde", "Maria de Medeiros e Marcello Urgeghe", "Uma rapariga de vinte anos não consegue viver como as pessoas da sua idade.", "diferente"],
+  ["Adão e Eva", 1995, "Joaquim Leitão", "Maria de Medeiros, Joaquim de Almeida e Karra Elejalde", "Uma repórter de televisão que quer ter um filho sozinha seduz um homem.", "emocionar"],
+  ["Tentação", 1997, "Joaquim Leitão", "Joaquim de Almeida, Cristina Câmara e Diogo Infante", "O padre de uma aldeia do Norte vê a sua vida virada do avesso por uma jovem marginalizada.", "emocionar"],
+  ["Os Mutantes", 1998, "Teresa Villaverde", "Ana Moreira, Alexandre Pinto e Nelson Varela", "Três jovens à margem fazem da rua a sua casa.", "emocionar"],
+  ["Zona J", 1998, "Leonel Vieira", "Félix Fontoura, Núria Madruga e Ivo Canelas", "Um rapaz negro de Chelas apaixona-se por uma rapariga branca.", "emocionar"],
+  ["Jaime", 1999, "António-Pedro Vasconcelos", "Saúl Fonseca, Fernanda Serrano e Nicolau Breyner", "Um rapaz de 13 anos do Porto procura trabalho, às escondidas da mãe, para voltar a juntar os pais.", "emocionar"],
+  ["Capitães de Abril", 2000, "Maria de Medeiros", "Stefano Accorsi, Maria de Medeiros e Joaquim de Almeida", "O dia em que os militares derrubaram a ditadura.", "historia"],
+  ["Balas & Bolinhos", 2001, "Luís Ismael", "Luís Ismael, J. D. Duarte, João Pires e Jorge Neto", "Acabado de sair da prisão, um bandido junta os velhos amigos para um novo assalto.", "rir"],
+  ["O Delfim", 2002, "Fernando Lopes", "Rogério Samora, Alexandra Lencastre e Isabel Ruth", "No fim dos anos 60, o senhor de uma lagoa vê desabar o mundo em que mandava.", "historia"],
+  ["Alice", 2005, "Marco Martins", "Nuno Lopes e Beatriz Batarda", "Depois de a filha desaparecer, um pai percorre a cidade à procura dela, dia após dia.", "emocionar"],
+  ["O Crime do Padre Amaro", 2005, "Carlos Coelho da Silva", "Jorge Corrula, Soraia Chaves e Nicolau Breyner", "Adaptação de Eça de Queirós sobre o amor proibido de um jovem sacerdote.", "emocionar"],
+  ["Coisa Ruim", 2006, "Tiago Guedes e Frederico Serra", "Adriano Luz, Manuela Couto e Sara Carinhas", "Um professor herda uma casa numa aldeia e, com ela, uma maldição.", "suspense"],
+  ["Filme da Treta", 2006, "José Sacramento", "José Pedro Gomes e António Feio", "A dupla Zezé e Tóni salta do palco e da televisão para o cinema.", "rir"],
+  ["Amália", 2008, "Carlos Coelho da Silva", "Sandra Barata Belo e Carla Chambel", "A vida da mais famosa fadista portuguesa.", "musica"],
+  ["Aquele Querido Mês de Agosto", 2008, "Miguel Gomes", "Sónia Bandeira e Fábio Oliveira", "No verão do interior, entre festas e bandas, o documentário mistura-se com a ficção.", "musica"],
+  ["Mistérios de Lisboa", 2010, "Raúl Ruiz", "Adriano Luz, Maria João Bastos e Clotilde Hesme", "Um órfão de um colégio interno descobre uma teia de identidades escondidas.", "historia"],
+  ["Sangue do Meu Sangue", 2011, "João Canijo", "Rita Blanco, Anabela Moreira e Cleia Almeida", "Num bairro municipal, uma mãe e uma tia estão dispostas a tudo para salvar a filha e o sobrinho.", "emocionar"],
+  ["Florbela", 2012, "Vicente Alves do Ó", "Dalila Carmo, Albano Jerónimo e Ivo Canelas", "Uma poetisa inquieta tenta, num novo casamento, voltar a escrever.", "emocionar"],
+  ["Tabu", 2012, "Miguel Gomes", "Teresa Madruga, Laura Soveral e Ana Moreira", "A morte de uma idosa revela uma história de amor e crime passada em África.", "diferente"],
+  ["A Gaiola Dourada", 2013, "Ruben Alves", "Rita Blanco, Joaquim de Almeida e Roland Giraud", "Um casal de emigrantes em Paris recebe uma herança em Portugal.", "rir"],
+  ["Os Maias", 2014, "João Botelho", "Maria Flor, Rita Blanco e Filipe Vargas", "Um avô, o neto médico e a decadência de uma família, tirado de um romance de Eça.", "historia"],
+  ["Cartas da Guerra", 2016, "Ivo M. Ferreira", "Miguel Nunes, Margarida Vila-Nova e Ricardo Pereira", "Em 1971, um médico mobilizado para Angola escreve à mulher.", "historia"],
+  ["O Ornitólogo", 2016, "João Pedro Rodrigues", "Paul Hamy e Xelo Cagiao", "Um observador de aves é arrastado por um rio no Norte e entra numa floresta cheia de provações.", "diferente"],
+  ["São Jorge", 2016, "Marco Martins", "Nuno Lopes, Beatriz Batarda e Gonçalo Waddington", "Nos anos da troika, um pugilista desempregado faz de tudo para não perder o filho e a mulher.", "emocionar"],
+  ["A Fábrica de Nada", 2017, "Pedro Pinho", "Carla Galvão, Dinis Gomes e Américo Silva", "Operários descobrem que a administração está a levar as máquinas e ficam a guardá-las, sem trabalho para fazer.", "diferente"],
+  ["Raiva", 2018, "Sérgio Tréfaut", "Sergi López, Adriano Luz e Luís Miguel Cintra", "Alentejo, 1950: numa só noite há vários assassinatos a sangue-frio.", "suspense"],
+  ["A Herdade", 2019, "Tiago Guedes", "Albano Jerónimo, Sandra Faleiro e Miguel Borges", "A saga da família dona de um dos maiores latifúndios da Europa, a sul do Tejo.", "historia"],
+  ["Variações", 2019, "João Maia", "Sérgio Praia, Filipe Duarte e Victoria Guerra", "Um barbeiro de Lisboa que não sabia uma nota de música quer ser cantor.", "musica"],
+  ["Vitalina Varela", 2019, "Pedro Costa", "Ventura, entre outros", "Uma cabo-verdiana chega a Portugal três dias depois do funeral do marido.", "diferente"],
+  ["Listen", 2020, "Ana Rocha de Sousa", "Lúcia Moniz, Sophia Myles e Ruben Garcia", "Um casal português nos arredores de Londres luta para que os serviços sociais não separem a família.", "emocionar"],
+  ["Bem Bom", 2021, "Patrícia Sequeira", "Bárbara Branco, Lia Carvalho e Ana Marta Ferreira", "Em 1979, quatro raparigas formam um grupo que escandaliza e conquista o país.", "musica"],
+  ["Alma Viva", 2022, "Cristèle Alves Meira", "Ana Padrão e Pedro Lacerda", "Numa aldeia de Trás-os-Montes, uma menina é assombrada pelo espírito da avó.", "suspense"],
+  ["Restos do Vento", 2022, "Tiago Guedes", "Albano Jerónimo, Nuno Lopes e Isabel Abreu", "Uma tradição pagã numa vila do interior deixa marcas que regressam 25 anos depois.", "suspense"],
+  ["Mal Viver", 2023, "João Canijo", "Anabela Moreira, Rita Blanco e Madalena Almeida", "Várias mulheres da mesma família gerem um hotel decadente na costa norte.", "diferente"],
+  ["Grand Tour", 2024, "Miguel Gomes", "Gonçalo Waddington, Crista Alfaiate e Teresa Madruga", "Em 1917, um funcionário britânico foge pela Ásia da noiva, que vai atrás dele.", "historia"]
+];
+// Página de cada filme. capa e mini: [imagem, enquadramento, crédito, artigo]; fotos: [imagem, proporção, crédito, artigo]; mais: outros nomes do elenco
+const FICHAS = {
+  "a-cancao-de-lisboa": {"estreia": "7 de novembro de 1933", "carimbo": ["1.º filme sonoro", "feito em Portugal"], "texto": "Estreou-se no São Luiz, em Lisboa, e foi o primeiro filme sonoro inteiramente feito em Portugal. Num papel pequeno aparece um jovem Manoel de Oliveira, que nove anos depois realizaria «Aniki Bóbó». Em 2016 teve uma nova versão, de Pedro Varela.", "mais": ["Manoel de Oliveira"], "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2020/04/cancao-lisboa.jpg", "54% 50%", "Tobis Portuguesa / Magazine.HD", "https://www.magazine-hd.com/apps/wp/filmes-tv-27-abril-3-maio/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2020/04/cancao-lisboa-300x300.jpg", "50% 27%"]},
+  "o-pai-tirano": {"min": 114, "estreia": "19 de setembro de 1941", "texto": "Chico Mega (Ribeirinho) trabalha nos Armazéns do Grandela e ensaia às escondidas com Os Grandelinhas, o grupo de teatro da casa, às ordens do mestre José Santana (Vasco Santana). As cenas da peça acabam por se confundir com a vida real.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2023/05/o-pai-tirano.jpg", "67% 50%", "Magazine.HD", "https://www.magazine-hd.com/apps/wp/canais-tvcine-destaques-junho/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2023/05/o-pai-tirano-392x272.jpg", "84% 0%"]},
+  "aniki-bobo": {"min": 71, "carimbo": ["Primeira longa", "de Manoel de Oliveira"], "texto": "É a primeira longa-metragem de Manoel de Oliveira, tirada do conto «Meninos Milionários», de Rodrigues de Freitas, com crianças do Porto na maior parte dos papéis. Voltou aos cinemas em 2025, 83 anos depois da estreia.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/11/aniki-bobo.webp", "67% 50%", "Nitrato Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/aniki-bobo-regressa-aos-cinemas-nacionais-apos-83-anos/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/11/aniki-bobo-392x272.webp", "84% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/11/aniki-bobo-1.webp", 1.89, "Luxbox / Magazine.HD", "https://www.magazine-hd.com/apps/wp/aniki-bobo-regressa-aos-cinemas-nacionais-apos-83-anos/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/09/aniki-bobo-tiff.jpg", 1.78, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/tiff-agente-secreto-magalhaes-cinema-portugues/"]]},
+  "o-patio-das-cantigas": {"texto": "Ribeirinho realiza e também representa, ao lado de Vasco Santana e António Silva, numa das comédias mais populares dos anos 40. Em 2015 teve uma nova versão, de Leonel Vieira.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/06/cinema-portugues-patio-das-cantigas.jpg", "39% 0%", "Magazine.HD", "https://www.magazine-hd.com/apps/wp/cinema-portugues-filmes-historia/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/06/cinema-portugues-patio-das-cantigas-392x272.jpg", "30% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2014/09/patio.jpg", 2.09, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/patio-das-cantigas-o-remake/"]]},
+  "o-costa-do-castelo": {"texto": "Foi o primeiro grande papel de Milú, que aqui canta a «Cantiga da Rua» e «A Minha Casinha». Esta última, com letra de Silva Tavares, voltou a ser um êxito em 1987, na versão dos Xutos & Pontapés."},
+  "a-menina-da-radio": {"texto": "Maria Eugénia tinha 17 anos quando se estreou no cinema neste filme, e a alcunha de «menina da rádio» ficou-lhe para a vida. António Silva é Cipriano, o comerciante que funda a Rádio Clube da Estrela, onde ela canta.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2016/08/a-menina-da-radio-768x523.png", "34% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/morreu-maria-eugenia-pinto-do-amaral-menina-da-radio/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2016/08/a-menina-da-radio-378x300.png", "22% 0%"]},
+  "o-leao-da-estrela": {"estreia": "25 de novembro de 1947", "texto": "Anastácio (António Silva) vai ao Porto ver o jogo decisivo do Sporting e faz-se passar por rico. O pior vem depois, quando os anfitriões do Porto decidem visitar Lisboa. As imagens do jogo são de Porto–Sporting verdadeiros, de 1946 e 1947. Em 2015 teve uma nova versão."},
+  "os-verdes-anos": {"min": 91, "estreia": "29 de novembro de 1963", "carimbo": ["Vela de Prata", "Locarno 1964"], "texto": "Primeira longa-metragem de Paulo Rocha e uma das obras que abriram o Cinema Novo português. A música é de Carlos Paredes e tornou-se uma das suas composições mais conhecidas.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2020/07/Verdes-Anos-Paulo-Rocha-1963.jpg", "50% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/filmes-de-paulo-rocha-pedro-costa-e-manoel-de-oliveira-sao-exibidas-em-streaming-nos-eua/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2020/07/Verdes-Anos-Paulo-Rocha-1963-360x240.jpg", "50% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/11/osverdesanos3-1024x559.jpeg", 1.83, "Cinemateca Portuguesa / Magazine.HD", "https://www.magazine-hd.com/apps/wp/isabel-ruth-leffest-2025-homenagem/"]]},
+  "belarmino": {"min": 72, "estreia": "18 de novembro de 1964", "carimbo": ["Prémio da", "Casa da Imprensa"], "texto": "O antigo pugilista Belarmino Fragoso conta a sua vida à câmara de Fernando Lopes, na Lisboa dos anos 60. Produzido por António da Cunha Telles, é um dos filmes que marcaram o começo do Cinema Novo português.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2018/07/6-belarmino.jpg", "33% 50%", "Magazine.HD", "https://www.magazine-hd.com/apps/wp/cinemateca-portuguesa-julho-parte-2/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2018/07/6-belarmino-392x272.jpg", "16% 0%"]},
+  "kilas-o-mau-da-fita": {"min": 120, "estreia": "27 de fevereiro de 1981", "carimbo": ["120 mil", "espectadores"], "texto": "Mário Viegas é o Kilas. As canções são de Sérgio Godinho, que também ajudou a escrever o argumento. A estreia foi no Éden, em Lisboa.", "mais": ["Lima Duarte", "Milú", "Paula Guedes"]},
+  "a-ilha-dos-amores": {"min": 170, "carimbo": ["Competição oficial", "Cannes 1982"], "texto": "São nove cantos sobre um escritor que deixou tudo pelo Oriente. O próprio Paulo Rocha aparece no papel do poeta Camilo Pessanha. A cópia restaurada passou em Cannes em 2018 e chegou às salas portuguesas em 2022.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/05/a-ilha-dos-amores-1.jpg", "56% 50%", "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/a-ilha-dos-amores-critica-analise/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/05/a-ilha-dos-amores-1-300x300.jpg", "50% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/05/a-ilha-dos-amores-4.jpg", 1.89, "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/a-ilha-dos-amores-critica-analise/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/05/a-ilha-dos-amores-2.jpg", 1.89, "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/a-ilha-dos-amores-critica-analise/"]]},
+  "o-lugar-do-morto": {"min": 131, "carimbo": ["300 mil", "espectadores"], "texto": "Escrito por António-Pedro Vasconcelos e Carlos Saboga, foi durante anos o maior êxito de público do cinema português e o candidato do país aos Óscares. Voltou às salas em 2025, em cópia restaurada.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/03/olugardomorto1.jpg", "60% 50%", "Mundial Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/o-lugar-do-morto-a-critica-ja-nao-fazem-filmes-destes/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/03/olugardomorto1-392x272.jpg", "73% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/03/olugardomorto2-copia.jpg", 1.46, "Mundial Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/o-lugar-do-morto-a-critica-ja-nao-fazem-filmes-destes/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/03/olugardomorto3.jpg", 1.78, "Mundial Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/o-lugar-do-morto-a-critica-ja-nao-fazem-filmes-destes/"]]},
+  "recordacoes-da-casa-amarela": {"min": 122, "carimbo": ["Leão de Prata", "Veneza 1989"], "texto": "É o primeiro filme com João de Deus, a personagem que João César Monteiro criou e interpretou, e a que voltaria em «A Comédia de Deus».", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2025/10/Joao-Cesar-Monteiro-no-MoMA.jpeg", "61% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/moma-acolhe-retrospectiva-de-joao-cesar-monteiro/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2025/10/Joao-Cesar-Monteiro-no-MoMA-360x240.jpeg", "68% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/06/european-film-challenge-recordacoes-da-casa-amarela.jpg", 1.78, "Madragoa Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/european-film-challenge-veneza-50-filmes/"]]},
+  "vale-abraao": {"min": 203, "texto": "É uma «Madame Bovary» no Douro, a partir do romance de Agustina Bessa-Luís, com Leonor Silveira no papel de Ema. São mais de três horas, que voltaram às salas em abril de 2025, em cópia restaurada.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2025/03/Vale-Abraao-1993-1.jpeg", "16% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/vale-abraao-regressa-aos-cinemas-em-abril-em-versao-integral-e-restaurada/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2025/03/Vale-Abraao-1993-1-360x240.jpeg", "0% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/08/vale-abraao.jpg", 1.78, "Madragoa Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/oscares-filmes-portugueses-candidatos/"]]},
+  "casa-de-lava": {"min": 105, "estreia": "10 de fevereiro de 1995", "carimbo": ["Un Certain Regard", "Cannes 1994"], "texto": "Na segunda longa-metragem de Pedro Costa, Inês de Medeiros é Mariana, a enfermeira que vai parar à ilha do Fogo. O realizador voltaria muitas vezes às histórias de Cabo Verde, até «Vitalina Varela».", "capa": ["https://c7nema.net/wp-content/uploads/2017/06/1809_casadelava_j2_12316779435ba3bad67c638.jpg", "20% 50%", "C7nema", ""]},
+  "tres-irmaos": {"min": 108, "carimbo": ["Melhor Atriz", "Veneza 1994"], "texto": "Maria de Medeiros ganhou aqui a Taça Volpi de melhor atriz, no Festival de Veneza. O filme de Teresa Villaverde voltou aos cinemas em outubro de 2025.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2025/10/Tres-Irmaos-de-Teresa-Villaverde.jpg", "43% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/tres-irmaos-de-teresa-villaverde-volta-as-salas-de-cinema-portuguesas-a-9-de-outubro/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2025/10/Tres-Irmaos-de-Teresa-Villaverde-360x240.jpg", "39% 18%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/10/tres-irmaos-critica.jpg", 1.89, "Alce Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/tres-irmaos-teresa-villaverde-maria-medeiros-critica/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/10/tres-irmaos-critica-1.jpg", 1.78, "Alce Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/tres-irmaos-teresa-villaverde-maria-medeiros-critica/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/10/tres-irmaos-critica-2.jpg", 1.78, "Alce Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/tres-irmaos-teresa-villaverde-maria-medeiros-critica/"]]},
+  "adao-e-eva": {"estreia": "20 de dezembro de 1995", "carimbo": ["Melhor Filme", "Globos de Ouro"], "texto": "Com Maria de Medeiros e Joaquim de Almeida nos papéis principais, ganhou quatro Globos de Ouro: melhor filme, realização, ator e atriz."},
+  "tentacao": {"carimbo": ["Melhor Filme", "Globos de Ouro"], "texto": "Dois anos depois de «Adão e Eva», Joaquim de Almeida volta a filmar com Joaquim Leitão, agora no papel de um padre. Ganhou os Globos de Ouro de melhor filme, realização e ator."},
+  "os-mutantes": {"carimbo": ["Un Certain Regard", "Cannes 1998"], "texto": "Terceira longa-metragem de Teresa Villaverde, escolhida para o Festival de Cannes. Foi o filme que revelou Ana Moreira, premiada como melhor atriz em Taormina e em Bastia.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2021/06/Os-Mutantes-Villaverde-1998-1-1024x684.png", "77% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/cinema-portugues-no-feminino-em-bruxelas/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2021/06/Os-Mutantes-Villaverde-1998-1-360x240.png", "77% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/08/os-mutantes-1.jpg", 1.78, "FMB Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/oscares-filmes-portugueses-candidatos/"]]},
+  "zona-j": {"estreia": "11 de dezembro de 1998", "carimbo": ["Quase 240 mil", "espectadores"], "texto": "A história de amor de Tó e Carla foi um dos grandes êxitos do cinema português dos anos 90. O argumento é de Rui Cardoso Martins e Luís Pedro Nunes, e a produção de Tino Navarro."},
+  "jaime": {"carimbo": ["Prémio do Júri", "San Sebastián 1999"], "texto": "António-Pedro Vasconcelos fala aqui do trabalho infantil, com argumento de Carlos Saboga. O filme foi premiado no Festival de San Sebastián."},
+  "capitaes-de-abril": {"carimbo": ["Seleção oficial", "Cannes 2000"], "texto": "É a primeira longa-metragem realizada por Maria de Medeiros, que também entra no filme. O italiano Stefano Accorsi faz de Salgueiro Maia. Passou em Cannes, na secção Un Certain Regard.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2020/04/Capitaes-de-Abril-2000-1.jpg", "64% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/rtp-exibe-filmes-sobre-a-revolucao-dos-cravos/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2020/04/Capitaes-de-Abril-2000-1-360x240.jpg", "71% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/04/capitaes-de-abril.webp", 1.78, "Zero em Comportamento / Magazine.HD", "https://www.magazine-hd.com/apps/wp/filmes-series-sobre-25-abril-streaming-capitaes-gloria/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2020/04/capitaes-abril-filme.jpg", 1.89, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/filmes-25-abril-revolucao-cravos/"]]},
+  "balas-e-bolinhos": {"min": 62, "texto": "Feito por um grupo de amigos de Valongo, ganhou fãs pelo país fora e teve continuação em vários filmes, o mais recente em 2024.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2024/01/balas-e-bolinhos.jpg", "39% 50%", "Rui Rodrigues / Magazine.HD", "https://www.magazine-hd.com/apps/wp/proximos-filmes-estreia-cinema/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2024/01/balas-e-bolinhos-392x272.jpg", "29% 0%"]},
+  "o-delfim": {"min": 88, "texto": "Vem do romance de José Cardoso Pires, com argumento de Vasco Pulido Valente. A fotografia é de Eduardo Serra, o português que foi duas vezes nomeado para o Óscar.", "mais": ["Laura Soveral", "Miguel Guilherme"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2017/10/o-delfim-2002-1024x611.png", "50% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/delfim-magnata-arrogante-perdura-nos-dias-hoje/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2017/10/o-delfim-2002-360x240.png", "50% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/08/o-delfim-1.jpg", 1.78, "Madragoa Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/oscares-filmes-portugueses-candidatos/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/07/eduradoserra2.jpg", 1.38, "Madragoa Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/eduardo-serra-cinemateca-2025-interpretar-texto-luz/"]]},
+  "alice": {"carimbo": ["Olhares Jovens", "Cannes 2005"], "texto": "Primeira longa-metragem de Marco Martins. O pai, Nuno Lopes, repete todos os dias os mesmos passos por Lisboa. Foi premiado na Quinzena dos Realizadores, em Cannes.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2023/10/nuno-lopes-alice-2005.jpg", "54% 50%", "AXN Movies / Magazine.HD", "https://www.magazine-hd.com/apps/wp/canais-axn-novembro-destaques-series-filmes/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2023/10/nuno-lopes-alice-2005-300x300.jpg", "50% 16%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2011/07/alice-marco-martins.png", 2.03, "Cinema Sétima Arte", "https://www.cinema7arte.com/a-lenta-evolucao-do-cinema-portugues-parte-3/"]]},
+  "o-crime-do-padre-amaro": {"estreia": "27 de outubro de 2005", "carimbo": ["Mais de 300 mil", "espectadores"], "texto": "O romance de Eça de Queirós muda-se para um bairro social da Lisboa de hoje, com Jorge Corrula e Soraia Chaves. Foi um dos filmes portugueses mais vistos de sempre nas salas."},
+  "coisa-ruim": {"carimbo": ["Abertura do", "Fantasporto 2006"], "texto": "É um dos poucos filmes de terror portugueses. O argumento é do jornalista Rodrigo Guedes de Carvalho e foi ele que abriu o Fantasporto de 2006.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/07/coisa-ruim.jpg", "46% 50%", "Leopardo Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/motelx-2022-novidades/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/07/coisa-ruim-300x300.jpg", "50% 27%"]},
+  "filme-da-treta": {"min": 91, "estreia": "12 de outubro de 2006", "carimbo": ["Filme português", "mais visto de 2006"], "texto": "José Pedro Gomes e António Feio levam ao cinema os dois amigos da «Conversa da Treta», que já tinham passado pela rádio, pelo teatro e pela televisão."},
+  "amalia": {"min": 127, "estreia": "4 de dezembro de 2008", "carimbo": ["Mais de 210 mil", "espectadores"], "texto": "Sandra Barata Belo é Amália Rodrigues, num filme que segue a cantora ao longo de várias décadas. Foi um dos portugueses mais vistos nas salas naquela época."},
+  "aquele-querido-mes-de-agosto": {"carimbo": ["Quinzena dos Realizadores", "Cannes 2008"], "texto": "Filmado no concelho de Arganil, com gente da terra no elenco. Miguel Gomes escreveu-o com Mariana Ricardo e Telmo Churro. Ganhou prémios da crítica em Viena e em São Paulo.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/08/aquele-querido-mes-de-agosto-1.jpg", "73% 0%", "O Som e a Fúria / Magazine.HD", "https://www.magazine-hd.com/apps/wp/oscares-filmes-portugueses-candidatos/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/08/aquele-querido-mes-de-agosto-1-392x272.jpg", "90% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2017/09/Aquele-QUerido-mes-de-agosto-768x463.png", 1.66, "Cinema Sétima Arte", "https://www.cinema7arte.com/9-anos-cinema-7a-arte/"]]},
+  "misterios-de-lisboa": {"min": 272, "carimbo": ["Concha de Prata", "San Sebastián 2010"], "texto": "O chileno Raúl Ruiz leva ao cinema o folhetim de Camilo Castelo Branco, com argumento de Carlos Saboga e mais de quatro horas. Ganhou em França o Prémio Louis-Delluc.", "mais": ["Ricardo Pereira"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2011/07/misterios-de-lisboa-2010.png", "41% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/longa-metragem-portuguesa-com-mais-de-quatro-horas-estreia-para-a-semana/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2011/07/misterios-de-lisboa-2010-360x240.png", "35% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2020/06/misterios_de_lisboa.jpg", 1.89, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/misterios-lisboa-nova-serie-hbo-portugal/"]]},
+  "sangue-do-meu-sangue": {"min": 140, "estreia": "6 de outubro de 2011", "carimbo": ["Prémio da Crítica", "San Sebastián 2011"], "texto": "Rita Blanco é Márcia, a mãe, e Anabela Moreira é Ivete, a tia. João Canijo voltaria a filmar com as duas atrizes, até «Mal Viver».", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/02/sangue-do-meu-sangue-1.webp", "41% 0%", "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/cinema-ideal-homenagem-joao-canijo-sessao-gratuita/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/02/sangue-do-meu-sangue-1-392x272.webp", "34% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2026/02/OS-FILMES-MAIS-ESPERADOS-DE-2019-71.jpg", 1.91, "Cinema Sétima Arte", "https://www.cinema7arte.com/cinema-ideal-homenageia-joao-canijo-com-sessao-gratuita-de-sangue-do-meu-sangue/"]]},
+  "florbela": {"min": 119, "estreia": "8 de março de 2012", "carimbo": ["Melhor Atriz", "Prémios Sophia 2013"], "texto": "Dalila Carmo é a poetisa Florbela Espanca e Ivo Canelas é o irmão, Apeles, aviador. O papel deu à atriz um Prémio Sophia.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/05/florbela.jpg", "8% 50%", "Alambique Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/30-filmes-ultima-decada-cinema-portugues/"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2012/03/Dalila-Carmo-e-Ivo-Canelas-03.jpg", 2.39, "Cinema Sétima Arte", "https://www.cinema7arte.com/mais-de-20-mil-pessoas-ja-viram-florbela/"], ["https://www.cinema7arte.com/wp-content/uploads/2012/02/Dalila-Carmo-e-Ivo-Canelas-04-1024x429.jpg", 2.39, "Cinema Sétima Arte", "https://www.cinema7arte.com/florbela-estreia-a-8-de-marco-dia-internacional-da-mulher/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2012/12/Dalila-Carmo.png", 2.0, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/perdidamente-florbela-na-rtp1-hd/"]]},
+  "tabu": {"min": 110, "estreia": "5 de abril de 2012", "carimbo": ["Prémio Alfred Bauer", "Berlim 2012"], "texto": "É a preto e branco e tem duas partes: a primeira na Lisboa de hoje, a segunda em África e quase sem diálogos. Em Berlim ganhou também o prémio da crítica.", "mais": ["Carloto Cotta"], "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/03/tabu-2012-1.webp", "61% 0%", "Adopt Films / Magazine.HD", "https://www.magazine-hd.com/apps/wp/historias-de-bondade-maquina-belica-novos-filmes-streaming-semana-netflix-disney-hbo-max/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/03/tabu-2012-1-392x272.webp", "70% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2018/07/Tabu-Laura-Soveral-1024x726.png", 1.41, "Cinema Sétima Arte", "https://www.cinema7arte.com/morreu-a-atriz-laura-soveral/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/05/tabu.jpg", 1.89, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/30-filmes-ultima-decada-cinema-portugues/"]]},
+  "a-gaiola-dourada": {"min": 90, "estreia": "1 de agosto de 2013", "carimbo": ["757 mil", "espectadores"], "texto": "Rita Blanco e Joaquim de Almeida são o casal, ela porteira e ele pedreiro. O realizador, Ruben Alves, nasceu em Paris e é filho de portugueses. Foi o filme mais visto em Portugal em 2013.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2013/08/WnCdwoVSS7jF3n2DMyHeKEY_.jpg", "39% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/mais-de-60-mil-ja-viram-a-gaiola-dourada-em-portugal/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2013/08/WnCdwoVSS7jF3n2DMyHeKEY_-360x240.jpg", "32% 0%"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/08/a-gaiola-dourada.jpg", 1.89, "Pathé / Magazine.HD", "https://www.magazine-hd.com/apps/wp/filmes-mais-vistos-nas-salas-de-cinema-em-portugal/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/07/gaiola-dourada.jpg", 1.89, "Julien Panié / Zazi Films / Magazine.HD", "https://www.magazine-hd.com/apps/wp/30-filmes-franceses-comemorar-dia-nacional-franca/"]]},
+  "os-maias": {"min": 135, "estreia": "11 de setembro de 2014", "carimbo": ["Filme português", "mais visto de 2014"], "texto": "João Botelho filma Eça de Queirós como se fosse uma ópera: nenhuma cena foi rodada na rua, e os exteriores são telas gigantes pintadas a óleo por João Queiroz. Há também uma versão em quatro episódios.", "mais": ["Adriano Luz", "João Perry"], "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2024/02/os-maias-hbo-max.jpg", "88% 50%", "Magazine.HD", "https://www.magazine-hd.com/apps/wp/hbo-max-cinema-portugues-8-filmes-estreia-fevereiro/"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2016/08/os-maias-joao-botelho.jpg", 2.03, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/cinema-gratuito-segundo-aniversario-cinema-ideal/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2014/10/os-maias-cenas-da-vida-rom%C3%A2ntica.jpg", 2.09, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/os-maias-cenas-da-vida-romantica-em-digressao-pelo-pais/"]]},
+  "cartas-da-guerra": {"min": 105, "estreia": "1 de setembro de 2016", "carimbo": ["Competição oficial", "Berlim 2016"], "texto": "As palavras são de António Lobo Antunes, tiradas das cartas que escreveu à mulher durante a comissão em Angola. Foi o candidato português aos Óscares.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2016/09/Cartas-da-Guerra-2016_5-1024x566.png", "63% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/academia-portuguesa-cinema-escolhe-cartas-da-guerra-representar-portugal-nos-oscares-nos-goya-2017/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2016/09/Cartas-da-Guerra-2016_5-360x240.png", "72% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2016/09/Cartas-da-Guerra-2016_4-1024x575.png", 1.78, "Cinema Sétima Arte", "https://www.cinema7arte.com/destaque-da-semana-cartas-da-guerra/"], ["https://www.cinema7arte.com/wp-content/uploads/2016/03/22Cartas-da-Guerra22-2016_3.jpg", 1.78, "Cinema Sétima Arte", "https://www.cinema7arte.com/indielisboa-2016-seleccao-oficial/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/04/cartas-da-guerra.webp", 1.89, "O Som e a Fúria / Magazine.HD", "https://www.magazine-hd.com/apps/wp/25-abril-streaming-capitaes-abril-revolucao-cravos/"]]},
+  "o-ornitologo": {"min": 118, "estreia": "20 de outubro de 2016", "carimbo": ["Melhor Realização", "Locarno 2016"], "texto": "É uma aventura inspirada na lenda de Santo António. Deu a João Pedro Rodrigues o prémio de melhor realização no Festival de Locarno.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2018/06/cinema-lgbt_02-ornitologo.jpg", "32% 50%", "Magazine.HD", "https://www.magazine-hd.com/apps/wp/melhores-filmes-lgbtq-10-anos-queer/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2018/06/cinema-lgbt_02-ornitologo-392x272.jpg", "18% 50%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2016/10/O-Ornitologo-2016_3.jpg", 2.39, "Cinema Sétima Arte", "https://www.cinema7arte.com/destaque-da-semana-ornitologo/"]]},
+  "sao-jorge": {"min": 112, "estreia": "9 de março de 2017", "carimbo": ["Melhor Ator", "Veneza 2016"], "texto": "Para pagar as contas, Jorge aceita trabalho numa empresa de cobranças difíceis. O papel deu a Nuno Lopes o prémio de melhor ator da secção Orizzonti, em Veneza.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/06/sao-jorge.webp", "44% 50%", "Filmes do Tejo / Magazine.HD", "https://www.magazine-hd.com/apps/wp/sao-jorge-filme-nuno-lopes-rtp-memoria/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/06/sao-jorge-300x300.webp", "50% 32%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2016/07/Sao-Jorge-2016.jpg", 1.78, "Cinema Sétima Arte", "https://www.cinema7arte.com/veneza-2016-sao-jorge-marco-martins-na-seccao-orizzonti/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2025/06/sao-jorge-1.webp", 1.89, "Filmes do Tejo / Magazine.HD", "https://www.magazine-hd.com/apps/wp/sao-jorge-filme-nuno-lopes-rtp-memoria/"]]},
+  "a-fabrica-de-nada": {"min": 177, "estreia": "21 de setembro de 2017", "carimbo": ["Prémio da Crítica", "Cannes 2017"], "texto": "São quase três horas a misturar ficção e documentário. Passou na Quinzena dos Realizadores, em Cannes, onde ganhou o prémio da crítica internacional.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2017/05/fabrica-do-nada-2017.jpg", "50% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/cannes-2017-fabrica-do-nada-vence-premio-fipresci/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2017/05/fabrica-do-nada-2017-360x240.jpg", "50% 18%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2017/08/A-Fabrica-de-Nada-2017_4-1024x576.jpg", 1.78, "Cinema Sétima Arte", "https://www.cinema7arte.com/fabrica-nada-pedro-pinho-estreia-21-setembro/"]]},
+  "raiva": {"min": 100, "estreia": "31 de outubro de 2018", "carimbo": ["Melhor Filme", "Prémios Sophia 2019"], "texto": "É uma adaptação, a preto e branco, do romance «Seara de Vento», de Manuel da Fonseca. Ganhou seis Prémios Sophia.", "mais": ["Rogério Samora", "Isabel Ruth", "Leonor Silveira", "Catarina Wallenstein", "Lia Gama"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2019/08/raiva-2018-4.jpg", "59% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/raiva-a-terra-debaixo-do-ceu/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2019/08/raiva-2018-4-360x240.jpg", "65% 100%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2019/08/raiva-2018-5-1024x551.jpg", 1.86, "Cinema Sétima Arte", "https://www.cinema7arte.com/raiva-a-terra-debaixo-do-ceu/"], ["https://www.cinema7arte.com/wp-content/uploads/2018/02/raiva_1_96_replace-1024x554.jpg", 1.85, "Cinema Sétima Arte", "https://www.cinema7arte.com/ica-divulga-catalogo-cinema-audiovisual-portugal-2018/"]]},
+  "a-herdade": {"min": 166, "estreia": "19 de setembro de 2019", "carimbo": ["Competição oficial", "Veneza 2019"], "texto": "A história vai dos anos 40 até quase aos nossos dias, com a revolução de 1974 pelo meio. Foi o candidato português aos Óscares e ganhou sete Prémios Sophia.", "mais": ["Victoria Guerra", "Teresa Madruga"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2019/02/A-Herdade-2019-1.jpg", "61% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/ica-divulga-catalogo-cinema-audiovisual-de-portugal-2019/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2019/02/A-Herdade-2019-1-360x240.jpg", "68% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2019/08/a-herdade-2019-7-1024x429.jpg", 2.39, "Cinema Sétima Arte", "https://www.cinema7arte.com/academia-portuguesa-de-cinema-escolha-a-herdade-para-representar-portugal-nos-premios-goya-2020/"]]},
+  "variacoes": {"min": 105, "estreia": "22 de agosto de 2019", "carimbo": ["Filme português", "mais visto de 2019"], "texto": "Sérgio Praia é António Variações, antes de o país inteiro lhe conhecer as canções. Teve cerca de 278 mil espectadores e ganhou sete Prémios Sophia.", "mais": ["Teresa Madruga", "José Raposo"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2019/08/variacoes-2019-4.jpeg", "80% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/variacoes-ja-e-o-filme-portugues-mais-visto-do-ano/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2019/08/variacoes-2019-4-360x240.jpeg", "80% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2019/02/Variacoes-2019-3.jpg", 1.51, "Cinema Sétima Arte", "https://www.cinema7arte.com/ica-divulga-catalogo-cinema-audiovisual-de-portugal-2019/"], ["https://www.cinema7arte.com/wp-content/uploads/2019/09/variacoes-2019-5-1024x683.jpg", 1.5, "Cinema Sétima Arte", "https://www.cinema7arte.com/variacoes-continua-a-liderar-bilheteiras/"]]},
+  "vitalina-varela": {"min": 124, "estreia": "31 de outubro de 2019", "carimbo": ["Leopardo de Ouro", "Locarno 2019"], "texto": "A protagonista dá o nome ao filme e representa a sua própria história. Em Locarno, o filme de Pedro Costa ganhou o prémio máximo e ela o de melhor atriz.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2021/01/gloria-do-cinema-portugues-vitalina-varela.jpg", "42% 50%", "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/vitalina-varela-critica-analise-pedro-costa/"], "fotos": [["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/11/vitalina-varela-critica-1.jpg", 1.78, "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/vitalina-varela-critica-analise-pedro-costa/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2019/11/vitalina-varela-critica-2.jpg", 1.78, "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/vitalina-varela-critica-analise-pedro-costa/"]]},
+  "listen": {"min": 73, "estreia": "22 de outubro de 2020", "carimbo": ["Leão do Futuro", "Veneza 2020"], "texto": "Primeira longa-metragem de Ana Rocha de Sousa. Em Veneza ganhou dois prémios: o Leão do Futuro, para a melhor primeira obra, e o Prémio Especial do Júri da secção Orizzonti.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2020/10/AlfieSamba_Listen_Stills_-0212-scaled-1536x1007.jpg", "94% 0%", "Alfie Samba / NOS Audiovisuais / Cinema Sétima Arte", "https://www.cinema7arte.com/listen-ana-rocha-fala-de-adocao-forcada-em-estreia-como-realizadora-de-longa/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2020/10/AlfieSamba_Listen_Stills_-0212-scaled-360x240.jpg", "95% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2021/11/AlfieSamba_Listen_Stills_-0420-scaled-1024x690.jpg", 1.48, "Alfie Samba / NOS Audiovisuais / Cinema Sétima Arte", "https://www.cinema7arte.com/raindance-film-festival-2021-lucia-moniz-vence-premio-best-performance/"], ["https://www.cinema7arte.com/wp-content/uploads/2020/08/Listen-Ana-Rocha-Sousa-2021-3.jpg", 1.87, "Cinema Sétima Arte", "https://www.cinema7arte.com/listen-de-ana-rocha-de-sousa-estreia-em-2021-nos-cinemas/"]]},
+  "bem-bom": {"min": 116, "estreia": "8 de julho de 2021", "texto": "É a história das Doce, o grupo feminino que marcou a música portuguesa dos anos 80. «Bem Bom» foi a canção que levaram ao Festival da Eurovisão, em 1982.", "capa": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2021/07/bem-bom-3.jpg", "50% 50%", "Cinemundo / Magazine.HD", "https://www.magazine-hd.com/apps/wp/bem-bom-analise/"], "mini": ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2021/07/bem-bom-3-300x300.jpg", "50% 16%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2020/09/Bem-Bom-Patricia-Sequeira-2020-2-1024x683.jpg", 1.5, "Cinema Sétima Arte", "https://www.cinema7arte.com/novo-trailer-de-bem-bom-filme-sobre-as-doce/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2021/07/bem-bom-1.jpg", 1.89, "Cinemundo / Magazine.HD", "https://www.magazine-hd.com/apps/wp/bem-bom-analise/"], ["https://www.cinema7arte.com/wp-content/uploads/2020/07/Bem-Bom-2020-1-1024x683.jpg", 1.5, "Cinema Sétima Arte", "https://www.cinema7arte.com/bem-bom-filme-sobre-as-doce-estreia-em-novembro/"]]},
+  "alma-viva": {"min": 85, "estreia": "3 de novembro de 2022", "carimbo": ["Semana da Crítica", "Cannes 2022"], "texto": "Foi filmado em Junqueira, no concelho de Vimioso. Cristèle Alves Meira, nascida em França, levou-o à Semana da Crítica, em Cannes, e foi o candidato português aos Óscares.", "capa": ["https://www.cinema7arte.com/wp-content/uploads/2022/09/Alma-Viva-2022-1.jpeg", "60% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/oscares-2023-alma-viva-e-o-candidato-portugues/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2022/09/Alma-Viva-2022-1-360x240.jpeg", "69% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2022/10/Alma-Viva-2022-2-1024x554.jpeg", 1.85, "Cinema Sétima Arte", "https://www.cinema7arte.com/alma-viva-candidato-portugues-aos-oscares-estreia-nos-cinemas-em-novembro/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2022/11/almaviva4.jpg", 1.93, "Magazine.HD", "https://www.magazine-hd.com/apps/wp/critica-alma-viva-em-analise/"]]},
+  "restos-do-vento": {"min": 127, "estreia": "22 de setembro de 2022", "carimbo": ["Seleção oficial", "Cannes 2022"], "texto": "Tiago Guedes escreveu-o com o dramaturgo Tiago Rodrigues. Depois de «A Herdade», volta a filmar com Albano Jerónimo.", "mais": ["Gonçalo Waddington"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2022/04/rdv-01-scaled.jpeg", "43% 50%", "Cinema Sétima Arte", "https://www.cinema7arte.com/restos-do-vento-de-tiago-guedes-na-seleccao-oficial-do-festival-de-cannes/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2022/04/rdv-01-360x240.jpeg", "31% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2022/09/restos-do-vento-2022-2-scaled-1024x429.jpeg", 2.39, "Cinema Sétima Arte", "https://www.cinema7arte.com/restos-do-vento-de-tiago-guedes-estreia-em-setembro-nos-cinemas-portugueses/"]]},
+  "mal-viver": {"min": 127, "estreia": "11 de maio de 2023", "carimbo": ["Urso de Prata", "Berlim 2023"], "texto": "Tem um filme gémeo, «Viver Mal», que se passa no mesmo hotel e segue os hóspedes. Em Berlim, João Canijo recebeu o Prémio do Júri, um Urso de Prata.", "mais": ["Nuno Lopes", "Leonor Silveira", "Beatriz Batarda", "Cleia Almeida"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2021/03/Mal-Viver-Joao-Canijo-2022-1-1536x1024.jpeg", "50% 0%", "Cinema Sétima Arte", "https://www.cinema7arte.com/joao-canijo-esta-a-terminar-as-filmagens-de-mal-viver/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2021/03/Mal-Viver-Joao-Canijo-2022-1-240x240.jpeg", "50% 27%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2021/03/Mal-Viver-Joao-Canijo-2022-3-1024x683.jpeg", 1.5, "Cinema Sétima Arte", "https://www.cinema7arte.com/joao-canijo-esta-a-terminar-as-filmagens-de-mal-viver/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/01/mal-viver.webp", 1.78, "Midas Filmes / Magazine.HD", "https://www.magazine-hd.com/apps/wp/rtp-homenageia-joao-canijo-mal-viver-actor-actriz/"]]},
+  "grand-tour": {"min": 129, "estreia": "19 de setembro de 2024", "carimbo": ["Melhor Realização", "Cannes 2024"], "texto": "Miguel Gomes foi o primeiro português a ganhar o prémio de realização em Cannes. O filme junta imagens captadas na Ásia de hoje com cenas feitas em estúdio, e foi o candidato português aos Óscares.", "mais": ["Diogo Dória", "Jani Zhao"], "capa": ["https://www.cinema7arte.com/wp-content/uploads/2024/10/2024-uma-pedra-no-sapato-vivo-film-shellac-sud-cinema-defacto-edward-3-scaled-1.jpg", "65% 0%", "Uma Pedra no Sapato / Cinema Sétima Arte", "https://www.cinema7arte.com/ciff-2024-grand-tour-confere-a-miguel-gomes-o-premio-de-melhor-realizacao/"], "mini": ["https://www.cinema7arte.com/wp-content/uploads/2024/10/2024-uma-pedra-no-sapato-vivo-film-shellac-sud-cinema-defacto-edward-3-scaled-1-360x240.jpg", "70% 0%"], "fotos": [["https://www.cinema7arte.com/wp-content/uploads/2024/06/unnamed-1-1024x614.jpg", 1.67, "Cinema Sétima Arte", "https://www.cinema7arte.com/grand-tour-novo-filme-de-miguel-gomes-tem-direitos-vendidos-para-65-paises/"], ["https://www.cinema7arte.com/wp-content/uploads/2024/04/Grand-Tour-2024-Migue-Gomes-1-1024x614.jpg", 1.67, "Cinema Sétima Arte", "https://www.cinema7arte.com/cannes-2024-filmes-de-miguel-gomes-francis-ford-coppola-karim-ainouz-paolo-sorrentino-e-yorgos-lanthimos-em-competicao/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/05/grand-tour.webp", 1.78, "Uma Pedra no Sapato / Magazine.HD", "https://www.magazine-hd.com/apps/wp/rtp1-estreia-filme-miguel-gomes-grand-tour-vencedor-festival-cannes/"], ["https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/05/grand-tour-1.webp", 1.78, "Uma Pedra no Sapato / Magazine.HD", "https://www.magazine-hd.com/apps/wp/rtp1-estreia-filme-miguel-gomes-grand-tour-vencedor-festival-cannes/"]]}
+};
+const chaveFilme = t => slug(t.replace("&", "e"));
+const filmePT = k => FILMES_PT.find(f => chaveFilme(f[0]) === k);
+let filmeAberto = ""; // a chave do filme em #filme/<chave>
+
 const RELEASE_DATA = {
   "24-dez": {
     fullDate: "Quinta, 24 Dez 2026",
@@ -2359,6 +2666,13 @@ function getDayData(iso) {
   // dia sem programação recolhida: fica vazio, não se inventam horários
   return DIAS[iso] || { fullDate: nomeDoDia(iso), badge: "", posters: [], others: [] };
 }
+const contarFilmes = d => new Set([...d.posters, ...d.others].map(f => f.title)).size;
+// A programação é recolhida na Grande Lisboa. No Porto mostram-se só as estreias das cadeias com salas nas duas zonas, sem dizer em que sala
+let activeZona = "Grande Lisboa";
+const cadeias = sala => [/\bNOS\b|Odivelas Strada|Oeiras Parque|CascaiShopping/.test(sala) && "Cinemas NOS", /\bUCI\b/.test(sala) && "UCI", sala === "Nos cinemas" && sala].filter(Boolean).join(" / ");
+const daZona = lista => activeZona === "Grande Lisboa" ? lista : lista.filter(f => /^Estreia/.test(f.session || "Estreia") && cadeias(f.venue)).map(f => ({ ...f, venue: cadeias(f.venue) }));
+const diaDaZona = iso => { const d = getDayData(iso); return { ...d, posters: daZona(d.posters), others: daZona(d.others) }; };
+console.assert(cadeias("Cinema Medeia Nimas") === "" && cadeias("NOS Colombo / UCI El Corte Inglés") === "Cinemas NOS / UCI", "cadeias");
 console.assert(diaISO("07-jan") === "2027-01-07" && getDayData("2026-12-28").fullDate === "Segunda, 28 Dez 2026" && !getDayData("2026-12-28").others.length, "getDayData");
 
 /* ==================== CINEMAS E CINECLUBES (confirmados em dez 2026) ==================== */
@@ -2390,6 +2704,10 @@ const PLATAFORMAS_PT = [
   ["TVI Player", "Gratuito", "#2f4f2f", "https://tviplayer.iol.pt/", "Novelas, séries e programas da TVI."]
 ];
 const https = u => /^https:\/\//.test(u || "") ? u : "";
+// do filmes.json: filmes grátis hoje na RTP Play e plataformas dos 50 filmes da Caderneta (estas precisam da chave do TMDB)
+let NA_RTP = [], diaRTP = "", ONDE_VER = {}, ESTREIAS_PT = [];
+// o mesmo título pode ter uma versão nova: só conta se o ano bater certo
+const naRTP = f => NA_RTP.find(t => chaveFilme(t.titulo) === chaveFilme(f[0]) && Math.abs(t.ano - f[1]) <= 1);
 function renderOndeVer(titulos = []) {
   document.getElementById("plataformasGrid").innerHTML = PLATAFORMAS_PT.map(([nome, tipo, cor, url, desc]) => `
     <article class="fest-card reveal" style="--cor:${cor}">
@@ -2398,7 +2716,7 @@ function renderOndeVer(titulos = []) {
     </article>`).join("");
   document.getElementById("ondeverCount").textContent = titulos.length ? `${titulos.length} ${titulos.length === 1 ? "título" : "títulos"}` : "";
   document.getElementById("ondeverTitulos").innerHTML = titulos.length ? `
-    <h2 class="fest-year-title" style="margin-top:36px">Filmes e séries portugueses disponíveis agora</h2>
+    <h2 class="fest-year-title">Filmes e séries portugueses disponíveis agora</h2>
     <div class="posters-grid">${titulos.map(t => `
       <article class="poster-card reveal">
         <div class="poster-art${https(t.poster) ? " has-real-poster" : ""}">
@@ -2416,6 +2734,35 @@ function renderOndeVer(titulos = []) {
     <p class="event-note">Disponibilidade em Portugal segundo a JustWatch, através do TMDB.</p>` : "";
   observeReveals();
 }
+// o cinema português que está hoje, grátis, na RTP Play: primeiro doze títulos, o resto a pedido
+let rtpTudo = false;
+function renderRTP() {
+  const caixa = document.getElementById("rtpGratis"), lista = rtpTudo ? NA_RTP : NA_RTP.slice(0, 12);
+  caixa.innerHTML = !lista.length ? "" : `
+    <h2 class="fest-year-title">Cinema português grátis na RTP Play</h2>
+    <ul class="rtp-grelha">${lista.map(t => {
+      const f = FILMES_PT.find(x => naRTP(x) === t);
+      return `<li class="reveal">
+        <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
+          <span class="media-frame" data-title="${esc(t.titulo)}"><img src="${esc(t.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+          ${t.prazo ? '<em>Últimos dias</em>' : ""}<strong>${esc(t.titulo)}</strong>
+          <span>${esc([f ? f[2] : t.realizacao, f ? f[1] : t.ano || "", t.episodios ? `${t.episodios} episódios` : t.minutos ? `${t.minutos} min` : ""].filter(Boolean).join(" · "))}</span>
+        </a>
+        ${f ? `<button type="button" class="jg-lk" data-cromo="${chaveFilme(f[0])}">Página do filme →</button>` : ""}
+      </li>`;
+    }).join("")}</ul>
+    ${lista.length < NA_RTP.length ? `<button type="button" class="jg-cta" id="rtpMais">Ver os ${NA_RTP.length} títulos</button>` : ""}
+    <p class="event-note">Lista vista na RTP Play a ${+diaRTP.slice(8)} de ${MESES[+diaRTP.slice(5, 7) - 1].toLowerCase()}. Alguns títulos só abrem em Portugal. Imagens: RTP.</p>`;
+  attachMediaGuards();
+  observeReveals();
+}
+document.getElementById("rtpGratis").addEventListener("click", e => {
+  if (!e.target.closest("#rtpMais")) return;
+  rtpTudo = true;
+  renderRTP();
+  document.querySelectorAll(".rtp-grelha a")[12].focus({ preventScroll: true });
+});
+
 // o que está escrito à mão manda: só entram estreias que ainda não estejam no calendário
 function juntarEstreias(estreias) {
   const jaHa = new Set(Object.values(DIAS).flatMap(d => [...d.posters, ...d.others]).flatMap(f => [slug(f.title), slug(f.originalTitle || "")]).filter(Boolean));
@@ -2429,10 +2776,20 @@ function juntarEstreias(estreias) {
     if (dia.auto || /estr\.$/.test(dia.badge)) dia.badge = `${new Set([...dia.posters, ...dia.others].map(f => f.title)).size} estr.`;
   });
 }
-function juntarFilmes({ estreias = [], ondever = [] }) {
+function juntarFilmes({ estreias = [], ondever = [], caderneta = {}, rtp }) {
+  // se o robô parar, a lista da RTP Play envelhece: ao fim de três dias deixa de aparecer, para não prometer o que já saiu
+  if (rtp?.dia >= new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)) {
+    NA_RTP = rtp.filmes.filter(t => /^https:\/\/www\.rtp\.pt\/play\//.test(t.url) && https(t.img));
+    diaRTP = rtp.dia;
+  }
+  ONDE_VER = caderneta;
+  ESTREIAS_PT = estreias.filter(e => e.portugues && https(e.fundo));
   juntarEstreias(estreias);
+  renderRTP();
   renderOndeVer(ondever);
-  document.getElementById("creditoTmdb").hidden = !(estreias.length || ondever.length);
+  renderSemana();
+  window.pintarOnde();
+  document.getElementById("creditoTmdb").hidden = !(estreias.length || ondever.length || Object.keys(caderneta).length);
   renderEstreias(); // também fora da secção: abrir as Estreias não volta a desenhar o calendário
 }
 
@@ -2473,19 +2830,24 @@ let g04Mode = "count";
 let searchQuery = "";
 let activeModalType = null;
 let revealObserver = null;
+// junta a classe "a-vista" quando o elemento chega ao ecrã, uma vez: para animações que têm de esperar pelo leitor
+const aVista = "IntersectionObserver" in window
+  ? new IntersectionObserver((lista, obs) => lista.forEach(e => { if (e.isIntersecting) { e.target.classList.add("a-vista"); obs.unobserve(e.target); } }), { threshold: .3 })
+  : { observe: x => x.classList.add("a-vista") };
 
 const VIEW_TITLES = {
   inicio: "CinePortugal — Cinema e Audiovisual Português",
   jogar: "Que filme é este? — CinePortugal",
   caderneta: "A Caderneta — CinePortugal",
+  filme: "Filme — CinePortugal",
   cinema: "Cinema — CinePortugal",
   series: "Séries — CinePortugal",
   televisao: "Televisão — CinePortugal",
-  festivais: "Festivais — CinePortugal",
-  eventos: "Eventos — CinePortugal",
+  festivais: "Festivais & Eventos — CinePortugal",
+  eventos: "Festivais & Eventos — CinePortugal",
   estreias: "Estreias & Programação — CinePortugal",
   ondever: "Onde ver — CinePortugal",
-  realizadores: "Realizadores & Técnicos — CinePortugal",
+  realizadores: "Pessoas — CinePortugal",
   noticias: "Pesquisa — CinePortugal",
   publico: "Público & Factos — CinePortugal",
   sobre: "Sobre e contacto — CinePortugal",
@@ -2740,12 +3102,93 @@ function renderBreaking() {
   `).join("");
 }
 
+// a notícia é sobre cinema ou televisão de cá? Vê-se pelo título, sem as expressões que só falam do mercado ("nos cinemas portugueses")
+function ePortugues(a) {
+  const t = semAcentos(a.title).replace(/\b(cinemas|salas|espectadores) portugues\w*|\bnetflix portugal\b|\bem portugal\b/g, "");
+  return /\b(portugues(a|es|as)?|rtp\d?|sic|tvi|opto|cinemateca|fantasporto|indielisboa|doclisboa|motelx|monstra)\b/.test(t)
+    || [...CREATORS.map(c => c.name), ...FILMES_PT.map(f => f[2])].some(nome => t.includes(semAcentos(nome)));
+}
+console.assert(ePortugues({ title: "“Aquí”, realizado por Tiago Guedes, estreia nos cinemas portugueses" }) && !ePortugues({ title: "Vingadores bate recorde nas salas portuguesas" }), "ePortugues");
+
+/* ==================== ESTA SEMANA NO CINEMA PORTUGUÊS ==================== */
+// Escrito à mão, com datas: estreias portuguesas nas salas e o que há de novo para ver em casa. Passada a data, o bloco
+// preenche-se sozinho com o TMDB, a RTP Play, a agenda e a Caderneta. "artigo" é a notícia que se abre ao tocar.
+const SEMANA_ESTREIAS = [
+  { dia: "2027-01-07", titulo: "Aqui", texto: "O novo filme de Tiago Guedes, com Albano Jerónimo.", artigo: "auto-8d6d99eb91", img: "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/04/aqui1.webp", pos: "50% 42%", credito: "Alfama Films" }
+];
+const SEMANA_CASA = [
+  { dia: "2026-12-21", ate: "2027-01-17", titulo: "Lisbon Noir", texto: "2.ª temporada, na Prime Video e na TVI.", artigo: "auto-36b53d8698", img: "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/04/lisbon-noir-1.webp", pos: "50% 30%", credito: "Prime Video" }
+];
+// [quadrados acesos, quadrados ao todo, frase, para onde leva]; muda todas as semanas
+const SABIA_QUE = [
+  [80, 159, "Mais de metade das 159 cidades não têm cinema", 'data-article="auto-b70155348a"'],
+  [9, 50, "9 dos 50 filmes da Caderneta são de antes do 25 de Abril", 'data-view="caderneta"'],
+  [60, 100, "60 em cada 100 espectadores vão ao cinema uma vez por ano, raramente ou nunca", 'data-view="publico"'],
+  [6, 50, "6 dos 50 filmes da Caderneta são de realizadoras", 'data-view="caderneta"']
+];
+const somaDias = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+const diaMes = iso => `${+iso.slice(8)} de ${MESES[+iso.slice(5, 7) - 1].toLowerCase()}`;
+const deAte = (a, b) => `${a.slice(5, 7) === b.slice(5, 7) ? +a.slice(8) : diaMes(a)} a ${diaMes(b)}`;
+const segunda = iso => somaDias(iso, -((new Date(iso + "T12:00").getDay() + 6) % 7));
+console.assert(deAte(segunda("2026-12-24"), somaDias(segunda("2026-12-24"), 6)) === "21 a 27 de dezembro" && deAte("2026-12-28", "2027-01-03") === "28 de dezembro a 3 de janeiro", "semana");
+
+let semanaFeita = [];
+function renderSemana() {
+  const hoje = hojeISO(), inicio = segunda(hoje), fim = somaDias(inicio, 6), vez = Math.floor(Date.parse(inicio) / 6048e5);
+  const comCapa = FILMES_PT.filter(f => FICHAS[chaveFilme(f[0])]?.capa);
+  // sem estreia nem novidade à mão: um filme da Caderneta, diferente todas as semanas
+  const daCaderneta = (n, etiqueta) => {
+    const f = comCapa[(vez * 7 + n) % comCapa.length], [img, pos, credito] = FICHAS[chaveFilme(f[0])].capa;
+    return { etiqueta, titulo: f[0], texto: `De ${f[2]}, ${f[1]}.`, attr: `data-cromo="${chaveFilme(f[0])}"`, img, pos, credito };
+  };
+  const quando = dia => dia === hoje ? "Estreia hoje" : dia < hoje ? `Nos cinemas desde ${diaMes(dia)}`
+    : dia <= fim ? `Estreia ${["no domingo", "na segunda", "na terça", "na quarta", "na quinta", "na sexta", "no sábado"][new Date(dia + "T12:00").getDay()]}, dia ${+dia.slice(8)}` : `Estreia a ${diaMes(dia)}`;
+  const perto = x => x.dia >= somaDias(hoje, -10) && x.dia <= somaDias(hoje, 21);
+  const e = SEMANA_ESTREIAS.find(perto), t = ESTREIAS_PT.map(x => ({ ...x, dia: x.data })).find(perto);
+  const estreia = e ? { ...e, etiqueta: quando(e.dia), attr: `data-article="${e.artigo}"` }
+    : t ? { titulo: t.titulo, texto: t.realizador ? `De ${t.realizador}.` : "", etiqueta: quando(t.dia), attr: `data-filme="${t.dia}"`, img: t.fundo, credito: "TMDB" }
+    : daCaderneta(0, "Filme da semana");
+  const c = SEMANA_CASA.find(x => x.dia <= hoje && x.ate >= hoje), g = NA_RTP[vez % (NA_RTP.length || 1)];
+  const casa = c ? { ...c, attr: `data-article="${c.artigo}"` }
+    : g ? { titulo: g.titulo, texto: `${g.realizacao ? `De ${g.realizacao}. ` : ""}Grátis na RTP Play.`, attr: `data-abrir="${esc(g.url)}"`, img: g.img, credito: "RTP" }
+    : daCaderneta(3, "");
+  casa.etiqueta = "Para ver em casa";
+  const ev = eventosFuturos().find(x => !eventoLongo(x) && !x.soMes), [on, total, frase, leva] = SABIA_QUE[vez % SABIA_QUE.length];
+  const foto = (x, larga) => `<button type="button" class="sem-foto${larga ? " larga" : ""} reveal" ${x.attr}>
+      <span class="media-frame" data-title="${esc(x.titulo)}"><img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"${x.pos ? ` style="object-position:${x.pos}"` : ""}></span>
+      <span class="sem-cred">Foto: ${esc(x.credito)}</span>
+      <span class="sem-bloco"><span class="sem-tag">${esc(x.etiqueta)}</span><strong>${esc(x.titulo)}</strong><span>${esc(x.texto)}</span></span>
+    </button>`;
+  const pecas = [
+    `<div class="sem-capa reveal"><h2>Esta semana <small>no cinema português</small></h2><p>${deAte(inicio, fim)}</p></div>`,
+    foto(estreia, true),
+    foto(casa),
+    ev ? `<button type="button" class="sem-cheio sair reveal" data-evento="${esc(ev.inicio)}"><span class="sem-tag">Para sair, ${ev.inicio === ev.fim ? `a ${diaMes(ev.inicio)}` : `de ${deAte(ev.inicio, ev.fim)}`}</span><span><strong>${esc(ev.nome.split(" — ")[0])}</strong><span>${esc(ev.desc)} ${esc(ev.local)}.</span></span></button>` : "",
+    `<button type="button" class="sem-cheio sabia reveal" ${leva}><span class="sem-tag">Sabia que…</span><span><span class="sem-luzes" style="--col:${total > 100 ? 27 : total > 50 ? 20 : 10}" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i${i < on ? ` class="on" style="--i:${i}"` : ""}></i>`).join("")}</span><strong>${esc(frase)}</strong></span></button>`
+  ].filter(Boolean);
+  const caixa = document.getElementById("homeSemana");
+  // as notícias voltam a carregar de meia em meia hora: só se troca a peça que mudou, para não repetir as animações
+  pecas.forEach((html, i) => {
+    if (semanaFeita[i] === html && caixa.children[i]) return;
+    const novo = document.createRange().createContextualFragment(html).firstElementChild;
+    if (caixa.children[i]) caixa.children[i].replaceWith(novo); else caixa.append(novo);
+    [novo, ...novo.querySelectorAll(".sem-bloco, .sem-luzes")].forEach(x => aVista.observe(x));
+  });
+  while (caixa.children.length > pecas.length) caixa.lastElementChild.remove();
+  semanaFeita = pecas;
+  attachMediaGuards();
+}
+
 function renderHome() {
   const sorted = porData();
-  // destaque: a notícia com imagem mais recente; se tiver mais de 14 dias, a mais recente de todas
+  // destaque: a notícia portuguesa com imagem mais recente; se não houver nas últimas duas semanas, a mais recente com imagem
   const recente = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-  const lead = sorted.find(a => (!a.auto || a.fotoPropria) && a.img && a.sortDate >= recente) || sorted[0];
-  const rail = sorted.filter(a => a.id !== lead.id).slice(0, 4);
+  const comFoto = sorted.filter(a => (!a.auto || a.fotoPropria) && a.img && a.sortDate >= recente);
+  const lead = comFoto.find(ePortugues) || comFoto[0] || sorted[0];
+  // ao lado: mais duas portuguesas e a mais recente das outras
+  const resto = sorted.filter(a => a.id !== lead.id), daqui = resto.filter(ePortugues).slice(0, 2);
+  const rail = [...daqui, ...resto.filter(a => !daqui.includes(a))].slice(0, 3);
+  const etiqueta = ePortugues(lead) && (lead.section === "Cinema" || /\b(filmes?|cinema|curtas?)\b/i.test(lead.title)) ? "Cinema português" : lead.section;
 
   document.getElementById("homeHero").innerHTML = `
     <div class="hero-grid">
@@ -2754,7 +3197,7 @@ function renderHome() {
           ${renderMedia(lead, "ratio-wide", true)}
           <h1>${esc(lead.title)}</h1>
           <div class="meta-line">
-            <span class="meta-cat">${esc(lead.section)}</span>
+            <span class="meta-cat">${esc(etiqueta)}</span>
             <span>${esc(lead.date)}</span>
             <span>${esc(lead.readTime)} de leitura</span>
           </div>
@@ -2780,7 +3223,9 @@ function renderHome() {
   `;
 
   document.getElementById("homeStatsStrip").innerHTML = renderStats(STATS.slice(0, 3));
-  document.getElementById("homeCinemaGrid").innerHTML = sorted.filter(a => a.section === "Cinema" && a.id !== lead.id).slice(0, 6).map(renderEntry).join("");
+  // em Cinema, primeiro o que é português e sem repetir o que já está lá em cima
+  const cinema = resto.filter(a => a.section === "Cinema" && !rail.includes(a));
+  document.getElementById("homeCinemaGrid").innerHTML = [...cinema.filter(ePortugues), ...cinema.filter(a => !ePortugues(a))].slice(0, 6).map(renderEntry).join("");
   document.getElementById("homeSeriesGrid").innerHTML = sorted.filter(a => a.section === "Séries").slice(0, 6).map(renderEntry).join("");
   document.getElementById("homeTvGrid").innerHTML = sorted.filter(a => a.section === "Televisão").slice(0, 6).map(renderEntry).join("");
   document.getElementById("homeFestivalsTeaser").innerHTML = FESTIVALS.slice(0, 4).map(renderFestivalCard).join("");
@@ -2958,8 +3403,8 @@ function renderCalendarShell() {
   let cells = `<button type="button" class="cal-day is-empty" disabled aria-hidden="true"></button>`.repeat((new Date(yr, mon, 1).getDay() + 6) % 7);
   for (let d = 1; d <= new Date(yr, mon + 1, 0).getDate(); d++) {
     const id = `${meses[mi]}-${String(d).padStart(2, "0")}`;
-    const isSpecial = Boolean(DIAS[id]);
-    const badge = isSpecial ? DIAS[id].badge : "";
+    const n = DIAS[id] ? contarFilmes(diaDaZona(id)) : 0, isSpecial = n > 0;
+    const badge = !isSpecial ? "" : activeZona === "Grande Lisboa" ? DIAS[id].badge : `${n} estr.`;
     const isActive = activeReleaseDayId === id;
     cells += `
       <button type="button" class="cal-day${isSpecial ? " has-highlight" : ""}${isActive ? " is-active" : ""}" data-rday="${id}" aria-pressed="${isActive}">
@@ -2972,16 +3417,16 @@ function renderCalendarShell() {
     `;
   }
   // as próximas quintas-feiras (dia de estreias) que já têm filmes
-  const proximas = Object.keys(DIAS).filter(d => d >= hojeISO() && new Date(d + "T12:00").getDay() === 4).sort().slice(0, 4);
+  const proximas = Object.keys(DIAS).filter(d => d >= hojeISO() && new Date(d + "T12:00").getDay() === 4 && contarFilmes(diaDaZona(d))).sort().slice(0, 4);
   const pills = proximas.map(d => `
     <button type="button" class="cal-jan-pill${activeReleaseDayId === d ? " is-active" : ""}" data-rday="${d}">
-      ${diaCurto(d)} (${new Set([...DIAS[d].posters, ...DIAS[d].others].map(f => f.title)).size})
+      ${diaCurto(d)} (${contarFilmes(diaDaZona(d))})
     </button>
   `).join("");
 
   shell.innerHTML = `
     <div class="cal-header">
-      <div class="cal-nav"><button type="button" class="cal-arrow" aria-label="Mês anterior" ${mi ? `data-rday="${primeiro(meses[mi - 1])}"` : "disabled"}>‹</button><h2 class="cal-title">${mname} ${yr} — Grande Lisboa</h2><button type="button" class="cal-arrow" aria-label="Mês seguinte" ${mi < meses.length - 1 ? `data-rday="${primeiro(meses[mi + 1])}"` : "disabled"}>›</button></div>
+      <div class="cal-nav"><button type="button" class="cal-arrow" aria-label="Mês anterior" ${mi ? `data-rday="${primeiro(meses[mi - 1])}"` : "disabled"}>‹</button><h2 class="cal-title">${mname} ${yr} — ${activeZona}</h2><button type="button" class="cal-arrow" aria-label="Mês seguinte" ${mi < meses.length - 1 ? `data-rday="${primeiro(meses[mi + 1])}"` : "disabled"}>›</button></div>
       <div class="cal-legend">
         <span class="cal-legend-item"><i class="cal-dot"></i>Estreia / Programação detalhada</span>
         <span class="cal-legend-item"><i class="cal-dot is-premiere"></i>Horários nos sites dos cinemas</span>
@@ -3009,18 +3454,20 @@ function ticketUrl(v) {
 function renderEstreias() {
   renderCalendarShell();
   const container = document.getElementById("estreiasContainer");
-  const dayObj = getDayData(activeReleaseDayId);
-  const totalCount = new Set([...dayObj.posters, ...dayObj.others].map(f => f.title)).size;
+  const dayObj = diaDaZona(activeReleaseDayId), porto = activeZona === "Grande Porto";
+  const totalCount = contarFilmes(dayObj);
   const totalTexto = `${totalCount} ${totalCount === 1 ? "entrada" : "entradas"}`;
 
   let html = `
     <div class="estreias-subhead reveal">
       <h2>${esc(dayObj.fullDate)}</h2>
-      <span>${totalCount ? totalTexto : "Sem programação detalhada"} · Grande Lisboa</span>
+      <span>${totalCount ? totalTexto : "Sem programação detalhada"} · ${activeZona}</span>
     </div>
   `;
 
-  html += `<div class="ticket-bar"><strong>Confirme salas e horários</strong>${[["Cinemas NOS","NOS"],["UCI","UCI"],["Medeia Nimas","Medeia"],["Cinemateca","Cinemateca"]].map(t => `<a class="poster-imdb-btn" href="${ticketUrl(t[1])}" target="_blank" rel="noopener noreferrer">${t[0]} ↗</a>`).join("")}<small>Escolha este dia no site do cinema.</small></div>`;
+  html += `<div class="ticket-bar"><strong>Confirme salas e horários</strong>${(porto
+    ? [["Batalha", "https://www.batalhacentrodecinema.pt/"], ["Trindade", "https://www.google.com/maps/search/?api=1&query=Cinema%20Trindade%2C%20Porto"], ["Cinemas NOS", ticketUrl("NOS")], ["UCI", ticketUrl("UCI")]]
+    : [["Cinemas NOS", ticketUrl("NOS")], ["UCI", ticketUrl("UCI")], ["Medeia Nimas", ticketUrl("Medeia")], ["Cinemateca", ticketUrl("Cinemateca")]]).map(([nome, url]) => `<a class="poster-imdb-btn" href="${url}" target="_blank" rel="noopener noreferrer">${nome} ↗</a>`).join("")}<small>${porto ? "Aqui estão as estreias das grandes cadeias. Nem todas chegam a todas as salas: veja este dia no site do cinema." : "Escolha este dia no site do cinema."}</small></div>`;
   if (!totalCount) html += `<div class="empty-state">Ainda não temos a programação detalhada deste dia. Confirme os horários nos sites dos cinemas, nos botões acima.</div>`;
 
   if (dayObj.posters.length) {
@@ -3056,16 +3503,24 @@ function renderEstreias() {
 }
 
 function renderCreators() {
-  let list = [...CREATORS];
-  if (activeCreatorRole !== "Todos") list = list.filter(c => c.group === activeCreatorRole);
-  document.getElementById("creatorsCount").textContent = `${list.length} perfis`;
-  document.getElementById("creatorsGrid").innerHTML = list.map(c => `
+  const cartoes = lista => lista.map(c => `
     <button type="button" class="creator-card reveal" data-creator="${esc(c.id)}">
       ${renderCreatorPortrait(c)}
       <h3 class="creator-name">${esc(c.name)}</h3>
       <div class="creator-role">${esc(c.role)}</div>
-    </button>
-  `).join("");
+    </button>`).join("");
+  const todos = activeCreatorRole === "Todos";
+  const lista = todos ? CREATORS : CREATORS.filter(c => c.group === activeCreatorRole);
+  document.getElementById("creatorsCount").textContent = `${lista.length} perfis`;
+  // em "Todos" há uma amostra de cada área, pela ordem dos filtros; o botão de cada uma mostra as restantes
+  const areas = [...document.querySelectorAll("#creatorsFilters [data-role]")].map(b => b.dataset.role).filter(g => g !== "Todos");
+  document.getElementById("creatorsGrid").innerHTML = !todos ? `<div class="creators-grid">${cartoes(lista)}</div>` : areas.map((g, i) => {
+    const grupo = CREATORS.filter(c => c.group === g), amostra = i ? 4 : 6;
+    return !grupo.length ? "" : `<section class="area">
+      <div class="area-topo"><h2 class="fest-year-title">${esc(g)}</h2>${grupo.length > amostra ? `<button type="button" class="section-action" data-area="${esc(g)}">Ver ${grupo.length} →</button>` : ""}</div>
+      <div class="creators-grid${i ? " amostra" : ""}">${cartoes(grupo.slice(0, amostra))}</div>
+    </section>`;
+  }).join("");
   attachMediaGuards();
   observeReveals();
   hydrateCreatorPortraits();
@@ -3082,10 +3537,12 @@ function outrosResultados(q) {
       if (!filmes.has(f.title) && tem(f.title, f.originalTitle, f.director)) filmes.set(f.title, ["Estreias", `${f.title} — ${DIAS[d].fullDate}`, `data-filme="${d}"`]);
     }));
   return [
+    ...FILMES_PT.filter(f => tem(f[0], f[2], f[3])).map(f => ["Filme", `${f[0]} (${f[1]}) — ${f[2]}`, `data-cromo="${chaveFilme(f[0])}"`]),
     ...CREATORS.filter(c => tem(c.name, c.role, ...(c.works || []).map(w => w.title))).map(c => ["Perfil", `${c.name} — ${c.role}`, `data-creator="${esc(c.id)}"`]),
     ...FESTIVALS.map((f, i) => [f, i]).filter(([f]) => tem(f.name, f.city)).map(([f, i]) => ["Festival", `${f.name} — ${f.city}`, `data-fest="${i}"`]),
     ...eventosFuturos().filter(e => !FESTIVALS.some(f => f.name === e.nome) && tem(e.nome, e.local)).map(e => ["Evento", `${e.nome} — ${e.local}`, `data-evento="${esc(e.inicio)}"`]),
-    ...filmes.values()
+    ...filmes.values(),
+    ...NA_RTP.filter(t => tem(t.titulo, t.realizacao)).map(t => ["RTP Play", `${t.titulo}${t.ano ? ` (${t.ano})` : ""} — grátis`, `data-abrir="${esc(t.url)}"`])
   ];
 }
 
@@ -3676,6 +4133,21 @@ function updateLoupePosition(clientX, clientY) {
 }
 
 /* ==================== MODAL ==================== */
+// uma obra de um perfil que é um dos 50 filmes da Caderneta (o ano pode variar entre a produção e a estreia)
+const obraNaCaderneta = w => { const f = filmePT(chaveFilme(w.title)); return !!f && Math.abs(f[1] - w.year) <= 1; };
+// quem tem perfil no site e entra neste filme: [pessoa, o que fez], primeiro o elenco, depois a realização e a equipa
+function pessoasDoFilme(f) {
+  const chave = chaveFilme(f[0]), elenco = [f[3], ...(FICHAS[chave]?.mais || [])].join(", ");
+  const tem = (texto, nome) => new RegExp(`(^|[^\\p{L}])${nome}(?=[^\\p{L}]|$)`, "u").test(texto);
+  const lista = CREATORS.map(c => {
+    const entra = tem(elenco, c.name), realiza = tem(f[2], c.name), obra = c.works.some(w => chaveFilme(w.title) === chave && obraNaCaderneta(w));
+    if (!entra && !realiza && !obra) return null;
+    const ator = entra || (!realiza && c.group === "Atores & atrizes");
+    return { c, papel: ator && realiza ? "Realização e elenco" : ator ? "Elenco" : realiza ? "Realização" : c.group, ordem: entra ? elenco.indexOf(c.name) : ator ? 1000 : realiza ? 2000 : 3000 };
+  });
+  return lista.filter(Boolean).sort((a, b) => a.ordem - b.ordem);
+}
+
 function openModal(type, id) {
   hideLoupe();
   const modal = document.getElementById("editorialModal");
@@ -3742,9 +4214,13 @@ function openModal(type, id) {
           <p class="bio-text">${esc(c.bio)}</p>
           ${c.imgSource ? `<a class="source-link" href="${esc(c.imgSource)}" target="_blank" rel="noopener noreferrer">Fotografia: ${esc(c.imgCredit)} ↗</a>` : ""}
           <div class="bio-works">
-            <div class="article-sec-label">Filmografia selecionada (pesquisa no IMDb)</div>
+            <div class="article-sec-label">Filmografia selecionada</div>
             <div class="bio-works-list">
-              ${(c.works || []).map(w => `
+              ${(c.works || []).map(w => obraNaCaderneta(w) ? `
+                <button type="button" class="bio-work-link" data-cromo="${chaveFilme(w.title)}">
+                  <span>${esc(w.title)}${w.year ? ` (${esc(w.year)})` : ""}</span>
+                  <span class="imdb-tag">Ver o filme →</span>
+                </button>` : `
                 <a class="bio-work-link" href="${esc(IMDB_URL(w.title, w.year))}" target="_blank" rel="noopener noreferrer">
                   <span>${esc(w.title)}${w.year ? ` (${esc(w.year)})` : ""}</span>
                   <span class="imdb-tag">IMDb ↗</span>
@@ -3833,7 +4309,7 @@ function closeModal() {
 /* ==================== ENDEREÇOS: botão "voltar" do telemóvel e ligações partilháveis ==================== */
 const ROTAS = { article: "artigo", creator: "perfil", festival: "festival" };
 let vista = "inicio", focoAntes = null;
-const urlVista = v => v === "inicio" ? location.pathname + location.search : "#" + v;
+const urlVista = v => v === "inicio" ? location.pathname + location.search : "#" + (v === "filme" ? "filme/" + filmeAberto : v);
 
 function abrirData(tipo, chave) {
   const vistaDestino = tipo === "dia" ? "estreias" : "eventos";
@@ -3846,8 +4322,13 @@ function abrirData(tipo, chave) {
 }
 
 function abrirEndereco() {
-  const [, tipo, chave] = /^#(artigo|perfil|festival|dia|evento)\/(.+)$/.exec(location.hash) || [];
+  const [, tipo, chave] = /^#(artigo|perfil|festival|dia|evento|filme)\/(.+)$/.exec(location.hash) || [];
   if (tipo === "dia" || tipo === "evento") return abrirData(tipo, chave);
+  if (tipo === "filme") {
+    if (vista === "filme" && chave === filmeAberto) return esconderJanela(); // só se fechou uma janela por cima
+    if (!filmePT(chave)) history.replaceState(null, "", "#caderneta");
+    return abrirFilme(chave);
+  }
   if (tipo) {
     const type = Object.keys(ROTAS).find(k => ROTAS[k] === tipo);
     const id = type === "festival" ? String(FESTIVALS.findIndex(f => slug(f.name) === chave)) : decodeURIComponent(chave);
@@ -4045,11 +4526,14 @@ function renderAll() {
   try { observeReveals(); } catch (e) { console.error(e); }
 }
 
+const MENU = { caderneta: "jogar", filme: "jogar", festivais: "eventos" }; // secções sem botão próprio no menu
 function openView(viewName) {
   if (!Object.hasOwn(VIEW_TITLES, viewName)) viewName = "inicio";
+  if (viewName === "filme" && !filmeAberto) viewName = "caderneta";
   esconderJanela();
+  const anterior = vista;
   vista = viewName;
-  if (location.hash !== (viewName === "inicio" ? "" : "#" + viewName)) history.pushState(null, "", urlVista(viewName));
+  if (location.hash !== (viewName === "inicio" ? "" : urlVista(viewName))) history.pushState(null, "", urlVista(viewName));
   hideTooltip();
   hideLoupe();
   loupeClonedTarget = null;
@@ -4057,7 +4541,7 @@ function openView(viewName) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("is-active"));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add("is-active");
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("is-active", b.dataset.view === (viewName === "caderneta" ? "jogar" : viewName)));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("is-active", b.dataset.view === (MENU[viewName] || viewName)));
   document.getElementById("mobileDrawer").classList.remove("is-open");
   document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
   document.getElementById("breakingDrawer").classList.remove("is-open");
@@ -4065,6 +4549,7 @@ function openView(viewName) {
   document.getElementById("breakingToggleBtn").textContent = "Ver +3";
   document.title = VIEW_TITLES[viewName];
   window.scrollTo({ top: 0, behavior: "instant" });
+  if (viewName === "caderneta") window.mostrarCaderneta(anterior === "filme" ? filmeAberto : "");
   requestAnimationFrame(() => {
     observeReveals();
     if (viewName === "publico") {
@@ -4074,11 +4559,26 @@ function openView(viewName) {
     }
     if (viewName === "estreias") hydrateRealPosters();
     if (viewName === "realizadores") hydrateCreatorPortraits();
+    if (viewName === "filme") hydrateCreatorPortraits("#view-filme");
     if (loupeEnabled) rebuildLoupeClone();
   });
 }
 
+// a página de um filme; "de" é o retângulo do quadrado em que se tocou, de onde a fotografia cresce
+function abrirFilme(chave, de) {
+  if (!filmePT(chave)) return openView("caderneta");
+  filmeAberto = chave;
+  VIEW_TITLES.filme = `${filmePT(chave)[0]} — CinePortugal`;
+  window.pintarFilme();
+  openView("filme");
+  window.entrarFilme(de);
+}
+
 document.addEventListener("click", e => {
+  const fora = e.target.closest("[data-abrir]");
+  if (fora) { window.open(fora.dataset.abrir, "_blank", "noopener"); return; }
+  const cromoBtn = e.target.closest("[data-cromo]");
+  if (cromoBtn) { abrirFilme(cromoBtn.dataset.cromo, cromoBtn.getBoundingClientRect()); return; }
   const evBtn = e.target.closest("[data-emonth], [data-eday]");
   if (evBtn) {
     const { emonth, eday } = evBtn.dataset;
@@ -4202,6 +4702,27 @@ document.getElementById("eventZoneFilters")?.addEventListener("click", e => {
   activeEventZone = btn.dataset.zona;
   document.querySelectorAll("#eventZoneFilters .filter-btn").forEach(b => b.classList.toggle("is-active", b === btn));
   renderEventos();
+});
+
+// "Ver 34 →" de cada área em Pessoas: é o mesmo que carregar no filtro lá em cima
+document.getElementById("creatorsGrid").addEventListener("click", e => {
+  const area = e.target.closest("[data-area]")?.dataset.area;
+  if (!area) return;
+  const filtro = [...document.querySelectorAll("#creatorsFilters [data-role]")].find(b => b.dataset.role === area);
+  filtro.click();
+  filtro.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+});
+
+document.getElementById("zonaFilters").addEventListener("click", e => {
+  const btn = e.target.closest("[data-zona-sala]");
+  if (!btn) return;
+  activeZona = btn.dataset.zonaSala;
+  document.querySelectorAll("#zonaFilters .filter-btn").forEach(b => {
+    b.classList.toggle("is-active", b === btn);
+    b.setAttribute("aria-pressed", b === btn);
+  });
+  renderEstreias();
 });
 
 document.getElementById("creatorsFilters")?.addEventListener("click", e => {
@@ -4569,66 +5090,11 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 /* ==================== JOGAR: o filme do dia, a Caderneta e "O que vejo hoje?" ==================== */
 (() => {
-  // [título, ano, realização, elenco, história, disposição], por ordem de ano.
-  // Factos confirmados na filmspot.pt e noutras fontes a 24 de dezembro de 2026.
-  // A história não pode conter palavras do título (há uma verificação em baixo).
-  const F = [
-    ["A Canção de Lisboa", 1933, "Cottinelli Telmo", "Vasco Santana e Beatriz Costa", "Um estudante de Medicina que pouco liga aos estudos namora uma costureira.", "rir"],
-    ["O Pai Tirano", 1941, "António Lopes Ribeiro", "Vasco Santana, Ribeirinho e Leonor Maia", "Um empregado de sapataria esconde da rapariga de quem gosta que faz teatro amador.", "rir"],
-    ["Aniki Bóbó", 1942, "Manoel de Oliveira", "Nascimento Fernandes, Fernanda Matos e Horácio Silva", "Dois miúdos do Porto disputam a atenção da mesma menina, e um deles rouba uma boneca para a conquistar.", "emocionar"],
-    ["O Pátio das Cantigas", 1942, "Francisco Ribeiro (Ribeirinho)", "Vasco Santana, António Silva e Ribeirinho", "A vida de um bairro popular da capital em pleno tempo dos Santos Populares.", "rir"],
-    ["O Costa do Castelo", 1943, "Arthur Duarte", "António Silva, Milú e Curado Ribeiro", "Um rapaz rico faz-se passar por motorista para se aproximar de uma rapariga e vai viver na pensão dos padrinhos dela.", "rir"],
-    ["A Menina da Rádio", 1944, "Arthur Duarte", "Maria Matos, António Silva e Maria Eugénia", "Dois comerciantes vizinhos que não se podem ver têm filhos apaixonados e com jeito para a música.", "musica"],
-    ["O Leão da Estrela", 1947, "Arthur Duarte", "António Silva, Milú e Maria Eugénia", "Um adepto fanático do Sporting leva a família ao Porto e finge ser rico.", "rir"],
-    ["Os Verdes Anos", 1963, "Paulo Rocha", "Rui Gomes e Isabel Ruth", "Um jovem sapateiro chegado da província conhece uma empregada doméstica.", "emocionar"],
-    ["Belarmino", 1964, "Fernando Lopes", "Baptista-Bastos e Albano Martins", "Retrato, entre o documentário e a ficção, de um antigo pugilista.", "diferente"],
-    ["Kilas, o Mau da Fita", 1980, "José Fonseca e Costa", "Mário Viegas e Lia Gama", "Um pequeno vigarista que imita os gangsters do cinema mete-se numa teia de espiões.", "rir"],
-    ["A Ilha dos Amores", 1982, "Paulo Rocha", "Luís Miguel Cintra, Clara Joana e Zita Duarte", "Inspirado na vida do escritor Wenceslau de Moraes, que trocou Portugal pelo Japão.", "historia"],
-    ["O Lugar do Morto", 1984, "António-Pedro Vasconcelos", "Ana Zanatti, Pedro Oliveira e Teresa Madruga", "Um jornalista adormece no carro junto ao mar e acorda no meio de um crime.", "suspense"],
-    ["Recordações da Casa Amarela", 1989, "João César Monteiro", "João César Monteiro, Manuela de Freitas e Luís Miguel Cintra", "Um pobre diabo de meia-idade vive numa pensão barata da zona ribeirinha, de onde acaba expulso.", "diferente"],
-    ["Vale Abraão", 1993, "Manoel de Oliveira", "Leonor Silveira, Luís Miguel Cintra e Ruy de Carvalho", "Ema, presa a um casamento sem amor, tem três amantes e uma desilusão que não passa.", "diferente"],
-    ["Casa de Lava", 1994, "Pedro Costa", "Inês de Medeiros, Isaach de Bankolé e Pedro Hestnes", "Uma enfermeira acompanha um operário em coma no regresso a Cabo Verde.", "diferente"],
-    ["Três Irmãos", 1994, "Teresa Villaverde", "Maria de Medeiros e Marcello Urgeghe", "Uma rapariga de vinte anos não consegue viver como as pessoas da sua idade.", "diferente"],
-    ["Adão e Eva", 1995, "Joaquim Leitão", "Maria de Medeiros, Joaquim de Almeida e Karra Elejalde", "Uma repórter de televisão que quer ter um filho sozinha seduz um homem.", "emocionar"],
-    ["Tentação", 1997, "Joaquim Leitão", "Joaquim de Almeida, Cristina Câmara e Diogo Infante", "O padre de uma aldeia do Norte vê a sua vida virada do avesso por uma jovem marginalizada.", "emocionar"],
-    ["Os Mutantes", 1998, "Teresa Villaverde", "Ana Moreira, Alexandre Pinto e Nelson Varela", "Três jovens à margem fazem da rua a sua casa.", "emocionar"],
-    ["Zona J", 1998, "Leonel Vieira", "Félix Fontoura, Núria Madruga e Ivo Canelas", "Um rapaz negro de Chelas apaixona-se por uma rapariga branca.", "emocionar"],
-    ["Jaime", 1999, "António-Pedro Vasconcelos", "Saúl Fonseca, Fernanda Serrano e Nicolau Breyner", "Um rapaz de 13 anos do Porto procura trabalho, às escondidas da mãe, para voltar a juntar os pais.", "emocionar"],
-    ["Capitães de Abril", 2000, "Maria de Medeiros", "Stefano Accorsi, Maria de Medeiros e Joaquim de Almeida", "O dia em que os militares derrubaram a ditadura.", "historia"],
-    ["Balas & Bolinhos", 2001, "Luís Ismael", "Luís Ismael, J. D. Duarte, João Pires e Jorge Neto", "Acabado de sair da prisão, um bandido junta os velhos amigos para um novo assalto.", "rir"],
-    ["O Delfim", 2002, "Fernando Lopes", "Rogério Samora, Alexandra Lencastre e Isabel Ruth", "No fim dos anos 60, o senhor de uma lagoa vê desabar o mundo em que mandava.", "historia"],
-    ["Alice", 2005, "Marco Martins", "Nuno Lopes e Beatriz Batarda", "Depois de a filha desaparecer, um pai percorre a cidade à procura dela, dia após dia.", "emocionar"],
-    ["O Crime do Padre Amaro", 2005, "Carlos Coelho da Silva", "Jorge Corrula, Soraia Chaves e Nicolau Breyner", "Adaptação de Eça de Queirós sobre o amor proibido de um jovem sacerdote.", "emocionar"],
-    ["Coisa Ruim", 2006, "Tiago Guedes e Frederico Serra", "Adriano Luz, Manuela Couto e Sara Carinhas", "Um professor herda uma casa numa aldeia e, com ela, uma maldição.", "suspense"],
-    ["Filme da Treta", 2006, "José Sacramento", "José Pedro Gomes e António Feio", "A dupla Zezé e Tóni salta do palco e da televisão para o cinema.", "rir"],
-    ["Amália", 2008, "Carlos Coelho da Silva", "Sandra Barata Belo e Carla Chambel", "A vida da mais famosa fadista portuguesa.", "musica"],
-    ["Aquele Querido Mês de Agosto", 2008, "Miguel Gomes", "Sónia Bandeira e Fábio Oliveira", "No verão do interior, entre festas e bandas, o documentário mistura-se com a ficção.", "musica"],
-    ["Mistérios de Lisboa", 2010, "Raúl Ruiz", "Adriano Luz, Maria João Bastos e Clotilde Hesme", "Um órfão de um colégio interno descobre uma teia de identidades escondidas.", "historia"],
-    ["Sangue do Meu Sangue", 2011, "João Canijo", "Rita Blanco, Anabela Moreira e Cleia Almeida", "Num bairro municipal, uma mãe e uma tia estão dispostas a tudo para salvar a filha e o sobrinho.", "emocionar"],
-    ["Florbela", 2012, "Vicente Alves do Ó", "Dalila Carmo, Albano Jerónimo e Ivo Canelas", "Uma poetisa inquieta tenta, num novo casamento, voltar a escrever.", "emocionar"],
-    ["Tabu", 2012, "Miguel Gomes", "Teresa Madruga, Laura Soveral e Ana Moreira", "A morte de uma idosa revela uma história de amor e crime passada em África.", "diferente"],
-    ["A Gaiola Dourada", 2013, "Ruben Alves", "Rita Blanco, Joaquim de Almeida e Roland Giraud", "Um casal de emigrantes em Paris recebe uma herança em Portugal.", "rir"],
-    ["Os Maias", 2014, "João Botelho", "Maria Flor, Rita Blanco e Filipe Vargas", "Um avô, o neto médico e a decadência de uma família, tirado de um romance de Eça.", "historia"],
-    ["Cartas da Guerra", 2016, "Ivo M. Ferreira", "Miguel Nunes, Margarida Vila-Nova e Ricardo Pereira", "Em 1971, um médico mobilizado para Angola escreve à mulher.", "historia"],
-    ["O Ornitólogo", 2016, "João Pedro Rodrigues", "Paul Hamy e Xelo Cagiao", "Um observador de aves é arrastado por um rio no Norte e entra numa floresta cheia de provações.", "diferente"],
-    ["São Jorge", 2016, "Marco Martins", "Nuno Lopes, Beatriz Batarda e Gonçalo Waddington", "Nos anos da troika, um pugilista desempregado faz de tudo para não perder o filho e a mulher.", "emocionar"],
-    ["A Fábrica de Nada", 2017, "Pedro Pinho", "Carla Galvão, Dinis Gomes e Américo Silva", "Operários descobrem que a administração está a levar as máquinas e ficam a guardá-las, sem trabalho para fazer.", "diferente"],
-    ["Raiva", 2018, "Sérgio Tréfaut", "Sergi López, Adriano Luz e Luís Miguel Cintra", "Alentejo, 1950: numa só noite há vários assassinatos a sangue-frio.", "suspense"],
-    ["A Herdade", 2019, "Tiago Guedes", "Albano Jerónimo, Sandra Faleiro e Miguel Borges", "A saga da família dona de um dos maiores latifúndios da Europa, a sul do Tejo.", "historia"],
-    ["Variações", 2019, "João Maia", "Sérgio Praia, Filipe Duarte e Victoria Guerra", "Um barbeiro de Lisboa que não sabia uma nota de música quer ser cantor.", "musica"],
-    ["Vitalina Varela", 2019, "Pedro Costa", "Ventura, entre outros", "Uma cabo-verdiana chega a Portugal três dias depois do funeral do marido.", "diferente"],
-    ["Listen", 2020, "Ana Rocha de Sousa", "Lúcia Moniz, Sophia Myles e Ruben Garcia", "Um casal português nos arredores de Londres luta para que os serviços sociais não separem a família.", "emocionar"],
-    ["Bem Bom", 2021, "Patrícia Sequeira", "Bárbara Branco, Lia Carvalho e Ana Marta Ferreira", "Em 1979, quatro raparigas formam um grupo que escandaliza e conquista o país.", "musica"],
-    ["Alma Viva", 2022, "Cristèle Alves Meira", "Ana Padrão e Pedro Lacerda", "Numa aldeia de Trás-os-Montes, uma menina é assombrada pelo espírito da avó.", "suspense"],
-    ["Restos do Vento", 2022, "Tiago Guedes", "Albano Jerónimo, Nuno Lopes e Isabel Abreu", "Uma tradição pagã numa vila do interior deixa marcas que regressam 25 anos depois.", "suspense"],
-    ["Mal Viver", 2023, "João Canijo", "Anabela Moreira, Rita Blanco e Madalena Almeida", "Várias mulheres da mesma família gerem um hotel decadente na costa norte.", "diferente"],
-    ["Grand Tour", 2024, "Miguel Gomes", "Gonçalo Waddington, Crista Alfaiate e Teresa Madruga", "Em 1917, um funcionário britânico foge pela Ásia da noiva, que vai atrás dele.", "historia"]
-  ];
+  const F = FILMES_PT;
   const MAX = 5;
-  const chave = t => slug(t.replace("&", "e"));
+  const chave = chaveFilme, porChave = filmePT;
   // 17 e 50 não têm divisores comuns: em 50 dias seguidos saem os 50 filmes, sem repetir
   const filmeDoDia = d => F[(d * 17 + 13) % F.length];
-  const porChave = k => F.find(f => chave(f[0]) === k);
 
   console.assert(F.length === 50 && new Set(F.map(f => chave(f[0]))).size === 50, "Jogar: a lista tem de ter 50 filmes diferentes");
   console.assert(new Set(Array.from({ length: 50 }, (_, d) => filmeDoDia(d))).size === 50, "Jogar: há filmes que nunca saem");
@@ -4684,6 +5150,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <p class="jg-meta">${f[1]} · ${esc(f[2])}</p>
       <p class="jg-texto">${esc(f[4])}</p>
       <div class="jg-accoes">
+        <button type="button" class="poster-imdb-btn" data-cromo="${chave(f[0])}">Página do filme</button>
         <button type="button" class="poster-imdb-btn" data-resultado>Partilhar resultado</button>
         ${botaoVisto(f)}
         <a class="poster-imdb-btn" target="_blank" rel="noopener" href="${trailer(f)}">Trailer ↗</a>
@@ -4756,37 +5223,171 @@ document.addEventListener("DOMContentLoaded", () => {
       `Que filme é este? (${dataLonga()}) ${ganhou ? `Acertei à ${jogo.p.length}.ª pista.` : "Hoje não consegui."}\n${quadrados}`);
   });
 
-  /* ---------- "já vi", a Caderneta e a ficha de cada filme ---------- */
-  function botaoVisto(f) {
+  /* ---------- "já vi", a Caderneta e a página de cada filme ---------- */
+  function botaoVisto(f, classe = "poster-imdb-btn") {
     const v = vistos.has(chave(f[0]));
-    return `<button type="button" class="poster-imdb-btn" data-ver="${chave(f[0])}" aria-pressed="${v}">${v ? "Já vi ✓" : "Já vi este filme"}</button>`;
+    return `<button type="button" class="${classe}" data-ver="${chave(f[0])}" aria-pressed="${v}">${v ? "Já vi ✓" : "Já vi este filme"}</button>`;
   }
-  const numero = f => `N.º ${String(F.indexOf(f) + 1).padStart(2, "0")} · ${f[1]}`;
+  const numero = f => `N.º ${F.indexOf(f) + 1}`;
 
+  // um quadrado: vazio, ou com a fotografia do filme (ou a vermelho, se não houver) depois de visto
+  function cromo(f, i) {
+    const k = chave(f[0]), v = vistos.has(k), foto = v && (FICHAS[k]?.mini || FICHAS[k]?.capa);
+    return `<li style="--i:${i}"><button type="button" class="jg-cromo${v ? " visto" : ""}${foto ? " com-foto" : ""}" data-cromo="${k}">
+        ${foto ? `<img src="${esc(foto[0])}" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:${foto[1]}">` : ""}<small><b>${numero(f)}</b> <span>${f[1]}</span></small><strong>${esc(f[0])}</strong>${v ? '<span class="jg-selo">Visto</span>' : ""}</button></li>`;
+  }
+  // se a fotografia de um quadrado não abrir, fica o vermelho
+  document.addEventListener("error", e => {
+    if (!e.target.matches?.(".jg-cromo > img")) return;
+    e.target.parentElement.classList.remove("com-foto");
+    e.target.remove();
+  }, true);
+
+  let colados = new Set(vistos); // o que a parede mostrava da última vez que se olhou para ela
+  const largura = n => `${n / F.length * 100}%`;
   function pintarCaderneta() {
     el("jgConta").innerHTML = `${vistos.size} <small>de ${F.length} vistos</small>`;
-    el("jgBarra").style.width = `${vistos.size / F.length * 100}%`;
-    el("jgGrelha").innerHTML = F.map(f => {
-      const v = vistos.has(chave(f[0]));
-      return `<li><button type="button" class="jg-cromo${v ? " visto" : ""}" data-cromo="${chave(f[0])}">
-        <small>${numero(f)}</small><strong>${esc(f[0])}</strong>${v ? '<span class="jg-selo">Visto</span>' : ""}</button></li>`;
-    }).join("");
+    el("jgBarra").style.width = largura(vistos.size);
+    el("jgGrelha").innerHTML = F.map(cromo).join("");
   }
+  // ao abrir, os quadrados chegam em cascata; ao voltar de um filme, só se mexe o cromo que mudou
+  window.mostrarCaderneta = de => {
+    const grelha = el("jgGrelha"), barra = el("jgBarra");
+    if (colados.size !== vistos.size) { // a barra anda à vista do leitor
+      barra.style.transition = "none";
+      barra.style.width = largura(colados.size);
+      barra.getBoundingClientRect();
+      barra.style.transition = "";
+      barra.style.width = largura(vistos.size);
+    }
+    [...vistos].filter(k => !colados.has(k)).forEach(k => grelha.querySelector(`[data-cromo="${k}"]`)?.classList.add("colar"));
+    colados = new Set(vistos);
+    const b = de && grelha.querySelector(`[data-cromo="${de}"]`);
+    if (b) {
+      b.scrollIntoView({ block: "nearest" });
+      b.focus({ preventScroll: true });
+      return;
+    }
+    grelha.classList.add("a-chegar");
+    setTimeout(() => grelha.classList.remove("a-chegar"), 1300);
+  };
 
-  const caixa = el("filmBox");
-  el("jgGrelha").addEventListener("click", e => {
-    const b = e.target.closest("[data-cromo]");
-    if (!b) return;
-    const f = porChave(b.dataset.cromo);
-    caixa.innerHTML = `<p class="jg-meta">${numero(f)}</p><h3 class="jg-titulo">${esc(f[0])}</h3>
-      <p class="jg-meta">Realização de ${esc(f[2])}</p><p class="jg-texto">Com ${esc(f[3])}.</p><p class="jg-texto">${esc(f[4])}</p>
-      <div class="jg-accoes">${botaoVisto(f)}<a class="poster-imdb-btn" target="_blank" rel="noopener" href="${trailer(f)}">Trailer ↗</a>
-      <button type="button" class="poster-imdb-btn" data-f="fechar">Fechar</button></div>`;
-    caixa.showModal();
-    history.pushState({ filme: true }, ""); // o "voltar" do telemóvel fecha a ficha
+  // onde ver: a RTP Play é confirmada todos os dias pelo robô; as outras plataformas chegam com o TMDB (filmes.json)
+  window.pintarOnde = () => {
+    const caixa = el("ffOnde"), f = filmePT(filmeAberto);
+    if (!caixa || !f) return;
+    const rtp = naRTP(f), t = ONDE_VER[filmeAberto] || {};
+    const linhas = [
+      ...(rtp ? [["RTP Play", rtp.episodios > 1 ? `Grátis, em ${rtp.episodios} episódios` : "Grátis", rtp.url]] : []),
+      ...(t.plataformas || []).filter(p => !/^RTP/.test(p)).map(p => [p, "Assinatura", t.url]),
+      ...(t.alugar || []).map(p => [p, "Alugar ou comprar", t.url])
+    ];
+    caixa.innerHTML = linhas.map(([nome, como, url]) => `<a class="ff-linha" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(nome)} <span>${esc(como)} ↗</span></a>`).join("")
+      + (linhas.length ? "" : `<p class="ff-nota">Hoje não está na RTP Play, onde seria grátis.</p>`)
+      + (t.url ? "" : `<a class="ff-linha" href="https://www.google.com/search?q=${encodeURIComponent(`onde ver "${f[0]}" ${f[1]} filme`)}" target="_blank" rel="noopener noreferrer">${linhas.length ? "Outras plataformas" : "Procurar onde ver"} <span>Pesquisar ↗</span></a>`);
+  };
+
+  // os mais próximos deste filme: mesma realização, elenco em comum, a mesma disposição e, por fim, a mesma época
+  const elencoDe = f => new Set(f[3].split(/, | e (?=\p{Lu})/u).filter(n => /^\p{Lu}/u.test(n)));
+  function parecidos(f) {
+    const nomes = elencoDe(f);
+    const pontos = g => (g[2] === f[2] ? 4 : 0) + 2 * [...elencoDe(g)].filter(n => nomes.has(n)).length + (g[5] === f[5] ? 1 : 0) - Math.abs(F.indexOf(g) - F.indexOf(f)) / 100;
+    return F.filter(g => g !== f).sort((a, b) => pontos(b) - pontos(a)).slice(0, 6);
+  }
+  console.assert(parecidos(porChave("grand-tour"))[0][0] === "Tabu", "parecidos");
+
+  const credito = ([, , nome, artigo]) => artigo ? `<a class="ff-cred" href="${esc(artigo)}" target="_blank" rel="noopener noreferrer">Foto: ${esc(nome)} ↗</a>` : `<span class="ff-cred">Foto: ${esc(nome)}</span>`;
+  window.pintarFilme = () => {
+    const f = filmePT(filmeAberto), d = FICHAS[filmeAberto] || {}, titulo = f[0];
+    // o tamanho do título depende do comprimento: numa linha se for curto, em duas ou três se for longo
+    const linhas = titulo.length <= 12 ? 1 : titulo.length <= 24 ? 2 : 3, maior = Math.max(...titulo.split(" ").map(p => p.length));
+    const n = Math.max(maior, linhas === 1 ? titulo.length : Math.ceil(titulo.length / linhas) + 1);
+    const gente = pessoasDoFilme(f), realiza = CREATORS.find(c => c.name === f[2]);
+    const facto = (nome, valor) => valor ? `<div class="bio-fact-item"><strong>${nome}</strong><span>${valor}</span></div>` : "";
+    const fotos = (d.fotos || []).map(x => `<div class="media-frame" style="--r:${x[1]}" data-title="${esc(titulo)}"><img src="${esc(x[0])}" alt="Imagem de ${esc(titulo)}" loading="lazy" referrerpolicy="no-referrer">${credito(x)}</div>`);
+    const fitaDentro = fotos.length === 1 || gente.length > 2; // três ou quatro retratos: a fita ocupa o resto da coluna da história
+    const fita = fotos.length ? `<div class="ff-fita" role="group" aria-label="Mais imagens do filme">${fotos.join("")}</div>` : "";
+    el("view-filme").innerHTML = `
+      <button type="button" class="jg-lk ff-voltar" data-view="caderneta">← A Caderneta</button>
+      <div class="ff-topo">
+        <div class="ff-foto${d.capa ? "" : " cartaz"}" style="--n:${n};--p:${Math.max(maior, Math.ceil(titulo.length / 3) + 1)};--teto:${[9, 7.2, 5.6][linhas - 1]}rem">
+          ${d.capa ? `<div class="media-frame" data-title="${esc(titulo)}"><img src="${esc(d.capa[0])}" alt="Imagem de ${esc(titulo)}" referrerpolicy="no-referrer" fetchpriority="high" style="object-position:${d.capa[1]}">${credito(d.capa)}</div>` : ""}
+          <div class="ff-nome"><span>${numero(f)} da Caderneta</span><h1>${esc(titulo)}</h1><span>${esc(f[2])}, ${f[1]}</span></div>
+        </div>
+        <aside class="ff-bil${vistos.has(filmeAberto) ? " visto" : ""}" aria-label="Onde ver">
+          <div class="jg-vermelho"><h2 class="jg-titulo">Onde ver</h2><span class="ff-visto" aria-hidden="true">Visto</span></div>
+          <div class="jg-canhoto">
+            <div id="ffOnde"></div>
+            ${botaoVisto(f, "jg-cta")}
+            <p class="ff-estado" id="ffEstado" role="status"></p>
+            <div class="ff-dois"><a class="jg-lk" href="${trailer(f)}" target="_blank" rel="noopener noreferrer">Trailer ↗</a><button type="button" class="jg-lk" id="ffPartilhar">Partilhar</button></div>
+          </div>
+          ${d.carimbo ? `<p class="ff-carimbo">${d.carimbo.map(esc).join("<br>")}</p>` : ""}
+        </aside>
+      </div>
+      <div class="ff-meio${gente.length ? "" : " so-texto"}">
+        <div class="reveal">
+          <h2 class="fest-year-title">A história</h2>
+          <p class="ff-hist">${esc(f[4])}</p>
+          <p class="ff-texto">${esc(d.texto)}</p>
+          <div class="bio-facts">
+            ${facto("Realização", realiza ? `<button type="button" data-creator="${esc(realiza.id)}">${esc(f[2])}</button>` : esc(f[2]))}
+            ${facto("Elenco", esc(f[3]))}
+            ${facto("Estreia em Portugal", esc(d.estreia))}
+            ${facto("Duração", d.min ? `${d.min} minutos` : "")}
+          </div>
+          ${fitaDentro ? fita : ""}
+        </div>
+        ${gente.length ? `<div class="reveal">
+          <h2 class="fest-year-title">Quem faz o filme</h2>
+          <div class="ff-elenco">${gente.slice(0, 4).map(({ c, papel }) => `<button type="button" class="ff-pessoa" data-creator="${esc(c.id)}">${renderCreatorPortrait(c)}<strong>${esc(c.name)}</strong><span>${esc(papel)} →</span></button>`).join("")}</div>
+          ${gente.length > 4 ? `<div class="ff-equipa">${gente.slice(4).map(({ c, papel }) => `<button type="button" data-creator="${esc(c.id)}">${esc(papel)}: ${esc(c.name)} →</button>`).join("")}</div>` : ""}
+        </div>` : ""}
+      </div>
+      ${fitaDentro ? "" : fita}
+      <h2 class="fest-year-title">A seguir, veja também</h2>
+      <ul class="ff-mais">${parecidos(f).map(cromo).join("")}</ul>`;
+    window.pintarOnde();
+    attachMediaGuards();
+  };
+  el("view-filme").addEventListener("click", e => {
+    const b = e.target.closest("#ffPartilhar"), f = filmePT(filmeAberto);
+    if (b) partilhar(`${f[0]} (${f[1]})`, urlSite("#filme/" + filmeAberto), b);
   });
 
-  // um só sítio trata o "já vi", esteja o botão no jogo, na ficha ou na sugestão
+  // num título em várias linhas, o bloco vermelho encolhe até ao texto (só com CSS ficava vazio à direita)
+  function encolherTitulo() {
+    const h = document.querySelector("#view-filme.is-active .ff-nome h1");
+    if (!h) return;
+    h.style.width = "";
+    const r = document.createRange();
+    r.selectNodeContents(h);
+    h.style.width = `${Math.ceil(r.getBoundingClientRect().width) + 1}px`;
+  }
+  window.addEventListener("resize", encolherTitulo);
+
+  // a fotografia cresce a partir do quadrado em que se tocou, com o recorte a acompanhar para não esticar a imagem
+  window.entrarFilme = de => {
+    const pagina = el("view-filme"), foto = pagina.querySelector(".ff-foto .media-frame"), selo = pagina.querySelector(".ff-carimbo");
+    encolherTitulo();
+    document.fonts?.ready.then(encolherTitulo);
+    pagina.classList.remove("a-entrar");
+    pagina.getBoundingClientRect();
+    pagina.classList.add("a-entrar");
+    if (selo) setTimeout(() => aVista.observe(selo), 1200); // o carimbo é o último a cair
+    pagina.querySelector(".ff-voltar").focus({ preventScroll: true });
+    if (!foto) return;
+    const r = foto.getBoundingClientRect();
+    if (!de?.width || matchMedia("(prefers-reduced-motion: reduce)").matches) return foto.animate([{ opacity: 0 }, { opacity: 1 }], 500);
+    const s = Math.max(de.width / r.width, de.height / r.height);
+    foto.animate([
+      { opacity: .3, transform: `translate(${de.x + de.width / 2 - r.x - r.width / 2}px, ${de.y + de.height / 2 - r.y - r.height / 2}px) scale(${s})`, clipPath: `inset(${50 - 50 * de.height / s / r.height}% ${50 - 50 * de.width / s / r.width}%)` },
+      { opacity: 1, offset: .3 },
+      { opacity: 1, transform: "none", clipPath: "inset(0% 0%)" }
+    ], { duration: 640, easing: "cubic-bezier(.22,1,.36,1)" });
+  };
+
+  // um só sítio trata o "já vi", esteja o botão no jogo, na página do filme ou na sugestão
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-ver]");
     if (!b) return;
@@ -4797,6 +5398,10 @@ document.addEventListener("DOMContentLoaded", () => {
       x.setAttribute("aria-pressed", vistos.has(k));
       x.textContent = vistos.has(k) ? "Já vi ✓" : "Já vi este filme";
     });
+    if (k === filmeAberto) {
+      document.querySelector(".ff-bil").classList.toggle("visto", vistos.has(k));
+      el("ffEstado").textContent = vistos.has(k) ? `Colado na Caderneta: já tem ${vistos.size} de ${F.length}.` : "";
+    }
     pintarCaderneta();
   });
   el("jgPartilharCaderneta").addEventListener("click", e => partilhar("A Caderneta", urlSite("#caderneta"), e.currentTarget,
@@ -4810,7 +5415,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const lista = porVer.length ? porVer : todos.filter(f => f !== sugestao);
     const f = sugestao = lista[Math.floor(Math.random() * lista.length)];
     el("jgSugestao").innerHTML = `<h3 class="jg-titulo">${esc(f[0])}</h3><p class="jg-meta">${f[1]} · ${esc(f[2])}</p><p class="jg-texto">${esc(f[4])}</p>
-      <div class="jg-accoes"><button type="button" class="poster-imdb-btn" data-outra="${humor}">Outra sugestão</button>${botaoVisto(f)}
+      <div class="jg-accoes"><button type="button" class="poster-imdb-btn" data-outra="${humor}">Outra sugestão</button>
+      ${naRTP(f) ? `<a class="poster-imdb-btn" target="_blank" rel="noopener noreferrer" href="${esc(naRTP(f).url)}">Ver grátis na RTP Play ↗</a>` : ""}
+      <button type="button" class="poster-imdb-btn" data-cromo="${chave(f[0])}">Página do filme</button>${botaoVisto(f)}
       <a class="poster-imdb-btn" target="_blank" rel="noopener" href="${trailer(f)}">Trailer ↗</a></div>`;
   }
   document.querySelector(".jg-hoje").addEventListener("click", e => {

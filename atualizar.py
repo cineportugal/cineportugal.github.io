@@ -1,6 +1,7 @@
 """Recolhe notícias de cinema e audiovisual português, dos feeds (ou páginas de secção) dos próprios sites, para noticias.json.
-Com a chave do TMDB, escreve também filmes.json: próximas estreias e o que se pode ver em casa."""
-import json, hashlib, html, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+Escreve também filmes.json: o cinema português que está grátis na RTP Play e, com a chave do TMDB, as próximas estreias
+e onde ver em casa cada filme."""
+import json, hashlib, html, os, paginas, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
@@ -14,6 +15,10 @@ RESUMO = 420     # máximo de letras copiadas de cada artigo: é um excerto, o a
 TMDB = "https://api.themoviedb.org/3/"
 CARTAZ = "https://image.tmdb.org/t/p/w500"
 INICIO = dt.date(2026, 12, 1)  # primeiro mês do calendário do site
+# o robots.txt da RTP não deixa programas usarem a pesquisa: lê-se só a coleção de cinema português e a página de cada título
+RTP_PLAY = "https://www.rtp.pt/play/"
+RTP_COLECAO = "colecao/cinema-portugues"
+RTP_EXTRA = ["p7366/o-pai-tirano", "p6864/o-leao-da-estrela", "p2198/os-maias"]  # filmes da Caderneta fora dessa coleção
 # a filmSPOT saiu: as condições do site não permitem reutilizar textos nem imagens sem autorização escrita
 FEEDS = {
     "C7nema": "https://c7nema.net/feed/",
@@ -266,17 +271,97 @@ def ondever(chave):
                               "poster": cartaz(f), "plataformas": ver, "alugar": alugar, "url": pt.get("link", "")})
     return lista
 
+def procurar(resultados, titulo, ano):
+    """O filme certo numa pesquisa do TMDB: o mesmo título e, para não apanhar versões novas, um ano próximo."""
+    for f in resultados:
+        nomes = {paginas.slug(f.get("title", "")), paginas.slug(f.get("original_title", ""))}
+        if paginas.slug(titulo) in nomes and abs(int((f.get("release_date") or "0")[:4]) - ano) <= 1:
+            return f["id"]
+
+assert procurar([{"id": 1, "title": "O Crime do Padre Amaro", "release_date": "2002-08-16"},
+                 {"id": 2, "title": "O Crime do Padre Amaro", "release_date": "2005-10-27"}], "O Crime do Padre Amaro", 2005) == 2
+
+def ondever_caderneta(chave):
+    """Onde se pode ver em casa cada um dos 50 filmes da Caderneta: {chave do filme: plataformas}."""
+    lista = {}
+    for f in paginas.ler_filmes()[0]:
+        try:
+            i = procurar(tmdb(chave, "search/movie", query=f[0])["results"], f[0], f[1])
+            pt = tmdb(chave, f"movie/{i}/watch/providers")["results"].get("PT", {}) if i else {}
+        except urllib.error.URLError:
+            continue
+        ver, alugar = servicos(pt, "flatrate", "free", "ads"), servicos(pt, "rent", "buy")
+        if ver or alugar:
+            lista[paginas.chave_filme(f[0])] = {"plataformas": ver, "alugar": alugar, "url": pt.get("link", "")}
+    return lista
+
+def titulo_rtp(pagina, url):
+    """Os dados de um título da RTP Play, ou None se já não se puder ver. Só factos: as sinopses são da RTP."""
+    if "Ver Agora" not in pagina:
+        return None
+    ficha = dict(re.findall(r"<b>([^<:]+):</b>\s*([^<]*)", pagina))
+    numero = lambda nome: int((re.match(r"\d+", ficha.get(nome, "")) or ["0"])[0])
+    programa = url.split("/play/")[1].split("/")[0]
+    prazo = re.search(rf'href="/play/{programa}/e\d+[^>]*>(?:(?!</a>).)*?icon-disponibilidade"></i>\s*(\d+ \w+)', pagina, re.S)
+    t = {"titulo": " ".join(meta(pagina, "og:title").split()), "url": url, "ano": numero("Ano"),
+         "realizacao": " ".join(html.unescape(ficha.get("Realização", "")).split()), "minutos": numero("Duração"),
+         "img": re.sub(r"(?<=[?&])q=\d+", "q=75", re.sub(r"(?<=[?&])w=\d+", "w=600", meta(pagina, "og:image")))}
+    episodios = len(set(re.findall(rf'href="/play/{programa}/(e\d+)', pagina)))
+    if episodios > 2:  # com dois, o segundo costuma ser o trailer
+        t["episodios"] = episodios
+    if prazo:
+        t["prazo"] = prazo[1]
+    return t
+
+assert titulo_rtp('<meta property="og:title" content="Tabu" /><meta property="og:image" content="https://x/a.jpg?q=100&w=400" />'
+                  '<b>Realização:</b> Miguel Gomes</p> <b>Ano:</b> 2012</p> <b>Duração:</b> 110</p> <a href="/play/p1/e2/tabu" title="x">Ver Agora</a>',
+                  RTP_PLAY + "p1/tabu") == {"titulo": "Tabu", "url": RTP_PLAY + "p1/tabu", "ano": 2012, "realizacao": "Miguel Gomes",
+                                            "minutos": 110, "img": "https://x/a.jpg?q=75&w=600"}
+
+def gratis_rtp(hoje):
+    """O cinema português que a RTP Play tem hoje, grátis."""
+    colecao = re.findall(r'<a href="/play/(p\d+/[^"/]+)" title="Aceder a', abrir(RTP_PLAY + RTP_COLECAO).decode("utf-8", "replace"))
+    if not colecao:
+        raise ValueError("a página da coleção mudou de desenho")
+    lista, falhas = [], 0
+    for caminho in dict.fromkeys(colecao + RTP_EXTRA):
+        try:
+            t = titulo_rtp(abrir(RTP_PLAY + caminho).decode("utf-8", "replace"), RTP_PLAY + caminho)
+        except Exception as e:  # um título com problemas não pára os outros, mas se o site estiver em baixo não se insiste
+            falhas += 1
+            print(f"RTP Play, {caminho}: {e}", file=sys.stderr)
+            if falhas == 5:
+                raise
+            continue
+        if t and t["titulo"] and t["img"].startswith("https://"):
+            lista.append(t)
+    if not lista:
+        raise ValueError("nenhum título lido: as páginas dos filmes mudaram de desenho")
+    return {"dia": hoje.isoformat(), "filmes": lista}
+
 def atualizar_filmes(chave):
+    """Escreve filmes.json. Se uma parte falhar, fica a anterior, e as outras guardam-se na mesma."""
     try:
-        filmes = {"estreias": estreias(chave, dt.date.today()), "ondever": ondever(chave)}
-        if not filmes["estreias"]:
-            raise ValueError("a resposta não trouxe estreias")
-    except Exception as e:  # as notícias já estão guardadas; o ficheiro anterior fica como está
-        print(f"::warning::TMDB falhou: {type(e).__name__}: {e}")
-        return
+        with open("filmes.json", encoding="utf-8") as f:
+            filmes = json.load(f)
+    except FileNotFoundError:
+        filmes = {}
+    hoje = dt.date.today()
+    partes = {"rtp": lambda: gratis_rtp(hoje)}
+    if chave:
+        partes |= {"estreias": lambda: estreias(chave, hoje), "ondever": lambda: ondever(chave), "caderneta": lambda: ondever_caderneta(chave)}
+    for nome, buscar in partes.items():
+        try:
+            novo = buscar()
+            if not novo:
+                raise ValueError("a resposta veio vazia")
+        except Exception as e:  # as notícias já estão guardadas
+            print(f"::warning::filmes.json, {nome}: {type(e).__name__}: {e}")
+            continue
+        filmes[nome] = novo
+        print(f"filmes.json, {nome}: {len(novo['filmes'] if nome == 'rtp' else novo)} títulos.")
     with open("filmes.json", "w", encoding="utf-8") as f:
         json.dump(filmes, f, ensure_ascii=False, indent=1)
-    print(f"{len(filmes['estreias'])} estreias e {len(filmes['ondever'])} títulos para ver em casa.")
 
 if __name__ == "__main__":
     try:
@@ -323,7 +408,6 @@ if __name__ == "__main__":
     with open(FICHEIRO, "w", encoding="utf-8") as f:
         json.dump(lista, f, ensure_ascii=False, indent=1)
     print(f"{len(lista)} notícias guardadas ({falhas} pesquisas falharam).")
-    if os.environ.get("TMDB_API_KEY"):
-        atualizar_filmes(os.environ["TMDB_API_KEY"].strip())
-    else:
+    if not os.environ.get("TMDB_API_KEY"):
         print("::notice::Sem TMDB_API_KEY: as estreias continuam só as escritas à mão.")
+    atualizar_filmes(os.environ.get("TMDB_API_KEY", "").strip())

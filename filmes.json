@@ -1,0 +1,690 @@
+{
+ "rtp": {
+  "dia": "2026-12-24",
+  "filmes": [
+   {
+    "titulo": "Francisca",
+    "url": "https://www.rtp.pt/play/p17506/francisca",
+    "ano": 1981,
+    "realizacao": "Manoel de Oliveira",
+    "minutos": 167,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/37872_58357_92761.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Nazaré",
+    "url": "https://www.rtp.pt/play/p17505/nazare",
+    "ano": 1952,
+    "realizacao": "Manuel Guimarães",
+    "minutos": 81,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a19/26042_80976_45545.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Hotel Amor",
+    "url": "https://www.rtp.pt/play/p16885/hotel-amor",
+    "ano": 2025,
+    "realizacao": "Hermano Moreira",
+    "minutos": 89,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a07/49172_79682_645.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Noites Claras",
+    "url": "https://www.rtp.pt/play/p17492/noites-claras",
+    "ano": 2024,
+    "realizacao": "Paulo Filipe Monteiro",
+    "minutos": 100,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a02/49795_80959_25033.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Cinco Dias, Cinco Noites",
+    "url": "https://www.rtp.pt/play/p13192/cinco-dias-cinco-noites",
+    "ano": 1996,
+    "realizacao": "José Fonseca e Costa",
+    "minutos": 97,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/5995_45329_52338.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Cruz de Ferro",
+    "url": "https://www.rtp.pt/play/p17435/a-cruz-de-ferro",
+    "ano": 1967,
+    "realizacao": "Jorge Brum do Canto",
+    "minutos": 148,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/18338_40302_18328.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Grand Tour",
+    "url": "https://www.rtp.pt/play/p16687/grand-tour",
+    "ano": 2023,
+    "realizacao": "MIguel Gomes",
+    "minutos": 128,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a16/48976_79312_25353.jpg?q=75&format=pjpg&auto=webp&v=3&w=600",
+    "prazo": "1 dia"
+   },
+   {
+    "titulo": "Kilas, o Mau da Fita",
+    "url": "https://www.rtp.pt/play/p7943/kilas-o-mau-da-fita",
+    "ano": 1981,
+    "realizacao": "José Fonseca e Costa",
+    "minutos": 120,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/20290_45032_74723.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Saltimbancos",
+    "url": "https://www.rtp.pt/play/p17387/saltimbancos",
+    "ano": 1951,
+    "realizacao": "Manuel Guimarães",
+    "minutos": 98,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a10/26045_80739_90625.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Vadio",
+    "url": "https://www.rtp.pt/play/p16771/vadio",
+    "ano": 2022,
+    "realizacao": "Simão Cayatte",
+    "minutos": 88,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a10/49060_79463_44335.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Ribatejo",
+    "url": "https://www.rtp.pt/play/p17217/ribatejo",
+    "ano": 1949,
+    "realizacao": "Henrique Campos",
+    "minutos": 144,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/25023_38821_65060.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Correr o Fado",
+    "url": "https://www.rtp.pt/play/p16978/correr-o-fado",
+    "ano": 2026,
+    "realizacao": "Francisco Manso",
+    "minutos": 62,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a10/49269_79887_25739.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Teu Rosto Será o Último",
+    "url": "https://www.rtp.pt/play/p16957/o-teu-rosto-sera-o-ultimo",
+    "ano": 2023,
+    "realizacao": "Luís Filipe Rocha",
+    "minutos": 137,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/48377_78227_1592.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Saudades para Dona Genciana",
+    "url": "https://www.rtp.pt/play/p16948/saudades-para-dona-genciana",
+    "ano": 1983,
+    "realizacao": "Eduardo Geada",
+    "minutos": 90,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a05/49239_79823_70183.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Uma SMS para Antígona",
+    "url": "https://www.rtp.pt/play/p7707/uma-sms-para-antigona",
+    "ano": 2018,
+    "realizacao": "Miguel Costa",
+    "minutos": 20,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/39432_59289_14445.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Ego de Egas",
+    "url": "https://www.rtp.pt/play/p8208/o-ego-de-egas",
+    "ano": 2020,
+    "realizacao": "José Carlos Santos",
+    "minutos": 82,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/40047_60632_31093.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Faz-me Companhia",
+    "url": "https://www.rtp.pt/play/p16425/faz-me-companhia",
+    "ano": 2019,
+    "realizacao": "Gonçalo Almeida",
+    "minutos": 81,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/41398_63789_16640.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Vive e Deixa Andar",
+    "url": "https://www.rtp.pt/play/p16040/vive-e-deixa-andar",
+    "ano": 2024,
+    "realizacao": "Miguel Cadilhe",
+    "minutos": 107,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/48328_78151_95715.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Pôr do Sol - O Mistério do Colar de São Cajó",
+    "url": "https://www.rtp.pt/play/p14269/por-do-sol-o-misterio-do-colar-de-sao-cajo",
+    "ano": 2023,
+    "realizacao": "Manuel Pureza",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44988_71049_14093.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Idade da Pedra",
+    "url": "https://www.rtp.pt/play/p15991/idade-da-pedra",
+    "ano": 2024,
+    "realizacao": "Gonçalo Oliveira",
+    "minutos": 77,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/48379_78230_63444.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Sibila",
+    "url": "https://www.rtp.pt/play/p15954/a-sibila",
+    "ano": 2023,
+    "realizacao": "Eduardo Brito",
+    "minutos": 80,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/48269_78046_403.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Campo de Sangue",
+    "url": "https://www.rtp.pt/play/p15965/campo-de-sangue",
+    "ano": 2020,
+    "realizacao": "",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/48373_78223_43590.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Surdina",
+    "url": "https://www.rtp.pt/play/p15952/surdina",
+    "ano": 2019,
+    "realizacao": "Rodrigo Areias",
+    "minutos": 73,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/48346_78156_41302.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Nunca Nada Aconteceu",
+    "url": "https://www.rtp.pt/play/p12558/nunca-nada-aconteceu",
+    "ano": 2022,
+    "realizacao": "Gonçalo Galvão Teles",
+    "minutos": 124,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44820_70834_43888.png?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Minha Casinha",
+    "url": "https://www.rtp.pt/play/p15725/a-minha-casinha",
+    "ano": 2014,
+    "realizacao": "António Sequeira",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/48007_77462_26606.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Costureirinha da Sé",
+    "url": "https://www.rtp.pt/play/p17123/a-costureirinha-da-se",
+    "ano": 1958,
+    "realizacao": "Manuel Guimarães",
+    "minutos": 103,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a20/26050_80217_77915.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Bela América",
+    "url": "https://www.rtp.pt/play/p15572/a-bela-america",
+    "ano": 2023,
+    "realizacao": "António Ferreira",
+    "minutos": 102,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47909_77255_1772.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Excelência",
+    "url": "https://www.rtp.pt/play/p15074/excelencia",
+    "ano": 2023,
+    "realizacao": "Ricardo Pugschitz de Oliveira",
+    "minutos": 60,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47297_76074_87972.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Troca",
+    "url": "https://www.rtp.pt/play/p14989/a-troca",
+    "ano": 2022,
+    "realizacao": "Emanuel Meliciano",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47295_76073_31877.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Légua",
+    "url": "https://www.rtp.pt/play/p15046/legua",
+    "ano": 2023,
+    "realizacao": "Filipa Reis, João Miller Guerra",
+    "minutos": 120,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47412_76194_46873.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Anjo do Tesouro de Mafra",
+    "url": "https://www.rtp.pt/play/p14992/o-anjo-do-tesouro-de-mafra",
+    "ano": 2024,
+    "realizacao": "João Brás",
+    "minutos": 50,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47296_76071_66898.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Aplaudido Dramaturgo Curado Pelas Pílulas Pink",
+    "url": "https://www.rtp.pt/play/p14919/o-aplaudido-dramaturgo-curado-pelas-pilulas-pink",
+    "ano": 2023,
+    "realizacao": "Jo Monteiro",
+    "minutos": 46,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47292_75953_18054.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Nayola",
+    "url": "https://www.rtp.pt/play/p14827/nayola",
+    "ano": 2022,
+    "realizacao": "José Miguel Ribeiro",
+    "minutos": 80,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47187_75677_22585.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "No Táxi do Jack",
+    "url": "https://www.rtp.pt/play/p14728/no-taxi-do-jack",
+    "ano": 2021,
+    "realizacao": "Susana Nobre",
+    "minutos": 70,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47088_75411_71548.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Um Filme do Caraças",
+    "url": "https://www.rtp.pt/play/p14641/um-filme-do-caracas",
+    "ano": 0,
+    "realizacao": "Hugo Diogo",
+    "minutos": 106,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/47004_75235_94250.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Bully",
+    "url": "https://www.rtp.pt/play/p13823/bully",
+    "ano": 0,
+    "realizacao": "Ricardo Pugschitz de Oliveira",
+    "minutos": 42,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/46216_73675_469.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Anel",
+    "url": "https://www.rtp.pt/play/p13943/o-anel",
+    "ano": 0,
+    "realizacao": "Cláudia Clemente",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/46290_73796_77381.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Great Yarmouth: Provisional Figures",
+    "url": "https://www.rtp.pt/play/p13904/great-yarmouth-provisional-figures",
+    "ano": 2022,
+    "realizacao": "Marco Martins",
+    "minutos": 93,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/46303_73824_52987.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Conto do Nadador",
+    "url": "https://www.rtp.pt/play/p13902/o-conto-do-nadador",
+    "ano": 0,
+    "realizacao": "Filipe Henriques",
+    "minutos": 53,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/46287_73955_37574.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Chefe do Meu Pai Era um Democrata e Ninguém Sabia",
+    "url": "https://www.rtp.pt/play/p13811/o-chefe-do-meu-pai-era-um-democrata-e-ninguem-sabia",
+    "ano": 2021,
+    "realizacao": "Mónica Santos",
+    "minutos": 44,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/46215_73674_68096.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Restos do Vento",
+    "url": "https://www.rtp.pt/play/p13683/restos-do-vento",
+    "ano": 2022,
+    "realizacao": "Tiago Guedes",
+    "minutos": 126,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a10/46000_78853_2422.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "2 Duros de Roer",
+    "url": "https://www.rtp.pt/play/p13632/2-duros-de-roer",
+    "ano": 2022,
+    "realizacao": "Víctor Santos",
+    "minutos": 77,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/45978_73207_17193.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Curral de Moinas - Os Banqueiros do Povo",
+    "url": "https://www.rtp.pt/play/p13612/curral-de-moinas-os-banqueiros-do-povo",
+    "ano": 2022,
+    "realizacao": "Miguel Cadilhe",
+    "minutos": 101,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44401_69753_6770.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Sombras Brancas",
+    "url": "https://www.rtp.pt/play/p13359/sombras-brancas",
+    "ano": 2022,
+    "realizacao": "Fernando Vendrell",
+    "minutos": 114,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a20/45664_79075_41576.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Rochedo e a Onda",
+    "url": "https://www.rtp.pt/play/p13291/o-rochedo-e-a-onda",
+    "ano": 2023,
+    "realizacao": "Humberto Santana, José Bandeira",
+    "minutos": 26,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/45610_72419_58462.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Salgueiro Maia - O Implicado",
+    "url": "https://www.rtp.pt/play/p13272/salgueiro-maia-o-implicado",
+    "ano": 2020,
+    "realizacao": "Sérgio Graciano",
+    "minutos": 115,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/43875_68677_94378.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "KM 224",
+    "url": "https://www.rtp.pt/play/p13098/km-224",
+    "ano": 2022,
+    "realizacao": "António-Pedro Vasconcelos",
+    "minutos": 139,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44880_70978_78707.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Variações",
+    "url": "https://www.rtp.pt/play/p8764/variacoes",
+    "ano": 2019,
+    "realizacao": "João Maia",
+    "minutos": 109,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/39975_60460_90722.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Leão da Estrela",
+    "url": "https://www.rtp.pt/play/p6521/o-leao-da-estrela",
+    "ano": 2015,
+    "realizacao": "Leonel Vieira",
+    "minutos": 110,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/33010_40345_87441.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Pátio das Cantigas",
+    "url": "https://www.rtp.pt/play/p4132/o-patio-das-cantigas",
+    "ano": 2015,
+    "realizacao": "Leonel Vieira",
+    "minutos": 90,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/32438_38444_70346.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Canção de Lisboa",
+    "url": "https://www.rtp.pt/play/p3915/a-cancao-de-lisboa",
+    "ano": 2016,
+    "realizacao": "Pedro Varela",
+    "minutos": 100,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/34454_44844_35894.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Ano da Morte de Ricardo Reis",
+    "url": "https://www.rtp.pt/play/p9441/ano-da-morte-de-ricardo-reis",
+    "ano": 2020,
+    "realizacao": "João Botelho",
+    "minutos": 128,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/41352_63540_95836.png?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Os Fotocines",
+    "url": "https://www.rtp.pt/play/p12857/os-fotocines",
+    "ano": 2021,
+    "realizacao": "Sabrina D. Marques",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/40618_61838_62366.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Clube dos Anjos",
+    "url": "https://www.rtp.pt/play/p12631/o-clube-dos-anjos",
+    "ano": 2019,
+    "realizacao": "Angelo Defanti",
+    "minutos": 97,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44985_71019_62681.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Criança",
+    "url": "https://www.rtp.pt/play/p12557/a-crianca",
+    "ano": 2021,
+    "realizacao": "Marguerite de Hillerin, Félix Dutilloy-Liégeois",
+    "minutos": 90,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44819_70833_45852.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Abandonados",
+    "url": "https://www.rtp.pt/play/p12186/abandonados",
+    "ano": 2023,
+    "realizacao": "Francisco Manso",
+    "minutos": 120,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/43285_67494_83188.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Peregrinação",
+    "url": "https://www.rtp.pt/play/p8078/peregrinacao",
+    "ano": 2017,
+    "realizacao": "João Botelho",
+    "minutos": 109,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/39851_60261_633.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Casa Flutuante",
+    "url": "https://www.rtp.pt/play/p11842/casa-flutuante",
+    "ano": 2020,
+    "realizacao": "José Nascimento",
+    "minutos": 120,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44037_68965_56390.png?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Vencidos da Vida",
+    "url": "https://www.rtp.pt/play/p11595/vencidos-da-vida",
+    "ano": 2020,
+    "realizacao": "Rodrigo Areias",
+    "minutos": 66,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a08/43807_80155_64210.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Diários de Otsoga",
+    "url": "https://www.rtp.pt/play/p11451/diarios-de-otsoga",
+    "ano": 2021,
+    "realizacao": "Maureen Fazendeiro, Miguel Gomes",
+    "minutos": 102,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/43654_68117_29287.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Livreiro de Santiago",
+    "url": "https://www.rtp.pt/play/p2688/o-livreiro-de-santiago",
+    "ano": 2014,
+    "realizacao": "José Medeiros",
+    "minutos": 50,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/31993_56266_69984.jpg?q=75&format=pjpg&auto=webp&v=3&w=600",
+    "episodios": 3
+   },
+   {
+    "titulo": "O Amor é Lindo... Porque Sim!",
+    "url": "https://www.rtp.pt/play/p3525/o-amor-e-lindo-porque-sim",
+    "ano": 2016,
+    "realizacao": "Vicente Alves do Ó",
+    "minutos": 93,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/34340_73449_16740.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Um Filme em Forma de Assim",
+    "url": "https://www.rtp.pt/play/p11334/um-filme-em-forma-de-assim",
+    "ano": 2021,
+    "realizacao": "João Botelho",
+    "minutos": 101,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/43532_67811_15869.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Rapariga da Máquina de Filmar",
+    "url": "https://www.rtp.pt/play/p893/a-rapariga-da-maquina-de-fiilmar",
+    "ano": 2012,
+    "realizacao": "André Vieira",
+    "minutos": 91,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/28732_41343_93569.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Tarrafal",
+    "url": "https://www.rtp.pt/play/p4680/tarrafal",
+    "ano": 2016,
+    "realizacao": "Pedro Neves",
+    "minutos": 96,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/35790_49593_43732.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Listen",
+    "url": "https://www.rtp.pt/play/p9769/ouve-me",
+    "ano": 2020,
+    "realizacao": "Ana Rocha de Sousa",
+    "minutos": 74,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/41860_64409_48016.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Maluda",
+    "url": "https://www.rtp.pt/play/p9472/maluda",
+    "ano": 2020,
+    "realizacao": "Jorge Paixão da Costa",
+    "minutos": 72,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/41435_63793_46535.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Som que Desce na Terra",
+    "url": "https://www.rtp.pt/play/p10361/o-som-que-desce-na-terra",
+    "ano": 2020,
+    "realizacao": "Sérgio Graciano",
+    "minutos": 106,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/42425_65615_78609.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Pedro e Inês",
+    "url": "https://www.rtp.pt/play/p7347/pedro-e-ines",
+    "ano": 2018,
+    "realizacao": "António Ferreira",
+    "minutos": 120,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/a04/39030_79300_37904.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Impossibilidade de Estar Só",
+    "url": "https://www.rtp.pt/play/p9064/a-impossibilidade-de-estar-so",
+    "ano": 2020,
+    "realizacao": "Sérgio Graciano",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/40900_62613_34460.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Praia da Amália",
+    "url": "https://www.rtp.pt/play/p7747/a-praia-da-amalia",
+    "ano": 2020,
+    "realizacao": "Patrícia Couveiro",
+    "minutos": 40,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/39475_73496_24300.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Perdidos",
+    "url": "https://www.rtp.pt/play/p5093/perdidos",
+    "ano": 2017,
+    "realizacao": "Sérgio Graciano",
+    "minutos": 90,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/36398_51586_75604.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Uma Vida à Espera",
+    "url": "https://www.rtp.pt/play/p8807/uma-vida-a-espera",
+    "ano": 2017,
+    "realizacao": "Sérgio Graciano",
+    "minutos": 93,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/40588_61817_49172.png?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Protagonista",
+    "url": "https://www.rtp.pt/play/p8776/o-protagonista",
+    "ano": 2019,
+    "realizacao": "Marco Medeiros e Sérgio Graciano",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/40596_61787_3406.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Mutant Blast",
+    "url": "https://www.rtp.pt/play/p8588/mutant-blast",
+    "ano": 2018,
+    "realizacao": "Fernando Alle",
+    "minutos": 83,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/40364_69929_62789.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Assim Assim",
+    "url": "https://www.rtp.pt/play/p8646/assim-assim",
+    "ano": 2012,
+    "realizacao": "Sérgio Graciano",
+    "minutos": 90,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/29737_61461_91794.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Próximo Futuro",
+    "url": "https://www.rtp.pt/play/p8204/proximo-futuro",
+    "ano": 2011,
+    "realizacao": "",
+    "minutos": 66,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/40068_60616_75621.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Escola das Artes",
+    "url": "https://www.rtp.pt/play/p7314/escola-das-artes",
+    "ano": 2018,
+    "realizacao": "Nuno Santana",
+    "minutos": 97,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/39017_58144_75321.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "E Depois Matei-o",
+    "url": "https://www.rtp.pt/play/p3279/e-depois-matei-o",
+    "ano": 2011,
+    "realizacao": "Lourenço de Mello",
+    "minutos": 62,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/29120_48690_15707.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Largo do Caldas",
+    "url": "https://www.rtp.pt/play/p6838/largo-do-caldas",
+    "ano": 2019,
+    "realizacao": "Igor Martins (RTP)",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/38461_56893_14473.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "A Solista",
+    "url": "https://www.rtp.pt/play/p3319/a-solista",
+    "ano": 2012,
+    "realizacao": "António Figueirinhas",
+    "minutos": 0,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/29754_34796_60652.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Erros Meus, Má Fortuna, Amor Ardente",
+    "url": "https://www.rtp.pt/play/p12005/erros-meus-ma-fortuna-amor-ardente",
+    "ano": 2021,
+    "realizacao": "Tiago Durão",
+    "minutos": 89,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/44247_69391_26756.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Pai Tirano",
+    "url": "https://www.rtp.pt/play/p7366/o-pai-tirano",
+    "ano": 1941,
+    "realizacao": "António Lopes Ribeiro",
+    "minutos": 114,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/15069_58341_27355.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "O Leão da Estrela",
+    "url": "https://www.rtp.pt/play/p6864/o-leao-da-estrela",
+    "ano": 1947,
+    "realizacao": "Artur Duarte",
+    "minutos": 106,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/13741_58529_39907.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+   },
+   {
+    "titulo": "Os Maias",
+    "url": "https://www.rtp.pt/play/p2198/os-maias",
+    "ano": 2014,
+    "realizacao": "João Botelho",
+    "minutos": 60,
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/32464_38506_47781.jpg?q=75&format=pjpg&auto=webp&v=3&w=600",
+    "episodios": 4
+   }
+  ]
+ }
+}
