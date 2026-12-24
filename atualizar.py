@@ -14,6 +14,7 @@ CONTEXTOS = 15   # máximo de textos novos por execução, para limitar o custo
 RESUMO = 420     # máximo de letras copiadas de cada artigo: é um excerto, o artigo lê-se na fonte
 TMDB = "https://api.themoviedb.org/3/"
 CARTAZ = "https://image.tmdb.org/t/p/w500"
+FUNDO = "https://image.tmdb.org/t/p/w1280"  # a fotografia deitada de cada filme
 INICIO = dt.date(2026, 12, 1)  # primeiro mês do calendário do site
 # o robots.txt da RTP não deixa programas usarem a pesquisa: lê-se só a coleção de cinema português e a página de cada título
 RTP_PLAY = "https://www.rtp.pt/play/"
@@ -223,6 +224,12 @@ assert data_pt({"release_dates": {"results": [{"iso_3166_1": "PT", "release_date
 def cartaz(item):
     return CARTAZ + item["poster_path"] if item.get("poster_path") else ""
 
+def portugues(f):
+    """Filme de cá, pelo país de origem ou, se o TMDB não o disser, pelos países que o produziram."""
+    return "PT" in (f.get("origin_country") or [p["iso_3166_1"] for p in f.get("production_countries", [])])
+
+assert portugues({"origin_country": ["PT", "FR"]}) and not portugues({"origin_country": ["BR"], "production_countries": [{"iso_3166_1": "PT"}]})
+
 def estreias(chave, hoje):
     de, ate = max(hoje - dt.timedelta(days=60), INICIO).isoformat(), (hoje + dt.timedelta(days=120)).isoformat()
     ids, pagina, paginas = [], 1, 1
@@ -245,7 +252,8 @@ def estreias(chave, hoje):
         lista.append({"id": i, "data": data, "titulo": f["title"], "original": f.get("original_title", ""),
                       "ano": (f.get("release_date") or data)[:4], "duracao": f.get("runtime") or 0,
                       "realizador": ", ".join(p["name"] for p in f.get("credits", {}).get("crew", []) if p["job"] == "Director"),
-                      "sinopse": sinopse, "poster": cartaz(f)})
+                      "sinopse": sinopse, "poster": cartaz(f), "portugues": portugues(f),  # estes dois são para o bloco "Esta semana"
+                      "fundo": FUNDO + f["backdrop_path"] if f.get("backdrop_path") else ""})
     return sorted(lista, key=lambda e: e["data"])
 
 def servicos(portugal, *formas):

@@ -3215,7 +3215,7 @@ const SEMANA_CASA = [
 ];
 // [quadrados acesos, quadrados ao todo, frase, para onde leva]; muda todas as semanas
 const SABIA_QUE = [
-  [80, 159, "Mais de metade das 159 cidades não têm cinema", 'data-article="auto-b70155348a"'],
+  [80, 159, "Mais de metade das 159 cidades não têm cinema", 'data-article="auto-b70155348a" data-senao="publico"'],
   [9, 50, "9 dos 50 filmes da Caderneta são de antes do 25 de Abril", 'data-view="caderneta"'],
   [60, 100, "60 em cada 100 espectadores vão ao cinema uma vez por ano, raramente ou nunca", 'data-view="publico"'],
   [6, 50, "6 dos 50 filmes da Caderneta são de realizadoras", 'data-view="caderneta"']
@@ -3237,13 +3237,15 @@ function renderSemana() {
   };
   const quando = dia => dia === hoje ? "Estreia hoje" : dia < hoje ? `Nos cinemas desde ${diaMes(dia)}`
     : dia <= fim ? `Estreia ${["no domingo", "na segunda", "na terça", "na quarta", "na quinta", "na sexta", "no sábado"][new Date(dia + "T12:00").getDay()]}, dia ${+dia.slice(8)}` : `Estreia a ${diaMes(dia)}`;
-  const perto = x => x.dia >= somaDias(hoje, -10) && x.dia <= somaDias(hoje, 21);
-  const e = SEMANA_ESTREIAS.find(perto), t = ESTREIAS_PT.map(x => ({ ...x, dia: x.data })).find(perto);
-  const estreia = e ? { ...e, etiqueta: quando(e.dia), attr: `data-article="${e.artigo}"` }
+  // a estreia mais próxima, desta semana em diante; só se não houver nenhuma, a última que já estreou
+  const perto = l => l.filter(x => x.dia >= somaDias(hoje, -10) && x.dia <= somaDias(hoje, 21))
+    .sort((a, b) => (a.dia < inicio) - (b.dia < inicio) || (a.dia < inicio ? -1 : 1) * a.dia.localeCompare(b.dia))[0];
+  const e = perto(SEMANA_ESTREIAS), t = perto(ESTREIAS_PT.map(x => ({ ...x, dia: x.data })));
+  const estreia = e ? { ...e, etiqueta: quando(e.dia), attr: `data-article="${e.artigo}" data-senao="estreias"` }
     : t ? { titulo: t.titulo, texto: t.realizador ? `De ${t.realizador}.` : "", etiqueta: quando(t.dia), attr: `data-filme="${t.dia}"`, img: t.fundo, credito: "TMDB" }
     : daCaderneta(0, "Filme da semana");
   const c = SEMANA_CASA.find(x => x.dia <= hoje && x.ate >= hoje), g = NA_RTP[vez % (NA_RTP.length || 1)];
-  const casa = c ? { ...c, attr: `data-article="${c.artigo}"` }
+  const casa = c ? { ...c, attr: `data-article="${c.artigo}" data-senao="ondever"` }
     : g ? { titulo: g.titulo, texto: `${g.realizacao ? `De ${g.realizacao}. ` : ""}Grátis na RTP Play.`, attr: `data-abrir="${esc(g.url)}"`, img: g.img, credito: "RTP" }
     : daCaderneta(3, "");
   casa.etiqueta = "Para ver em casa";
@@ -4722,7 +4724,12 @@ document.addEventListener("click", e => {
   const creatorBtn = e.target.closest("[data-creator]");
   if (creatorBtn) { openModal("creator", creatorBtn.dataset.creator); return; }
   const artBtn = e.target.closest("[data-article]");
-  if (artBtn) { openModal("article", artBtn.dataset.article); return; }
+  if (artBtn) {
+    const { article, senao } = artBtn.dataset;
+    // as notícias saem do site ao fim de 60 dias: o que o bloco da semana mostra tem sempre para onde ir
+    if (senao && !ALL_ARTICLES.some(a => a.id === article)) openView(senao); else openModal("article", article);
+    return;
+  }
   const viewBtn = e.target.closest("[data-view]");
   if (viewBtn) { openView(viewBtn.dataset.view); return; }
 });
