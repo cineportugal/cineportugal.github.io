@@ -1,4 +1,4 @@
-"""Recolhe notícias de cinema e audiovisual português, dos feeds dos próprios sites, para noticias.json.
+"""Recolhe notícias de cinema e audiovisual português, dos feeds (ou páginas de secção) dos próprios sites, para noticias.json.
 Com a chave do TMDB, escreve também filmes.json: próximas estreias e o que se pode ver em casa."""
 import json, hashlib, html, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -19,7 +19,7 @@ FEEDS = {
     "C7nema": "https://c7nema.net/feed/",
     "Cinema Sétima Arte": "https://www.cinema7arte.com/feed/",
     "RTP": "https://www.rtp.pt/noticias/rss/cultura",
-    "Observador": "https://observador.pt/seccao/cultura/cinema/feed/",
+    "Observador": "https://observador.pt/seccao/cultura/cinema-cultura/",  # não é um feed: ver SECCAO
     "Séries da TV": "https://www.seriesdatv.pt/feed/",
     "Magazine.HD": "https://www.magazine-hd.com/apps/wp/feed/",
 }
@@ -27,6 +27,9 @@ FEEDS = {
 TEMA = re.compile(r"filme|cinema|series?\b|televis|documentari|curtas?\b|metrage|realizador|\batri[zc]|\bator(es)?\b|"
                   r"novela|oscar|goya|berlinale|cannes|fantasporto|indielisboa|doclisboa|motelx|audiencias|animacao|festival de (veneza|roterdao|berlim)")
 SEM_PAGINA = {"Séries da TV"}  # o site recusa pedidos automáticos às páginas: usa só o feed
+# o Observador não tem feed só de cinema (todos dão as notícias gerais das últimas horas):
+# lê-se a lista da secção de cinema, e cada artigo na sua própria página
+SECCAO = {"Observador"}
 PORTUGAL = re.compile(r"portugu|portugal|lisboa|\bporto\b|coimbra|braga|madeira\b|acores|cinemateca|"
                       r"\brtp\d?\b|\bsic\b|\btvi\b|\bopto\b|fantasporto|indielisboa|doclisboa|motelx")
 SECCOES = [("Festivais", r"festival|berlinale|cannes|premio|oscar|goya|\bmostra\b|nomea"),
@@ -104,6 +107,34 @@ def mais_leve(imagem, pagina):
 
 assert mais_leve("https://a/f.jpg", "https://a/f-300x169.jpg 300w, https://a/f-1024x576.jpg 1024w") == "https://a/f-1024x576.jpg"
 assert mais_leve("https://a/f.jpg", "https://a/outra-1024x576.jpg 1024w") == "https://a/f.jpg"
+
+def ligacoes(pagina):
+    """Os artigos da lista de uma secção do Observador, sem os do menu e das barras laterais."""
+    return list(dict.fromkeys(re.findall(r'class="mod mod-posttype-(?:post|longform)\b.{0,300}?'
+                                         r'href="(https://observador\.pt/(?:\d{4}/\d\d/\d\d|especiais)/[^"#?]+)"', pagina, re.S)))
+
+assert ligacoes('<div class="mod mod-posttype-post post-1"> <div class="image"> <a href="https://observador.pt/2026/12/24/a/">'
+                '<div class="aviso"><a href="https://observador.pt/2022/12/30/b/">') == ["https://observador.pt/2026/12/24/a/"]
+
+def ler_seccao(pagina, fonte, conhecidas):
+    """Como ler(), para quem só tem página de secção: título, data, resumo e fotografia vêm de cada artigo."""
+    urls = ligacoes(pagina)
+    if not urls:
+        raise ValueError("a página da secção mudou de desenho")
+    for url in urls:
+        if url in conhecidas:
+            continue
+        try:
+            artigo = abrir(url).decode("utf-8", "replace")
+            data = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)', artigo)[1]
+        except Exception as e:  # um artigo com problemas não pára os outros
+            print(f"{url}: sem página ({e})", file=sys.stderr)
+            continue
+        titulo = " ".join(meta(artigo, "og:title").split())
+        if titulo:
+            yield {"id": "auto-" + hashlib.md5(url.encode()).hexdigest()[:10], "title": titulo, "source": fonte,
+                   "url": url, "section": seccao(titulo, fonte), "resumo": frases(meta(artigo, "og:description")),
+                   "img": meta(artigo, "og:image"), "sortDate": data}
 
 def completar(noticia):
     """Vai à página do artigo buscar a fotografia e o resumo que o feed não trouxe."""
@@ -262,9 +293,10 @@ if __name__ == "__main__":
     conhecidas = {n.get("url") for n in antigas} | excluidas
     novas, falhas = [], 0
     for fonte, url in FEEDS.items():
-        for pagina in range(1, PAGINAS + 1):
+        for pagina in range(1, 2 if fonte in SECCAO else PAGINAS + 1):  # a lista de uma secção lê-se uma vez
             try:
-                itens = list(ler(abrir(url if pagina == 1 else f"{url}?paged={pagina}"), fonte))
+                corpo = abrir(url if pagina == 1 else f"{url}?paged={pagina}")
+                itens = list(ler_seccao(corpo.decode("utf-8", "replace"), fonte, conhecidas) if fonte in SECCAO else ler(corpo, fonte))
             except Exception as e:
                 if pagina == 1:  # as seguintes podem não existir
                     falhas += 1
@@ -275,7 +307,7 @@ if __name__ == "__main__":
                     continue
                 conhecidas.add(n["url"])  # o mesmo artigo pode vir em duas páginas
                 if relevante(n["title"], " ".join(n["resumo"])):
-                    if fonte not in SEM_PAGINA:
+                    if fonte not in SEM_PAGINA | SECCAO:  # as de secção já vêm completas
                         completar(n)
                     if not n["img"].startswith("https://"):
                         n["img"] = ""
