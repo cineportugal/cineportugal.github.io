@@ -294,6 +294,9 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .media-frame.ratio-wide { aspect-ratio: 16 / 9; }
 .media-frame.ratio-tall { aspect-ratio: 4 / 4.4; }
 .media-frame.ratio-tall img { object-position: center 25%; }
+/* o Observador escreve o nome no canto da fotografia: no recorte ao alto sobrava só a última letra */
+.media-frame.ratio-tall img[src^="https://wm.observador.pt/"],
+.hero-lead .media-frame img[src^="https://wm.observador.pt/"] { object-position: 58% 25%; }
 .media-frame img {
   width: 100%; height: 100%; object-fit: cover;
   filter: var(--img-filter); transition: filter 0.3s ease, transform 0.35s ease;
@@ -1227,6 +1230,7 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
   .primary-nav { justify-content: flex-start; }
   .hero-lead .media-frame { aspect-ratio: 16 / 10; max-height: calc(100vh - 400px); min-height: 320px; }
   .hero-lead .media-frame img { object-position: center 45%; }
+  .hero-lead .media-frame img[src^="https://wm.observador.pt/"] { object-position: left top; }
 }
 @media (min-width: 721px) and (max-width: 899px) {
   .primary-nav { column-gap: 14px; }
@@ -1973,7 +1977,7 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
         <ul class="fest-about">
           <li><strong>Cloudflare</strong> e <strong>GitHub Pages</strong>, onde o site está alojado, que tratam o endereço IP dos visitantes para entregar as páginas e por razões de segurança (<a class="source-link" href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacidade da Cloudflare</a> e <a class="source-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">do GitHub</a>).</li>
           <li>Os <strong>sites das notícias</strong> (como RTP, C7nema, Observador, Magazine.HD ou Cinema Sétima Arte), de onde são carregadas fotografias das notícias, dos filmes e dos perfis.</li>
-          <li><strong>Wikimedia Commons e Wikipédia</strong>, de onde vêm outras fotografias (<a class="source-link" href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener noreferrer">política de privacidade</a>).</li>
+          <li><strong>Wikipédia e Wikimedia Commons</strong>, de onde vêm cartazes das estreias (<a class="source-link" href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener noreferrer">política de privacidade</a>).</li>
         </ul>
         <p class="fest-about">Recorremos a estes serviços para o site funcionar em segurança (interesse legítimo). Cada um trata os dados segundo as suas regras, e alguns podem estar fora da União Europeia. Quando carrega numa ligação (fonte de uma notícia, IMDb, YouTube, mapas, calendário ou bilhetes), sai do CinePortugal e passam a valer as regras desse site.</p>
         <h2 class="article-sec-label">Os seus direitos</h2>
@@ -1992,7 +1996,7 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
           <p class="fest-about">Para exercer os seus direitos, apontar um erro ou pedir a remoção de um texto ou de uma fotografia de que é titular, escreva para <a class="source-link contacto-mail"></a>.</p>
         </div>
         <h2 class="article-sec-label">Créditos das fotografias</h2>
-        <p class="fest-about">As fotografias da Wikimedia Commons são usadas ao abrigo das licenças indicadas e podem aparecer recortadas ou com efeitos visuais. As restantes pertencem aos autores indicados no artigo, no perfil ou na página do filme.</p>
+        <p class="fest-about">As fotografias da Wikimedia Commons são usadas ao abrigo das licenças indicadas e podem aparecer reduzidas, recortadas ou com efeitos visuais. As restantes pertencem aos autores indicados no artigo, no perfil ou na página do filme.</p>
         <ul class="fest-about" id="creditosLista"></ul>
       </div>
     </section>
@@ -2097,7 +2101,6 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 </div>
 
 <script>
-const WIKI = name => `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=960`;
 const IMDB_URL = (title, year) => `https://www.imdb.com/find/?q=${encodeURIComponent(title + (year ? ' ' + year : ''))}&s=tt&ttype=ft`;
 
 /* ==================== ARTIGOS FIXOS (cada ligação leva ao artigo que confirma o texto) ==================== */
@@ -2107,7 +2110,7 @@ const BASE_ARTICLES = [
     date: "21 Dez 2026", sortDate: "2026-12-21", readTime: "3 min",
     title: "Agência da Curta Metragem vence prémio de 20 mil euros por promover o cinema português lá fora",
     excerpt: "Iniciativa conjunta dos ministérios da Cultura e dos Negócios Estrangeiros distingue pela primeira vez a Agência da Curta Metragem com entrega no Palácio da Bolsa, no Porto.",
-    img: WIKI("Teatro_Municipal_de_Vila_do_Conde_-_Portugal_(38650639280).jpg"),
+    img: "fotos/vila-do-conde.webp",
     imgCredit: "Vila do Conde, casa da curta-metragem portuguesa · Wikimedia Commons", source: "Cinema Sétima Arte",
     sourceUrl: "https://www.cinema7arte.com/agencia-da-curta-metragem-distinguida-por-promocao-internacional-da-cultura-portuguesa/",
     sourcePoints: [
@@ -2122,8 +2125,8 @@ const BASE_ARTICLES = [
     date: "17 Dez 2026", sortDate: "2026-12-17", readTime: "4 min",
     title: "Entre os 240 mil de 'Santo António' e os blockbusters: o balanço de 2026",
     excerpt: "O filme de Ruben Alves fechou o ano como o maior fenómeno comercial português, mas o resto da produção nacional continua a lutar por salas.",
-    img: WIKI("Teatro_S%C3%A3o_Luiz.jpg"),
-    imgCredit: "Teatro São Luiz, Lisboa · Wikimedia Commons", source: "Magazine.HD",
+    img: "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/04/projecto-global.webp",
+    imgCredit: "“Projecto Global”, de Ivo M. Ferreira · NOS Audiovisuais / Magazine.HD", source: "Magazine.HD",
     sourceUrl: "https://www.magazine-hd.com/apps/wp/2026-ano-cinema-portugues-portugal-filmes-falta-agora-descobrir-como-vender/",
     sourcePoints: [
       "Com mais de 240 mil espectadores, 'Santo António – O Casamenteiro de Lisboa', de Ruben Alves, foi o grande vencedor comercial do cinema português em 2026.",
@@ -2137,7 +2140,7 @@ const BASE_ARTICLES = [
     date: "16 Dez 2026", sortDate: "2026-12-16", readTime: "4 min",
     title: "Seis em cada dez espectadores vão ao cinema uma vez por ano, raramente ou nunca",
     excerpt: "Um estudo do ICA aponta a falta de tempo e o preço do bilhete como as principais razões para não ir mais vezes ao cinema.",
-    img: WIKI("Empty_Cinema_(51189700235).jpg"),
+    img: "fotos/sala-vazia.webp",
     imgCredit: "Sala de cinema vazia · Wikimedia Commons (CC BY 2.0)", source: "RTP / Agência Lusa",
     sourceUrl: "https://www.rtp.pt/noticias/cultura/estudo-indica-que-60-dos-espectadores-vai-ao-cinema-uma-vez-por-ano-raramente-ou-nunca_n1785917",
     sourcePoints: [
@@ -2152,7 +2155,7 @@ const BASE_ARTICLES = [
     date: "16 Dez 2026", sortDate: "2026-12-16", readTime: "3 min",
     title: "'Porque hoje é sábado' nomeado para os Goya e na shortlist dos Óscares",
     excerpt: "A curta de animação de Alice Eça Guimarães, produzida pela Animais AVPL com França e Espanha, entra nas listas finais de prémios.",
-    img: WIKI("Premios_Goya_2026_-_Avelina_Prat,_Mar%C3%ADa_de_Medeiros_%26_Manolo_Solo.jpg"),
+    img: "fotos/goya-2026.webp",
     imgCredit: "Prémios Goya 2026 · Wikimedia Commons", source: "Diário de Notícias",
     sourceUrl: "https://www.dn.pt/cultura/porque-hoje-sbado-finalista-para-nomeaes-aos-scares-e-nomeado-para-os-goya",
     sourcePoints: [
@@ -2166,7 +2169,7 @@ const BASE_ARTICLES = [
     date: "15 Dez 2026", sortDate: "2026-12-15", readTime: "3 min",
     title: "Governo cria circuito no ensino superior e Guarda volta a ter cinema comercial",
     excerpt: "Cinco distritos continuam sem exibição regular. O Ministério da Cultura quer ligar instituições universitárias à programação já em 2027.",
-    img: WIKI("Cine-Teatro_da_Guarda_1.jpg"),
+    img: "fotos/cine-teatro-guarda.webp",
     imgCredit: "Teatro Municipal da Guarda · Wikimedia Commons", source: "Observador",
     sourceUrl: "https://observador.pt/2026/12/15/governo-quer-cinema-regular-em-2027-nos-distritos-sem-oferta-e-reve-lei-que-penaliza-operadores/",
     sourcePoints: [
@@ -2180,8 +2183,8 @@ const BASE_ARTICLES = [
     date: "07 Dez 2026", sortDate: "2026-12-07", readTime: "3 min",
     title: "Salas portuguesas sobem +16,5% em novembro após disparo de outubro",
     excerpt: "Novembro somou 791.472 espectadores, depois de uma subida de 60,8% em outubro.",
-    img: WIKI("In89_PIER-2_Cinema_tickets_20160331.jpg"),
-    imgCredit: "Bilhetes de cinema · Wikimedia Commons", source: "RTP",
+    img: "https://cdn-images.rtp.pt/icm/noticias/images/aa/aa5f3ebcd8b5304ab4ae279b3813cf65.JPG?w=860&q=75&auto=format",
+    imgCredit: "Foto: Pedro A. Pina / RTP", source: "RTP",
     sourceUrl: "https://www.rtp.pt/noticias/cultura/cinemas-com-aumento-de-16-5-no-numero-de-espectadores-em-novembro_n1783955",
     sourcePoints: [
       "As salas portuguesas receberam 791.472 espectadores em novembro de 2026, mais 16,5% do que um ano antes.",
@@ -2194,7 +2197,7 @@ const BASE_ARTICLES = [
     date: "24 Out 2026", sortDate: "2026-10-24", readTime: "4 min",
     title: "Doclisboa 2026 consagra Manuel Mozos e Éric Baudelaire no palmarés",
     excerpt: "'A Voz de Todos – Jornal do Fundão' venceu a Competição Portuguesa da 24.ª edição.",
-    img: WIKI("Cinema_S%C3%A3o_Jorge.jpg"),
+    img: "fotos/cinema-sao-jorge.webp",
     imgCredit: "Cinema São Jorge, Lisboa · Wikimedia Commons", source: "RTP",
     sourceUrl: "https://www.rtp.pt/noticias/cultura/filmes-de-eric-baudelaire-e-manuel-mozos-premiados-no-festival-doclisboa_n1774088",
     sourcePoints: [
@@ -2208,8 +2211,8 @@ const BASE_ARTICLES = [
     date: "28 Out 2026", sortDate: "2026-10-28", readTime: "3 min",
     title: "PRR na Cinemateca digitaliza mais de mil filmes e recupera 'A Lenda de Miragaia'",
     excerpt: "A Cinemateca recuperou uma animação de 1931 dada como perdida, no final do investimento do PRR na digitalização.",
-    img: WIKI("Bobines_de_Filme_na_Cinemateca_Portuguesa..png"),
-    imgCredit: "Bobines na Cinemateca Portuguesa · Wikimedia Commons", source: "RTP",
+    img: "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/10/lenda-de-miragaia-cinemateca-portuguesa.webp",
+    imgCredit: "“A Lenda de Miragaia” (1931) · Cinemateca Portuguesa / Magazine.HD", source: "RTP",
     sourceUrl: "https://www.rtp.pt/noticias/cultura/cinemateca-exibe-animacao-portuguesa-de-1931-encontrada-na-feira-da-ladra_n1772154",
     sourcePoints: [
       "O PRR permitiu à Cinemateca digitalizar mais de 1.000 obras portuguesas produzidas em película.",
@@ -2222,8 +2225,8 @@ const BASE_ARTICLES = [
     date: "14 Dez 2026", sortDate: "2026-12-14", readTime: "2 min",
     title: "'Lisbon Noir' regressa para a 2.ª temporada na Prime Video a 21 de dezembro",
     excerpt: "O thriller policial português retoma a investigação em Lisboa logo antes do Natal, consolidando a presença nacional em plataformas globais.",
-    img: WIKI("Lisbon-Alfama.jpg"),
-    imgCredit: "Alfama, Lisboa · Wikimedia Commons", source: "Magazine.HD",
+    img: "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/04/lisbon-noir-3.webp",
+    imgCredit: "Prime Video / Magazine.HD", source: "Magazine.HD",
     sourceUrl: "https://www.magazine-hd.com/apps/wp/serie-policial-historia-real-prime-video-lisbon-noir/",
     sourcePoints: [
       "A segunda e última temporada de 'Lisbon Noir' estreia a 21 de dezembro de 2026 na Prime Video.",
@@ -2236,8 +2239,8 @@ const BASE_ARTICLES = [
     date: "15 Out 2026", sortDate: "2026-10-15", readTime: "2 min",
     title: "'Se Eu Quiser, Choro' e 'Ruído' reforçam streaming gratuito na RTP Play",
     excerpt: "Séries pensadas diretamente para consumo digital ganham peso na estratégia da estação pública em 2026.",
-    img: WIKI("Teatro_Tivoli-Lisbon.jpg"),
-    imgCredit: "Teatro Tivoli, Lisboa · Wikimedia Commons", source: "RTP Play",
+    img: "https://cdn-images.rtp.pt/multimedia/screenshots/p17147/p17147_1_20261102153138e002t8670d-425126041811.jpg?w=860&q=75",
+    imgCredit: "“Se Eu Quiser, Choro” · RTP", source: "RTP Play",
     sourceUrl: "https://www.rtp.pt/play/p17147/se-eu-quiser-choro",
     sourcePoints: [
       "'Se Eu Quiser, Choro' chegou à RTP Play a 15 de outubro de 2026.",
@@ -2250,8 +2253,8 @@ const BASE_ARTICLES = [
     date: "09 Nov 2026", sortDate: "2026-11-09", readTime: "2 min",
     title: "'Leonor, Marquesa de Alorna' estreou no horário nobre da RTP1",
     excerpt: "A minissérie histórica dedicada à escritora e pensadora portuguesa levou biografias literárias à televisão pública generalista.",
-    img: WIKI("Teatro_S%C3%A3o_Luiz.jpg"),
-    imgCredit: "Arquitetura histórica de Lisboa · Wikimedia Commons", source: "Magazine.HD",
+    img: "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/11/leonor-marquesa-de-alorna-3.webp",
+    imgCredit: "Ukbar Filmes / Magazine.HD", source: "Magazine.HD",
     sourceUrl: "https://www.magazine-hd.com/apps/wp/leonor-marquesa-alorna-primeiras-impressoes-clausura-sara-matos-tambem-rebelde/",
     sourcePoints: [
       "A minissérie histórica 'Leonor, Marquesa de Alorna' estreou na RTP1 a 9 de novembro de 2026.",
@@ -2549,18 +2552,18 @@ const RELEASE_DATA = {
         session: "Estreia · VP / VO",
         director: "John Rice",
         runtime: "95 min",
-        wikiQueries: ["The Angry Birds Movie 3"]
+        img: "https://upload.wikimedia.org/wikipedia/pt/b/ba/Angry_Birds_3.webp"
       },
       {
         id: "jumanji",
         title: "Jumanji: Mundo Aberto",
-        originalTitle: "Jumanji",
+        originalTitle: "Jumanji: Open World",
         year: "2026",
         venue: "NOS Colombo / UCI El Corte Inglés",
         session: "Estreia",
         director: "Jake Kasdan",
         runtime: "123 min",
-        wikiQueries: []
+        img: "https://upload.wikimedia.org/wikipedia/en/1/1d/Jumanji_Open_World_poster.jpg"
       },
       {
         id: "tempo-suspenso",
@@ -2571,7 +2574,7 @@ const RELEASE_DATA = {
         session: "Estreia",
         director: "Olivier Assayas",
         runtime: "105 min",
-        wikiQueries: ["Suspended Time", "Hors du temps (film)"]
+        img: "https://upload.wikimedia.org/wikipedia/en/1/11/Hors_du_temps.png"
       },
       {
         id: "nim-2001",
@@ -2582,7 +2585,7 @@ const RELEASE_DATA = {
         session: "4K · Ciclo Clássicos",
         director: "Stanley Kubrick",
         runtime: "149 min",
-        wikiQueries: ["2001: A Space Odyssey (film)"]
+        img: "https://upload.wikimedia.org/wikipedia/en/1/11/2001_A_Space_Odyssey_%281968%29.png"
       },
       {
         id: "nim-lawrence",
@@ -2593,7 +2596,7 @@ const RELEASE_DATA = {
         session: "4K · Ciclo Clássicos",
         director: "David Lean",
         runtime: "227 min",
-        wikiQueries: ["Lawrence of Arabia (film)"]
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Lawrence_of_arabia_ver3_xxlg.jpg/500px-Lawrence_of_arabia_ver3_xxlg.jpg"
       },
       {
         id: "nim-chungking",
@@ -2604,7 +2607,7 @@ const RELEASE_DATA = {
         session: "4K · Ciclo Clássicos",
         director: "Wong Kar-wai",
         runtime: "102 min",
-        wikiQueries: ["Chungking Express"]
+        img: "https://upload.wikimedia.org/wikipedia/pt/a/a5/Chung_Hing_Sam_Lam.jpg"
       },
       {
         id: "nim-shanghai",
@@ -2615,7 +2618,7 @@ const RELEASE_DATA = {
         session: "4K · Ciclo Clássicos",
         director: "Orson Welles",
         runtime: "87 min",
-        wikiQueries: ["The Lady from Shanghai"]
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/The_Lady_from_Shanghai_%281947_poster%29.jpg/500px-The_Lady_from_Shanghai_%281947_poster%29.jpg"
       },
       {
         id: "nim-autumn",
@@ -2626,7 +2629,7 @@ const RELEASE_DATA = {
         session: "Ciclo Ingmar Bergman",
         director: "Ingmar Bergman",
         runtime: "99 min",
-        wikiQueries: ["Autumn Sonata"]
+        img: "https://upload.wikimedia.org/wikipedia/pt/b/b7/H%C3%B6stsonaten.jpg"
       },
       {
         id: "nim-spellbound",
@@ -2637,7 +2640,7 @@ const RELEASE_DATA = {
         session: "4K · Ciclo Hitchcock",
         director: "Alfred Hitchcock",
         runtime: "118 min",
-        wikiQueries: ["Spellbound (1945 film)"]
+        img: "https://upload.wikimedia.org/wikipedia/en/d/d2/Spellbound_original.jpg"
       }
     ],
     others: []
@@ -2656,7 +2659,7 @@ const RELEASE_DATA = {
         session: "Estreia",
         director: "Arnaud Desplechin",
         runtime: "88 min",
-        wikiQueries: ["Filmlovers!", "Spectateurs!"]
+        img: "https://upload.wikimedia.org/wikipedia/en/e/e9/Spectateurs_%21_2024_film_poster.jpg"
       }
     ],
     others: [
@@ -2680,7 +2683,7 @@ const RELEASE_DATA = {
         venue: "Cinema Medeia Nimas / NOS Amoreiras",
         session: "Estreia nacional",
         director: "Tiago Guedes",
-        wikiQueries: ["Aqui (film)"]
+        wikiQueries: []
       },
       {
         id: "werwulf-2027",
@@ -2690,7 +2693,7 @@ const RELEASE_DATA = {
         venue: "NOS Colombo / UCI El Corte Inglés",
         session: "Estreia",
         director: "Robert Eggers",
-        wikiQueries: ["Werwulf"]
+        img: "https://upload.wikimedia.org/wikipedia/en/7/73/Werwulf_poster.jpg"
       }
     ],
     others: [
@@ -2904,7 +2907,7 @@ const FACTS = [
   { num: "04 / Streaming", title: "0,1% das obras captam 14% do tempo total", text: "Segundo os dados de 2024, a atenção no SVOD concentra-se no topo do catálogo. As séries somam 78% do tempo de visualização e, o conteúdo original já supera 40% da visualização de TV nas principais plataformas em 9 países da UE.", src: "EAO · 2025" }
 ];
 
-BASE_ARTICLES.push(...[{"id": "canto-cadafalso", "date": "17 Dez 2026", "sortDate": "2026-12-17", "title": "'Canto & Cadafalso', de Carlos Conceição, vai estrear-se mundialmente em Roterdão", "excerpt": "O novo filme do realizador tem primeira apresentação no festival de Roterdão.", "source": "Cinema Sétima Arte", "sourceUrl": "https://www.cinema7arte.com/canto-cadafalso-de-carlos-conceicao-tem-estreia-mundial-em-roterdao/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["Canto & Cadafalso, de Carlos Conceição, tem estreia mundial no Festival de Roterdão."], "analysis": "Carlos Conceição é um realizador português nascido em Angola, autor de Serpentário, Um Fio de Baba Escarlate, Nação Valente e Bodyhackers. O Festival de Roterdão, no início do ano, é conhecido por dar destaque a cinema de autor e experimental, e uma estreia mundial ali coloca o filme à frente de programadores e distribuidores internacionais antes de chegar às salas.", "fig": "N1", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam%20de%20doelen.jpg?width=1280", "imgCredit": "De Doelen, Roterdão · Foto: Wikifrits, CC BY 3.0, Wikimedia Commons"}, {"id": "blockbusters-recorde", "date": "19 Dez 2026", "sortDate": "2026-12-19", "title": "'Vingadores: Doomsday' bate recorde de bilheteira nas salas portuguesas", "excerpt": "O novo filme da Marvel teve a melhor estreia de sempre em receita nos cinemas portugueses, segundo a Disney.", "source": "Magazine.HD", "sourceUrl": "https://www.magazine-hd.com/apps/wp/vingadores-doomsday-recorde-bilheteira-fim-de-semana-cinemas/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'Vingadores: Doomsday' estreou em Portugal a 16 de dezembro.", "Arrecadou 1,8 milhões de euros no fim de semana de estreia, segundo a Disney.", "É a melhor estreia de sempre nos cinemas portugueses em receita."], "analysis": "Os grandes títulos continuam a ser o que mais facilmente tira o público de casa, num ano em que um estudo do ICA indica que cerca de 60% dos espectadores vão ao cinema uma vez por ano ou menos. A questão para os exibidores é se esse público volta em janeiro, para filmes mais pequenos, incluindo os portugueses.", "fig": "N2", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/S.Jorge2014-3.JPG?width=1280", "imgCredit": "Cinema São Jorge, Lisboa · Foto: 69joehawkins, CC BY-SA 3.0, Wikimedia Commons"}, {"id": "ilhas-100-anos", "date": "12 Dez 2026", "sortDate": "2026-12-12", "title": "Ciclo celebra 100 anos de cinema insular português a partir de 5 de janeiro", "excerpt": "O programa abre com 'O Fauno das Montanhas' (1926) e 'Calhau' (2025).", "source": "Observador", "sourceUrl": "https://observador.pt/2026/12/11/cinemateca-dedica-janeiro-as-ilhas-com-50-filmes-sobre-um-seculo-de-cinema-acoriano-e-madeirense/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["O ciclo 'As Ilhas Portuguesas – 100 Anos de Cinema Insular' começa a 5 de janeiro.", "Abre com O Fauno das Montanhas (1926) e Calhau (2025)."], "analysis": "Ao juntar um filme mudo rodado na Madeira em 1926 e uma obra de 2025, a abertura cobre um século de olhares sobre as ilhas. O ciclo é uma oportunidade para ver como a paisagem, o isolamento e o mar foram filmados em épocas muito diferentes, num cinema que raramente tem destaque fora dos arquipélagos.", "fig": "N3", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20seafront%20at%20Ponta%20do%20Sol%2C%20Madeira%2C%20Portugal.jpg?width=1280", "imgCredit": "Ponta do Sol, Madeira · Foto: Paul Mannix, CC BY 2.0, Wikimedia Commons"}, {"id": "velho-salazar", "date": "07 Dez 2026", "sortDate": "2026-12-07", "title": "'O Velho Salazar', de João Botelho, premiado nos Caminhos do Cinema Português", "excerpt": "O documentário recebeu dois prémios na 32.ª edição do festival de Coimbra.", "source": "C7nema", "sourceUrl": "https://c7nema.net/producoes/item/149725-virgem-fandango-vence-grande-premio-do-festival-caminhos-do-cinema-portugues.html", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'O Velho Salazar' recebeu o prémio de Melhor Argumento, para João Botelho.", "Recebeu também o de Melhor Figurino, para Susana Moura.", "O Grande Prémio desta edição foi para 'Virgem Fandango'."], "analysis": "João Botelho é um dos realizadores portugueses com obra mais longa, conhecido por filmes como Filme do Desassossego e Os Maias. O documentário volta à memória do Estado Novo, um tema que o cinema português continua a revisitar.", "fig": "N4", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Coimbra%20from%20above%20(8628397249).jpg?width=1280", "imgCredit": "Coimbra vista do ar · Foto: pedrik, CC BY-SA 2.0, Wikimedia Commons"}]);
+BASE_ARTICLES.push(...[{"id": "canto-cadafalso", "date": "17 Dez 2026", "sortDate": "2026-12-17", "title": "'Canto & Cadafalso', de Carlos Conceição, vai estrear-se mundialmente em Roterdão", "excerpt": "O novo filme do realizador tem primeira apresentação no festival de Roterdão.", "source": "Cinema Sétima Arte", "sourceUrl": "https://www.cinema7arte.com/canto-cadafalso-de-carlos-conceicao-tem-estreia-mundial-em-roterdao/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["Canto & Cadafalso, de Carlos Conceição, tem estreia mundial no Festival de Roterdão."], "analysis": "Carlos Conceição é um realizador português nascido em Angola, autor de Serpentário, Um Fio de Baba Escarlate, Nação Valente e Bodyhackers. O Festival de Roterdão, no início do ano, é conhecido por dar destaque a cinema de autor e experimental, e uma estreia mundial ali coloca o filme à frente de programadores e distribuidores internacionais antes de chegar às salas.", "fig": "N1", "img": "https://www.cinema7arte.com/wp-content/uploads/2026/12/Canto-Cadafalso-de-Carlos-Conceicao-Roterdao.jpg", "imgCredit": "“Canto & Cadafalso” · Cinema Sétima Arte"}, {"id": "blockbusters-recorde", "date": "19 Dez 2026", "sortDate": "2026-12-19", "title": "'Vingadores: Doomsday' bate recorde de bilheteira nas salas portuguesas", "excerpt": "O novo filme da Marvel teve a melhor estreia de sempre em receita nos cinemas portugueses, segundo a Disney.", "source": "Magazine.HD", "sourceUrl": "https://www.magazine-hd.com/apps/wp/vingadores-doomsday-recorde-bilheteira-fim-de-semana-cinemas/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'Vingadores: Doomsday' estreou em Portugal a 16 de dezembro.", "Arrecadou 1,8 milhões de euros no fim de semana de estreia, segundo a Disney.", "É a melhor estreia de sempre nos cinemas portugueses em receita."], "analysis": "Os grandes títulos continuam a ser o que mais facilmente tira o público de casa, num ano em que um estudo do ICA indica que cerca de 60% dos espectadores vão ao cinema uma vez por ano ou menos. A questão para os exibidores é se esse público volta em janeiro, para filmes mais pequenos, incluindo os portugueses.", "fig": "N2", "img": "fotos/cinema-sao-jorge-fachada.webp", "imgCredit": "Cinema São Jorge, Lisboa · Foto: 69joehawkins, CC BY-SA 3.0, Wikimedia Commons"}, {"id": "ilhas-100-anos", "date": "12 Dez 2026", "sortDate": "2026-12-12", "title": "Ciclo celebra 100 anos de cinema insular português a partir de 5 de janeiro", "excerpt": "O programa abre com 'O Fauno das Montanhas' (1926) e 'Calhau' (2025).", "source": "Observador", "sourceUrl": "https://observador.pt/2026/12/11/cinemateca-dedica-janeiro-as-ilhas-com-50-filmes-sobre-um-seculo-de-cinema-acoriano-e-madeirense/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["O ciclo 'As Ilhas Portuguesas – 100 Anos de Cinema Insular' começa a 5 de janeiro.", "Abre com O Fauno das Montanhas (1926) e Calhau (2025)."], "analysis": "Ao juntar um filme mudo rodado na Madeira em 1926 e uma obra de 2025, a abertura cobre um século de olhares sobre as ilhas. O ciclo é uma oportunidade para ver como a paisagem, o isolamento e o mar foram filmados em épocas muito diferentes, num cinema que raramente tem destaque fora dos arquipélagos.", "fig": "N3", "img": "fotos/ponta-do-sol.webp", "imgCredit": "Ponta do Sol, Madeira · Foto: Paul Mannix, CC BY 2.0, Wikimedia Commons"}, {"id": "velho-salazar", "date": "07 Dez 2026", "sortDate": "2026-12-07", "title": "'O Velho Salazar', de João Botelho, premiado nos Caminhos do Cinema Português", "excerpt": "O documentário recebeu dois prémios na 32.ª edição do festival de Coimbra.", "source": "C7nema", "sourceUrl": "https://c7nema.net/producoes/item/149725-virgem-fandango-vence-grande-premio-do-festival-caminhos-do-cinema-portugues.html", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'O Velho Salazar' recebeu o prémio de Melhor Argumento, para João Botelho.", "Recebeu também o de Melhor Figurino, para Susana Moura.", "O Grande Prémio desta edição foi para 'Virgem Fandango'."], "analysis": "João Botelho é um dos realizadores portugueses com obra mais longa, conhecido por filmes como Filme do Desassossego e Os Maias. O documentário volta à memória do Estado Novo, um tema que o cinema português continua a revisitar.", "fig": "N4", "img": "fotos/coimbra-do-ar.webp", "imgCredit": "Coimbra vista do ar · Foto: pedrik, CC BY-SA 2.0, Wikimedia Commons"}]);
 let ALL_ARTICLES = [...BASE_ARTICLES];
 let activeCinemaSub = "Todos";
 let activeFestType = "Todos";
@@ -2959,19 +2962,29 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
-// autor e licença das fotografias da Wikimedia Commons (as licenças Creative Commons obrigam a indicá-los)
-const CREDITOS_WIKI = {"Bobines de Filme na Cinemateca Portuguesa..png": ["Morgaine from Antwerp, Belgium", "CC BY-SA 2.0"], "Cine-Teatro da Guarda 1.jpg": ["Alexa Pinto", "CC BY-SA 3.0"], "Cinema São Jorge.jpg": ["Miguel Teixeira", "CC BY-SA 2.0"], "Empty Cinema (51189700235).jpg": ["Eden, Janine and Jim from New York City", "CC BY 2.0"], "In89 PIER-2 Cinema tickets 20160331.jpg": ["李瑞彬", "CC BY-SA 2.0"], "Lisbon-Alfama.jpg": ["Sergio Calleja (Life is a trip) from Barcelona, Spain", "CC BY-SA 2.0"], "Premios Goya 2026 - Avelina Prat, María de Medeiros & Manolo Solo.jpg": ["Pedro J Pacheco", "CC BY-SA 4.0"], "Teatro Municipal de Vila do Conde - Portugal (38650639280).jpg": ["Vitor Oliveira from Torres Vedras, PORTUGAL", "CC BY-SA 2.0"], "Teatro São Luiz.jpg": ["Hipersyl", "CC BY-SA 4.0"], "Teatro Tivoli-Lisbon.jpg": ["Yair Haklai", "CC BY-SA 4.0"]};
-const nomeWiki = url => { const m = /Special:FilePath\/([^?]+)/.exec(url || ""); return m ? decodeURIComponent(m[1]).replace(/_/g, " ") : ""; };
+// fotografias da Wikimedia Commons guardadas no site, porque a Wikimedia limita os pedidos a quem as mostra a partir de lá:
+// [nome na Commons, autor, licença]. As licenças Creative Commons obrigam a indicar os três.
+const FOTOS_WIKI = {
+  "fotos/cine-teatro-guarda.webp": ["Cine-Teatro da Guarda 1.jpg", "Alexa Pinto", "CC BY-SA 3.0"],
+  "fotos/cinema-sao-jorge.webp": ["Cinema São Jorge.jpg", "Miguel Teixeira", "CC BY-SA 2.0"],
+  "fotos/cinema-sao-jorge-fachada.webp": ["S.Jorge2014-3.JPG", "69joehawkins", "CC BY-SA 3.0"],
+  "fotos/coimbra-do-ar.webp": ["Coimbra from above (8628397249).jpg", "pedrik", "CC BY-SA 2.0"],
+  "fotos/goya-2026.webp": ["Premios Goya 2026 - Avelina Prat, María de Medeiros & Manolo Solo.jpg", "Pedro J Pacheco", "CC BY-SA 4.0"],
+  "fotos/ponta-do-sol.webp": ["The seafront at Ponta do Sol, Madeira, Portugal.jpg", "Paul Mannix", "CC BY 2.0"],
+  "fotos/sala-vazia.webp": ["Empty Cinema (51189700235).jpg", "Eden, Janine and Jim", "CC BY 2.0"],
+  "fotos/vila-do-conde.webp": ["Teatro Municipal de Vila do Conde - Portugal (38650639280).jpg", "Vitor Oliveira", "CC BY-SA 2.0"]
+};
 function paginaWiki(url) {
-  if (nomeWiki(url)) return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(nomeWiki(url).replace(/ /g, "_"));
-  const m = /upload\.wikimedia\.org\/wikipedia\/(commons|en|pt)\/(?:thumb\/)?\w\/\w\w\/([^/?]+)/.exec(url || "");
+  if (FOTOS_WIKI[url]) return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(FOTOS_WIKI[url][0].replace(/ /g, "_"));
+  const m = /(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(commons|en|pt)\/(?:thumb\/)?\w\/\w\w\/([^/?]+)/.exec(url || "");
   return m ? `https://${m[1] === "commons" ? "commons.wikimedia" : m[1] + ".wikipedia"}.org/wiki/File:${m[2]}` : "";
 }
+// "o que mostra · Foto: autor, licença"
 function creditoFoto(img, outro = "") {
-  const c = CREDITOS_WIKI[nomeWiki(img)];
-  return c ? `${outro.startsWith("Imagem ilustrativa") ? "Imagem ilustrativa · " : ""}${c[0]} · ${c[1]}` : outro;
+  const c = FOTOS_WIKI[img];
+  return c ? `${outro.split(" · ")[0]} · Foto: ${c[1]}, ${c[2]}` : outro;
 }
-console.assert(creditoFoto(WIKI("Cinema_S%C3%A3o_Jorge.jpg")) === "Miguel Teixeira · CC BY-SA 2.0", "creditoFoto");
+console.assert(creditoFoto("fotos/cinema-sao-jorge.webp", "Cinema São Jorge, Lisboa · Wikimedia Commons") === "Cinema São Jorge, Lisboa · Foto: Miguel Teixeira, CC BY-SA 2.0", "creditoFoto");
 
 function renderMedia(a, cls = "", showCaption = false, ligarCredito = false) {
   const texto = esc(creditoFoto(a.img, a.imgCredit)), pagina = ligarCredito ? paginaWiki(a.img) : ""; // dentro de um botão não pode haver ligações
@@ -4902,7 +4915,7 @@ document.addEventListener("DOMContentLoaded", () => {
       bloco.hidden = false;
     });
   }
-  document.getElementById("creditosLista").innerHTML = Object.entries(CREDITOS_WIKI).map(([nome, [autor, licenca]]) => {
+  document.getElementById("creditosLista").innerHTML = Object.values(FOTOS_WIKI).map(([nome, autor, licenca]) => {
     const [, tipo, versao] = licenca.split(" ");
     const texto = licenca === "CC0" ? "publicdomain/zero/1.0" : `licenses/${tipo.toLowerCase()}/${versao}`;
     return `<li><a class="source-link" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(nome.replace(/ /g, "_"))}" target="_blank" rel="noopener noreferrer">${esc(nome.replace(/\.+\w+$/, ""))}</a> — ${esc(autor)}, <a class="source-link" href="https://creativecommons.org/${texto}/" target="_blank" rel="noopener noreferrer">${esc(licenca)}</a></li>`;
