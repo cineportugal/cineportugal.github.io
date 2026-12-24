@@ -19,10 +19,26 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>try { if (localStorage.getItem("cinept_theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@60..80,700..800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* letras OFL guardadas em fontes/: nada é pedido à Google */
+@font-face { font-family: 'Anybody'; font-style: normal; font-weight: 700 800; font-stretch: 60% 80%; font-display: swap; src: url(fontes/anybody-700-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Anybody'; font-style: normal; font-weight: 700 800; font-stretch: 60% 80%; font-display: swap; src: url(fontes/anybody-700-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: italic; font-weight: 400; font-display: swap; src: url(fontes/barlow-400-italico-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: italic; font-weight: 400; font-display: swap; src: url(fontes/barlow-400-italico-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url(fontes/barlow-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url(fontes/barlow-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url(fontes/barlow-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url(fontes/barlow-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url(fontes/barlow-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url(fontes/barlow-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url(fontes/barlow-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 700; font-display: swap; src: url(fontes/barlow-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fontes/ibm-plex-mono-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fontes/ibm-plex-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fontes/ibm-plex-mono-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fontes/ibm-plex-mono-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(fontes/ibm-plex-mono-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(fontes/ibm-plex-mono-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --bg: #fff;
   --surface: #f4f3f1;
@@ -32,6 +48,7 @@
   --rule: #0f0f0e;
   --rule-light: #d9d6cf;
   --accent: #7a1c1c;
+  --accent-texto: var(--accent);
   --accent-soft: rgba(122, 28, 28, 0.08);
   --img-border: #4a1212;
   --vermelho: #c22f2a;
@@ -58,6 +75,7 @@ html[data-theme="dark"] {
   --rule: #e4e2da;
   --rule-light: #2b2a27;
   --accent: #b83232;
+  --accent-texto: #d9605a;
   --accent-soft: rgba(184, 50, 50, 0.14);
   --img-border: #7a2323;
   --kw: #c9605a;
@@ -192,7 +210,7 @@ main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-ma
   text-transform: uppercase; letter-spacing: 0.06em; padding: 12px 0;
   position: relative; color: var(--ink-soft); white-space: nowrap; transition: color 0.18s ease;
 }
-.nav-btn:hover { color: var(--accent); }
+.nav-btn:hover { color: var(--accent-texto); }
 .nav-btn.is-active { color: var(--ink); font-weight: 600; }
 .nav-btn.is-active::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0;
@@ -216,7 +234,7 @@ main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-ma
 .mobile-nav-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-bottom: 14px; }
 .mobile-nav-list .nav-btn { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--rule-light); font-size: 12px; }
 .mobile-nav-list .nav-btn.is-active::after { display: none; }
-.mobile-nav-list .nav-btn.is-active { color: var(--accent); }
+.mobile-nav-list .nav-btn.is-active { color: var(--accent-texto); }
 .mobile-search-box { display: flex; border: 1px solid var(--rule); background: var(--bg); }
 .mobile-search-box input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 12px; font-family: var(--font-mono); font-size: 12px; }
 .mobile-search-box button { padding: 10px 14px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; background: var(--invert-bg); color: var(--invert-ink); }
@@ -226,19 +244,19 @@ main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-ma
 .breaking-tag {
   display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono);
   font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--accent); white-space: nowrap; flex-shrink: 0;
+  color: var(--accent-texto); white-space: nowrap; flex-shrink: 0;
 }
 .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; animation: tally 2s ease-in-out infinite; }
 @keyframes tally { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
 .breaking-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
 .breaking-expand { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule-light); padding: 4px 9px; white-space: nowrap; flex-shrink: 0; }
-.breaking-expand:hover { border-color: var(--accent); color: var(--accent); }
+.breaking-expand:hover { border-color: var(--accent); color: var(--accent-texto); }
 .breaking-drawer { display: none; border-top: 1px solid var(--rule-light); padding-block: 10px 14px; }
 .breaking-drawer.is-open { display: block; }
 .breaking-drawer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
 .breaking-row { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--rule-light); text-align: left; font-size: 14px; }
-.breaking-row time, .breaking-row small { font-family: var(--font-mono); font-size: 10px; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
-.breaking-row:hover span { color: var(--accent); }
+.breaking-row time, .breaking-row small { font-family: var(--font-mono); font-size: 10px; color: var(--accent-texto); white-space: nowrap; flex-shrink: 0; }
+.breaking-row:hover span { color: var(--accent-texto); }
 
 main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .view { display: none; }
@@ -254,10 +272,10 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   margin: 0; font-family: var(--font-display); font-size: clamp(2.6rem, 5.6vw, 4.6rem); color: var(--vermelho);
   font-weight: 800; font-stretch: 66%; text-transform: uppercase; line-height: .94;
 }
-.section-kicker { font-family: var(--font-body); font-weight: 700; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+.section-kicker { font-family: var(--font-body); font-weight: 700; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-texto); }
 .section-kicker.is-muted { color: var(--muted); }
 .section-action { font-family: var(--font-body); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
-.section-action:hover { color: var(--accent); }
+.section-action:hover { color: var(--accent-texto); }
 
 .meta-line {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
@@ -286,7 +304,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   justify-content: space-between; padding: 16px; background: var(--surface); color: var(--ink-soft);
 }
 .media-fallback strong { font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; line-height: 1.05; }
-.media-fallback span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.media-fallback span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-texto); }
 .media-caption {
   display: flex; justify-content: space-between; gap: 12px; margin-top: 6px;
   font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; color: var(--muted); line-height: 1.35;
@@ -319,7 +337,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .rail-item:hover { transform: translateX(4px); }
 .rail-item:last-child { border-bottom: 0; padding-bottom: 0; }
 .rail-item h2 { margin: 4px 0 6px; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.08; }
-.rail-item:hover h2 { color: var(--accent); }
+.rail-item:hover h2 { color: var(--accent-texto); }
 .rail-item p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.42; }
 
 .home-band { margin-top: 46px; }
@@ -329,7 +347,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .entry:hover { transform: translateY(-3px); }
 .entry .media { margin-bottom: 12px; }
 .entry h3 { margin: 4px 0 8px; font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1.08; transition: color 0.18s ease; }
-.entry .story-click:hover h3 { color: var(--accent); }
+.entry .story-click:hover h3 { color: var(--accent-texto); }
 .entry p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.45; }
 
 .stats-strip {
@@ -348,7 +366,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
   padding: 7px 12px; border-bottom: 2px solid transparent; color: var(--muted); transition: color 0.15s, border-color 0.15s;
 }
-.filter-btn:hover { color: var(--accent); }
+.filter-btn:hover { color: var(--accent-texto); }
 .filter-btn.is-active { color: #fff; background: var(--vermelho); border-bottom-color: var(--vermelho); font-weight: 600; }
 
 /* Diretório de Festivais */
@@ -375,7 +393,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink);
   border-bottom: 1px solid var(--accent); padding-bottom: 2px; align-self: flex-start; transition: color 0.15s ease;
 }
-.fest-link:hover { color: var(--accent); }
+.fest-link:hover { color: var(--accent-texto); }
 .fest-hero { background: var(--cor); color: #f7f5ee; padding: 34px 22px 24px; margin-bottom: 4px; }
 .fest-hero h1 { margin: 6px 0 0; font-family: var(--font-display); font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; line-height: 0.92; text-transform: uppercase; }
 .fest-about { font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
@@ -384,7 +402,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .fest-month { border-top: 2px solid var(--rule-light); padding-top: 6px; display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
 .fest-month.is-now { border-top-color: var(--accent); }
 .fest-month h3 { margin: 0; font-size: 13px; font-weight: 600; }
-.fest-month.is-now h3 { color: var(--accent); }
+.fest-month.is-now h3 { color: var(--accent-texto); }
 .fest-month button { text-align: left; padding: 5px 7px; background: var(--cor); color: #f7f5ee; font-size: 11.5px; line-height: 1.25; }
 .z-Norte, [data-zona="Norte"] { --z: #3a6f96; } .z-Centro, [data-zona="Centro"] { --z: #a3302c; } .z-Sul, [data-zona="Sul"] { --z: #b8720d; }
 #eventZoneFilters [data-zona]:not([data-zona="Todas"])::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; background: var(--z); }
@@ -397,7 +415,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .ev-bars i { height: 5px; background: var(--z); }
 .ev-day.is-active .ev-bars i { box-shadow: 0 0 0 1px #efeee8; }
 .ev-agenda h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; font-stretch: 70%; text-transform: uppercase; }
-.ev-all { margin: 0 0 12px; font-size: 13px; text-decoration: underline; color: var(--accent); }
+.ev-all { margin: 0 0 12px; font-size: 13px; text-decoration: underline; color: var(--accent-texto); }
 .event { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0 14px 12px; border-top: 1px solid var(--rule-light); border-left: 4px solid var(--z); margin-bottom: 8px; }
 .event-date strong { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; }
 .event-date span { font-size: 13px; color: var(--muted); }
@@ -537,7 +555,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   border-color: var(--accent);
   color: #efeee8;
 }
-.cal-day.is-active .cal-day-badge { color: rgba(239, 238, 232, 0.9); }
+.cal-day.is-active .cal-day-badge { color: #fff; }
 .cal-day.is-active .cal-dot { background: #efeee8; }
 .cal-jan-bar {
   display: flex;
@@ -554,7 +572,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-texto);
   margin-right: 4px;
 }
 .cal-jan-pill {
@@ -567,7 +585,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   color: var(--ink);
   transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
-.cal-jan-pill:hover { border-color: var(--accent); color: var(--accent); }
+.cal-jan-pill:hover { border-color: var(--accent); color: var(--accent-texto); }
 .cal-jan-pill.is-active {
   background: var(--accent);
   border-color: var(--accent);
@@ -585,7 +603,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 }
 .estreias-subhead span {
   font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--accent);
+  text-transform: uppercase; color: var(--accent-texto);
 }
 
 .posters-grid {
@@ -699,7 +717,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-texto);
   border: 1px solid var(--accent);
   padding: 2px 6px;
   margin-bottom: 4px;
@@ -723,7 +741,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   color: var(--ink);
   transition: border-color 0.15s, color 0.15s;
 }
-.poster-imdb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.poster-imdb-btn:hover { border-color: var(--accent); color: var(--accent-texto); }
 
 .release-day-list {
   display: flex;
@@ -792,11 +810,11 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .photo-credit { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 7px 5px; background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; font-size: 10px; line-height: 1.25; }
 .creator-portrait:not(:has(img)) .photo-credit { display: none; }
 .creator-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; background: var(--surface); }
-.creator-fallback span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.creator-fallback span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-texto); }
 .creator-fallback strong { font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4rem); font-weight: 700; line-height: 0.88; color: var(--ink-soft); }
 .creator-fallback em { font-style: normal; font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .creator-name { margin: 0 0 3px; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.05; }
-.creator-card:hover .creator-name { color: var(--accent); }
+.creator-card:hover .creator-name { color: var(--accent-texto); }
 .creator-role { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
 /* Ficha biográfica */
@@ -813,8 +831,8 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   padding: 6px 10px; background: var(--surface); border: 1px solid var(--rule-light); border-left: 2px solid var(--accent);
   color: var(--ink); transition: border-color 0.18s, color 0.18s, transform 0.18s;
 }
-.bio-work-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-.imdb-tag { font-size: 9px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); opacity: 0.9; }
+.bio-work-link:hover { border-color: var(--accent); color: var(--accent-texto); transform: translateY(-1px); }
+.imdb-tag { font-size: 9px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent-texto); }
 
 /* ==================== GRÁFICOS INTERATIVOS & TOOLTIP ==================== */
 .chart-tooltip {
@@ -840,7 +858,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-texto);
   margin-bottom: 3px;
 }
 .chart-tooltip-val {
@@ -867,7 +885,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .chart-block.is-hidden { display: none; }
 .chart-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; flex-wrap: wrap; }
 .chart-block h3 { margin: 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; text-transform: uppercase; }
-.chart-fig { font-family: var(--font-mono); font-size: 10px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.chart-fig { font-family: var(--font-mono); font-size: 10px; color: var(--accent-texto); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .chart-sub { margin: 0 0 12px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .chart-toggle-row { display: inline-flex; border: 1px solid var(--rule-light); margin-bottom: 12px; }
 .chart-toggle-btn {
@@ -893,7 +911,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .chart-block:not(.is-drawn) .donut-arc { stroke-dasharray: 0 389.56; }
 
 .chart-context { margin-top: 16px; padding: 14px 16px; background: var(--surface); border-left: 2px solid var(--accent); font-size: 14px; line-height: 1.56; color: var(--ink-soft); }
-.chart-context > strong:first-child { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent); }
+.chart-context > strong:first-child { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; color: var(--accent-texto); }
 .chart-context .chart-src { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
 
 .sources-box {
@@ -913,15 +931,15 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-texto);
 }
 .sources-box a { color: var(--ink); border-bottom: 1px solid var(--accent); }
-.sources-box a:hover { color: var(--accent); }
+.sources-box a:hover { color: var(--accent-texto); }
 
 /* Factos */
 .facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 34px; }
 .fact-item { border-top: 1px solid var(--rule); padding-top: 12px; }
-.fact-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.fact-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-texto); }
 .fact-item h3 { margin: 6px 0 8px; font-family: var(--font-display); font-size: 1.4rem; line-height: 1.08; }
 .fact-item p { margin: 0 0 8px; font-size: 14.5px; color: var(--ink-soft); }
 .fact-src { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
@@ -932,10 +950,10 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .article-section { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule-light); }
 .article-section.is-analysis { border-top: 0; border-left: 3px solid var(--accent); background: var(--surface); padding: 16px 18px 6px; margin-top: 24px; }
 .article-section.is-analysis small { display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
-.article-sec-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.article-sec-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-texto); margin: 0 0 10px; }
 .article-section p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.65; }
 .article-source-bar { margin-top: 24px; padding: 14px 16px; background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11px; }
-.source-link { border-bottom: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
+.source-link { border-bottom: 1px solid var(--accent); color: var(--accent-texto); font-weight: 600; }
 
 .empty-state { padding: 36px 20px; text-align: center; border-top: 1px solid var(--rule-light); border-bottom: 1px solid var(--rule-light); font-family: var(--font-mono); font-size: 12px; color: var(--muted); grid-column: 1 / -1; }
 
@@ -997,7 +1015,7 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
   gap: 12px; width: 100%; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
 }
 .modal-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--muted); }
-.modal-head-tag { color: var(--accent); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modal-head-tag { color: var(--accent-texto); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .modal-head-fig { white-space: nowrap; flex-shrink: 0; }
 .modal-head-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .modal-close {
@@ -1005,7 +1023,7 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
   text-transform: uppercase; border: 1px solid var(--rule-light); background: var(--surface);
   padding: 6px 11px; color: var(--ink); white-space: nowrap; flex-shrink: 0;
 }
-.modal-close:hover { border-color: var(--accent); color: var(--accent); }
+.modal-close:hover { border-color: var(--accent); color: var(--accent-texto); }
 .modal-body { padding: clamp(20px, 3.2vw, 34px) clamp(16px, 3vw, 30px) 28px; }
 .modal-body.loupe-active { cursor: crosshair; }
 .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 3vw, 30px); border-top: 1px solid var(--rule-light); background: var(--surface); }
@@ -1014,7 +1032,7 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); padding: 8px 12px;
   border: 1px solid var(--rule-light); background: var(--bg);
 }
-.modal-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.modal-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-texto); }
 .modal-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* Lupa Ótica Global */
@@ -1031,7 +1049,7 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
 .loupe-toggle.is-active {
   border-color: var(--accent);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-texto);
 }
 
 .loupe-lens {
@@ -1166,11 +1184,20 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
 
 .kw { color: var(--kw); font-weight: inherit; }
 .wheel { flex: 1; min-width: 0; height: 46px; overflow: hidden; }
-.wheel-track button { display: block; width: 100%; height: 26px; line-height: 26px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 400; opacity: .45; filter: blur(.7px); transform: scale(.88); transform-origin: left center; }
+.wheel-track button { display: block; width: 100%; height: 26px; line-height: 26px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 400; opacity: .6; filter: blur(.7px); transform: scale(.88); transform-origin: left center; }
+.wheel-track button:focus-visible { opacity: 1; filter: none; }
 .wheel-track button:first-child { font-weight: 700; opacity: 1; filter: none; transform: none; }
 @media (max-width: 720px) { .wheel { order: 3; flex-basis: 100%; } }
 .showtime-chip { text-decoration: none; color: inherit; } a.showtime-chip:hover { border-color: #8b1a1a; }
 .poster-art, .poster-meta-title, .release-day-title { cursor: pointer; }
+.titulo-btn { all: unset; cursor: pointer; }
+.chart-interactive:focus-visible { outline: 2px solid var(--accent-texto); outline-offset: 2px; }
+.saltar { position: fixed; left: 8px; top: 8px; z-index: 2000; padding: 10px 14px; background: var(--bg); color: var(--ink); border: 2px solid var(--accent); transform: translateY(-200%); }
+.saltar:focus { transform: none; }
+main:focus { outline: none; }
+.sobre ul { padding-left: 1.2em; }
+.sobre li { margin: 6px 0; }
+.sobre li a { overflow-wrap: anywhere; }
 #filmBox { max-width: min(520px, 92vw); border: 1px solid var(--rule-light); background: var(--surface); color: var(--ink); padding: 22px; }
 #filmBox::backdrop { background: rgba(0,0,0,.65); } #filmBox img { max-width: 100%; max-height: 45vh; display: block; margin: 0 auto 14px; }
 #filmBox a, #filmBox button { display: inline-block; margin: 8px 8px 0 0; }
@@ -1258,6 +1285,7 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
 <div class="chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
 
 <div id="pageShell">
+  <button type="button" class="saltar" id="saltar">Saltar para o conteúdo</button>
   <header class="masthead">
     <div class="wrap">
       <div class="masthead-top">
@@ -1548,12 +1576,57 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
         <h2 class="article-sec-label">De onde vêm as notícias</h2>
         <p class="fest-about">Todos os dias o site recolhe notícias publicadas por RTP, C7nema, Cinema Sétima Arte, Magazine.HD, Séries da TV e Observador. Mostramos o título, um excerto curto, a fotografia e o nome da fonte, com ligação ao artigo original. Os textos e as fotografias pertencem aos seus autores.</p>
         <h2 class="article-sec-label">Contexto e análise</h2>
-        <p class="fest-about">Nas notícias recolhidas automaticamente, o texto "Contexto &amp; Análise" é escrito com inteligência artificial, a partir de pesquisa. Pode conter erros: confirme sempre nas fontes.</p>
-        <div id="contacto" hidden>
+        <p class="fest-about">Os textos "Contexto &amp; Análise" são escritos com inteligência artificial. Pode conter erros: confirme sempre nas fontes.</p>
+        <div id="contacto" data-contacto hidden>
           <h2 class="article-sec-label">Contacto, correções e pedidos de remoção</h2>
-          <p class="fest-about">Para sugestões ou erros, ou se é autor(a) de um texto ou de uma fotografia e quer que o retiremos, escreva para <a class="source-link"></a>.</p>
+          <p class="fest-about">Para sugestões ou erros, ou se é autor(a) de um texto ou de uma fotografia e quer que o retiremos, escreva para <a class="source-link contacto-mail"></a>.</p>
         </div>
-        <p class="event-note" id="creditoTmdb" hidden><img loading="lazy" src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg" alt="The Movie Database (TMDB)" width="140" height="10" loading="lazy" style="display:block;margin-bottom:6px">Datas, cartazes e disponibilidade dos filmes: TMDB e JustWatch. Este site usa a API do TMDB, mas não é aprovado nem certificado pelo TMDB.</p>
+        <p class="event-note" id="creditoTmdb" hidden><img loading="lazy" src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg" alt="The Movie Database (TMDB)" width="140" height="10" style="display:block;margin-bottom:6px">Datas, cartazes e disponibilidade dos filmes: TMDB e JustWatch. Este site usa a API do TMDB, mas não é aprovado nem certificado pelo TMDB.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-privacidade">
+      <div class="section-head">
+        <div class="section-head-left">
+          <div class="section-kicker">Em linguagem simples</div>
+          <h1>Privacidade e termos</h1>
+        </div>
+      </div>
+      <div class="sobre">
+        <p class="fest-about">Atualizado a 24 de dezembro de 2026. O CinePortugal não tem contas, publicidade, estatísticas de visitas nem cookies próprios. Não pedimos nomes, emails ou outros dados.</p>
+        <h2 class="article-sec-label">O que fica no seu aparelho</h2>
+        <p class="fest-about">Se mudar entre o tema claro e o escuro, essa escolha fica guardada no seu navegador, para o site abrir como a deixou. Não é enviada a ninguém.</p>
+        <p><button type="button" class="poster-imdb-btn" id="apagarDados">Apagar a escolha guardada</button> <span id="apagarEstado" role="status"></span></p>
+        <h2 class="article-sec-label">Cookies</h2>
+        <p class="fest-about">O CinePortugal não usa cookies próprios nem ferramentas de publicidade ou de estatística. A escolha do tema só é guardada quando a faz. Por isso não há aviso de cookies para aceitar.</p>
+        <h2 class="article-sec-label">Pesquisa</h2>
+        <p class="fest-about">A pesquisa é feita no seu aparelho: o que escreve não é enviado nem guardado.</p>
+        <h2 class="article-sec-label">Serviços externos</h2>
+        <p class="fest-about">Para mostrar as páginas, o seu navegador contacta outros serviços, que recebem o seu endereço IP e dados técnicos do navegador:</p>
+        <ul class="fest-about">
+          <li><strong>GitHub Pages</strong>, onde o site está alojado, que regista o endereço IP dos visitantes por razões de segurança (<a class="source-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">política de privacidade</a>).</li>
+          <li>Os <strong>sites das notícias</strong> (como RTP, C7nema, Observador, Magazine.HD ou Cinema Sétima Arte), de onde são carregadas algumas fotografias.</li>
+          <li><strong>Wikimedia Commons e Wikipédia</strong>, de onde vêm outras fotografias (<a class="source-link" href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener noreferrer">política de privacidade</a>).</li>
+        </ul>
+        <p class="fest-about">Recorremos a estes serviços para o site funcionar em segurança (interesse legítimo). Cada um trata os dados segundo as suas regras, e alguns podem estar fora da União Europeia. Quando carrega numa ligação (fonte de uma notícia, IMDb, YouTube, mapas, calendário ou bilhetes), sai do CinePortugal e passam a valer as regras desse site.</p>
+        <h2 class="article-sec-label">Os seus direitos</h2>
+        <p class="fest-about">Pode pedir o acesso, a correção ou o apagamento de dados que lhe digam respeito e opor-se ao seu tratamento. Pode também apresentar queixa à <a class="source-link" href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">Comissão Nacional de Proteção de Dados (CNPD)</a>.</p>
+        <h2 class="article-sec-label">Termos de utilização</h2>
+        <ul class="fest-about">
+          <li>O CinePortugal é um projeto gratuito que reúne informação sobre cinema e audiovisual português.</li>
+          <li>Os títulos, excertos e fotografias de terceiros pertencem aos seus autores. Cada notícia indica a fonte e liga ao original.</li>
+          <li>Os textos "Contexto &amp; Análise" são escritos com inteligência artificial e podem conter erros.</li>
+          <li>Datas, horários, preços e programação podem mudar: confirme junto das salas e dos organizadores.</li>
+          <li>Não controlamos os sites para onde as ligações apontam.</li>
+          <li>Aplica-se a lei portuguesa.</li>
+        </ul>
+        <div data-contacto hidden>
+          <h2 class="article-sec-label">Contacto</h2>
+          <p class="fest-about">Para exercer os seus direitos, apontar um erro ou pedir a remoção de um texto ou de uma fotografia de que é titular, escreva para <a class="source-link contacto-mail"></a>.</p>
+        </div>
+        <h2 class="article-sec-label">Créditos das fotografias</h2>
+        <p class="fest-about">As fotografias da Wikimedia Commons são usadas ao abrigo das licenças indicadas e podem aparecer recortadas ou com efeitos visuais. As restantes pertencem aos autores indicados no artigo ou no perfil.</p>
+        <ul class="fest-about" id="creditosLista"></ul>
       </div>
     </section>
 
@@ -1615,7 +1688,7 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
         <div class="footer-brand">CinePortugal</div>
         <div>Arquivo digital independente dedicado ao cinema português, séries, televisão, estreias e festivais.</div>
       </div>
-      <div class="footer-meta">Notícias com ligação à fonte original · Fotografias: Wikimedia Commons e fontes creditadas · <button type="button" class="source-link" data-view="sobre">Sobre e contacto</button></div>
+      <div class="footer-meta">Notícias com ligação à fonte original · Fotografias: Wikimedia Commons e fontes creditadas · <button type="button" class="source-link" data-view="sobre">Sobre e contacto</button> · <button type="button" class="source-link" data-view="privacidade">Privacidade e termos</button></div>
     </div>
   </footer>
 </div>
@@ -1650,7 +1723,7 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
 </div>
 
 <!-- Lupa Ótica Global -->
-<div class="loupe-lens" id="loupeLens" aria-hidden="true">
+<div class="loupe-lens" id="loupeLens" aria-hidden="true" inert>
   <div class="loupe-clone-stage" id="loupeCloneStage"></div>
   <div class="loupe-cross"></div>
   <span class="loupe-zoom-tag">1.65×</span>
@@ -2394,7 +2467,7 @@ function renderOndeVer(titulos = []) {
     <div class="posters-grid">${titulos.map(t => `
       <article class="poster-card reveal">
         <div class="poster-art${https(t.poster) ? " has-real-poster" : ""}">
-          ${https(t.poster) ? `<img class="poster-real-img" src="${esc(t.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+          ${https(t.poster) ? `<img class="poster-real-img" src="${esc(t.poster)}" alt="Cartaz de ${esc(t.titulo)}" loading="lazy" referrerpolicy="no-referrer">` : ""}
           <div class="poster-top"><span class="poster-venue-badge">${esc(t.tipo)}${t.ano ? " · " + esc(t.ano) : ""}</span></div>
           <div class="poster-bottom"><h3 class="poster-title">${esc(t.titulo)}</h3></div>
         </div>
@@ -2478,7 +2551,8 @@ const VIEW_TITLES = {
   realizadores: "Realizadores & Técnicos — CinePortugal",
   noticias: "Pesquisa — CinePortugal",
   publico: "Público & Factos — CinePortugal",
-  sobre: "Sobre e contacto — CinePortugal"
+  sobre: "Sobre e contacto — CinePortugal",
+  privacidade: "Privacidade e termos — CinePortugal"
 };
 
 // email público do site: aparece em "Sobre e contacto" quando preenchido
@@ -2492,9 +2566,24 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderMedia(a, cls = "", showCaption = false) {
+// autor e licença das fotografias da Wikimedia Commons (as licenças Creative Commons obrigam a indicá-los)
+const CREDITOS_WIKI = {"António Ferreira (director).jpg": ["Antonio Ferreira", "CC BY-SA 3.0"], "Bobines de Filme na Cinemateca Portuguesa..png": ["Morgaine from Antwerp, Belgium", "CC BY-SA 2.0"], "Cine-Teatro da Guarda 1.jpg": ["Alexa Pinto", "CC BY-SA 3.0"], "Cinema São Jorge.jpg": ["Miguel Teixeira", "CC BY-SA 2.0"], "Cinemateca Portuguesa MRD 02.jpg": ["Mike Dickison", "CC BY 4.0"], "Coimbra from above (8628397249).jpg": ["pedrik", "CC BY-SA 2.0"], "Culturgest, Lisboa 01.jpg": ["GualdimG", "CC BY-SA 4.0"], "Empty Cinema (51189700235).jpg": ["Eden, Janine and Jim from New York City", "CC BY 2.0"], "In89 PIER-2 Cinema tickets 20160331.jpg": ["李瑞彬", "CC BY-SA 2.0"], "Joao Pedro Rodrigues.jpg": ["Festival Ambulante", "CC BY-SA 2.0"], "José Condessa - Entrevista em Março de 2020 (02).jpg": ["Portal ArteBlitz - YouTube", "CC BY 3.0"], "Leonor Teles; Berlinale 2023.jpg": ["Elena Ternovaja", "CC BY-SA 3.0"], "Lisbon-Alfama.jpg": ["Sergio Calleja (Life is a trip) from Barcelona, Spain", "CC BY-SA 2.0"], "Manoel de Oliveira 01 (cropped).jpg": ["Gorupdebesanez", "CC BY-SA 3.0"], "Miguel Gomes at 2024 Cannes Film Festival (cropped).jpg": ["Kevin Payravi", "CC BY-SA 4.0"], "Pedro Costa (2020).jpg": ["Joost Pauwels", "CC0"], "Premios Goya 2026 - Avelina Prat, María de Medeiros & Manolo Solo.jpg": ["Pedro J Pacheco", "CC BY-SA 4.0"], "Rotterdam de doelen.jpg": ["F.Eveleens", "CC BY 3.0"], "Rui Poças (cropped).jpg": ["Milton Martínez / secretaría de Cultura CDMX", "CC BY 2.0"], "S.Jorge2014-3.JPG": ["69joehawkins", "CC BY-SA 3.0"], "Teatro Municipal de Vila do Conde - Portugal (38650639280).jpg": ["Vitor Oliveira from Torres Vedras, PORTUGAL", "CC BY-SA 2.0"], "Teatro São Luiz.jpg": ["Hipersyl", "CC BY-SA 4.0"], "Teatro Tivoli-Lisbon.jpg": ["Yair Haklai", "CC BY-SA 4.0"], "The seafront at Ponta do Sol, Madeira, Portugal.jpg": ["Paul Mannix", "CC BY 2.0"]};
+const nomeWiki = url => { const m = /Special:FilePath\/([^?]+)/.exec(url || ""); return m ? decodeURIComponent(m[1]).replace(/_/g, " ") : ""; };
+function paginaWiki(url) {
+  if (nomeWiki(url)) return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(nomeWiki(url).replace(/ /g, "_"));
+  const m = /upload\.wikimedia\.org\/wikipedia\/(commons|en|pt)\/(?:thumb\/)?\w\/\w\w\/([^/?]+)/.exec(url || "");
+  return m ? `https://${m[1] === "commons" ? "commons.wikimedia" : m[1] + ".wikipedia"}.org/wiki/File:${m[2]}` : "";
+}
+function creditoFoto(img, outro = "") {
+  const c = CREDITOS_WIKI[nomeWiki(img)];
+  return c ? `${outro.startsWith("Imagem ilustrativa") ? "Imagem ilustrativa · " : ""}${c[0]} · ${c[1]}` : outro;
+}
+console.assert(creditoFoto(WIKI("Cinema_S%C3%A3o_Jorge.jpg")) === "Miguel Teixeira · CC BY-SA 2.0", "creditoFoto");
+
+function renderMedia(a, cls = "", showCaption = false, ligarCredito = false) {
+  const texto = esc(creditoFoto(a.img, a.imgCredit)), pagina = ligarCredito ? paginaWiki(a.img) : ""; // dentro de um botão não pode haver ligações
   const cap = showCaption
-    ? `<figcaption class="media-caption"><span>${esc(a.imgCredit)}</span>${a.fig ? `<span style="white-space:nowrap">FIG. ${esc(a.fig)}</span>` : ""}</figcaption>`
+    ? `<figcaption class="media-caption"><span>${pagina ? `<a class="source-link" href="${esc(pagina)}" target="_blank" rel="noopener noreferrer">${texto} ↗</a>` : texto}</span>${a.fig ? `<span style="white-space:nowrap">FIG. ${esc(a.fig)}</span>` : ""}</figcaption>`
     : "";
   return `
     <figure class="media">
@@ -2506,12 +2595,13 @@ function renderMedia(a, cls = "", showCaption = false) {
   `;
 }
 
-function renderCreatorPortrait(c) {
+function renderCreatorPortrait(c, ligarCredito = false) {
+  const credito = creditoFoto(c.img, c.imgCredit || ""), pagina = ligarCredito ? paginaWiki(c.img) : "";
   const queries = esc((c.wikiQueries || []).join("|"));
   if (!c.img) {
-    return `<div class="creator-portrait" data-id="${esc(c.id)}" data-fig="${esc(c.fig)}" data-initials="${esc(c.initials)}" data-group="${esc(c.group)}" data-wiki-queries="${queries}"><div class="creator-fallback"><span>FIG. ${esc(c.fig)}</span><strong>${esc(c.initials)}</strong><em>${esc(c.group)}</em></div></div>`;
+    return `<div class="creator-portrait" data-id="${esc(c.id)}" data-fig="${esc(c.fig)}" data-initials="${esc(c.initials)}" data-group="${esc(c.group)}" data-name="${esc(c.name)}" data-wiki-queries="${queries}"><div class="creator-fallback"><span>FIG. ${esc(c.fig)}</span><strong>${esc(c.initials)}</strong><em>${esc(c.group)}</em></div></div>`;
   }
-  return `<div class="creator-portrait" data-id="${esc(c.id)}" data-fig="${esc(c.fig)}" data-initials="${esc(c.initials)}" data-group="${esc(c.group)}" data-wiki-queries="${queries}"><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"${c.imgPos ? ` style="object-position:${esc(c.imgPos)}"` : ""}>${c.imgCredit ? `<span class="photo-credit">Foto: ${esc(c.imgCredit)}</span>` : ""}</div>`;
+  return `<div class="creator-portrait" data-id="${esc(c.id)}" data-fig="${esc(c.fig)}" data-initials="${esc(c.initials)}" data-group="${esc(c.group)}" data-wiki-queries="${queries}"><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer"${c.imgPos ? ` style="object-position:${esc(c.imgPos)}"` : ""}>${credito ? `<${pagina ? `a href="${esc(pagina)}" target="_blank" rel="noopener noreferrer"` : "span"} class="photo-credit">Foto: ${esc(credito)}</${pagina ? "a" : "span"}>` : ""}</div>`;
 }
 
 function renderEntry(a) {
@@ -2825,7 +2915,7 @@ async function hydrateRealPosters() {
       const img = document.createElement("img");
       img.className = "poster-real-img";
       img.src = imgUrl;
-      img.alt = frame.querySelector(".poster-title")?.textContent || "Cartaz do filme";
+      img.alt = "Cartaz de " + (frame.querySelector(".poster-title")?.textContent || "filme");
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
       img.addEventListener("load", () => frame.classList.add("has-real-poster"), { once: true });
@@ -2861,7 +2951,7 @@ async function hydrateCreatorPortraits(zona = "#view-realizadores.is-active") {
     if (imgUrl && !frame.querySelector("img")) {
       const img = document.createElement("img");
       img.src = imgUrl;
-      img.alt = frame.dataset.initials || "Retrato";
+      img.alt = frame.dataset.name || "Retrato";
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
       img.addEventListener("load", () => {
@@ -2870,6 +2960,14 @@ async function hydrateCreatorPortraits(zona = "#view-realizadores.is-active") {
       }, { once: true });
       img.addEventListener("error", () => img.remove(), { once: true });
       frame.prepend(img);
+      const pagina = paginaWiki(imgUrl);
+      if (pagina) {
+        const c = document.createElement(frame.closest("button") ? "span" : "a");
+        c.className = "photo-credit";
+        c.textContent = "Foto: Wikimedia";
+        if (c.tagName === "A") Object.assign(c, { href: pagina, target: "_blank", rel: "noopener noreferrer" });
+        frame.append(c);
+      }
     }
   }));
 }
@@ -2902,7 +3000,7 @@ function renderPosterCard(p, fallbackYear = "2026") {
         </div>
       </div>
       <div class="poster-meta">
-        <h4 class="poster-meta-title">${esc(p.title)}</h4>
+        <h4 class="poster-meta-title"><button type="button" class="titulo-btn">${esc(p.title)}</button></h4>
         ${metaLine ? `<div class="poster-meta-info">${esc(metaLine)}</div>` : ""}
         <a class="poster-imdb-btn" href="${esc(IMDB_URL(p.originalTitle || p.title, year))}" target="_blank" rel="noopener noreferrer">
           <span>Ver no IMDb</span> <span class="imdb-tag">↗</span>
@@ -3003,7 +3101,7 @@ function renderEstreias() {
             <li class="release-day-item">
               <div class="release-day-left">
                 <span class="venue-chip">${esc(f.venue)}</span>
-                <span class="release-day-title">${esc(f.title)}</span>
+                <span class="release-day-title"><button type="button" class="titulo-btn">${esc(f.title)}</button></span>
                 ${metaLine ? `<span class="release-day-meta">${esc(metaLine)}</span>` : ""}
                 ${showtimesHtml}
               </div>
@@ -3095,7 +3193,7 @@ function getG04Svg() {
       </g>
       <rect class="chart-anim-bar-v chart-interactive" x="92" y="${ficY}" width="78" height="${ficH}" fill="var(--accent)"
         data-tt-title="Longas de Ficção (2024)" data-tt-val="${ficVal}" data-tt-desc="62,2% do total de 2.523 longas europeias em 36 mercados." data-tt-src="EAO Key Trends 2026"/>
-      <text x="131" y="${ficY - 10}" text-anchor="middle" class="num" font-size="22" font-weight="800" fill="var(--accent)">${ficVal}</text>
+      <text x="131" y="${ficY - 10}" text-anchor="middle" class="num" font-size="22" font-weight="800" fill="var(--accent-texto)">${ficVal}</text>
       <text x="131" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">Ficção</text>
       <text x="131" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">(36 mercados)</text>
 
@@ -3125,7 +3223,7 @@ function renderPublico() {
             <line x1="42" y1="75" x2="405" y2="75" stroke="var(--rule-light)" stroke-dasharray="3 3"/>
             <text x="34" y="79" text-anchor="end">6€</text>
             <line x1="42" y1="97.5" x2="405" y2="97.5" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="1.2"/>
-            <text x="403" y="92" text-anchor="end" fill="var(--accent)" font-size="9.5" font-weight="600">REF. 5,00€</text>
+            <text x="403" y="92" text-anchor="end" fill="var(--accent-texto)" font-size="9.5" font-weight="600">REF. 5,00€</text>
             <line x1="42" y1="120" x2="405" y2="120" stroke="var(--rule-light)" stroke-dasharray="3 3"/>
             <text x="34" y="124" text-anchor="end">4€</text>
             <line x1="42" y1="165" x2="405" y2="165" stroke="var(--rule-light)" stroke-dasharray="3 3"/>
@@ -3135,7 +3233,7 @@ function renderPublico() {
           </g>
           <rect class="chart-anim-bar-v chart-interactive" x="62" y="71" width="68" height="139" fill="var(--accent)"
             data-tt-title="Média real do bilhete" data-tt-val="6,18€" data-tt-desc="+1,18€ acima do valor considerado justo pelos espectadores." data-tt-src="ICA (2025)"/>
-          <text x="96" y="61" text-anchor="middle" class="num" font-size="22" font-weight="800" fill="var(--accent)">6,18€</text>
+          <text x="96" y="61" text-anchor="middle" class="num" font-size="22" font-weight="800" fill="var(--accent-texto)">6,18€</text>
           <text x="96" y="228" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink)">Média real ICA</text>
           <text x="96" y="242" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">(2025)</text>
 
@@ -3182,7 +3280,7 @@ function renderPublico() {
 
           <rect class="chart-anim-bar-v chart-interactive" x="188" y="53.4" width="66" height="121.6" fill="var(--accent)"
             data-tt-title="Outubro 2026" data-tt-val="+60,8%" data-tt-desc="Mais de 929 mil espectadores em salas portuguesas." data-tt-src="Cinemax RTP / ICA"/>
-          <text x="221" y="45" text-anchor="middle" class="num" font-size="20" font-weight="800" fill="var(--accent)">+60,8%</text>
+          <text x="221" y="45" text-anchor="middle" class="num" font-size="20" font-weight="800" fill="var(--accent-texto)">+60,8%</text>
           <text x="221" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink)">Out 2026</text>
 
           <rect class="chart-anim-bar-v chart-interactive" x="300" y="142" width="66" height="33" fill="var(--ink)"
@@ -3242,12 +3340,12 @@ function renderPublico() {
               <text x="140" y="46" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">Medeia Filmes</text>
               <rect class="chart-anim-bar-h chart-interactive" x="225" y="34" width="157.5" height="16" fill="var(--accent)"
                 data-tt-title="Medeia Filmes (2025)" data-tt-val="+31,5%" data-tt-desc="Crescimento em contraciclo face ao mercado geral." data-tt-src="ECO / ICA (12 jan 2026)"/>
-              <text x="390" y="47" class="num" font-size="16" font-weight="800" fill="var(--accent)">+31,5%</text>
+              <text x="390" y="47" class="num" font-size="16" font-weight="800" fill="var(--accent-texto)">+31,5%</text>
 
               <text x="140" y="84" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">Nitrato Filmes</text>
               <rect class="chart-anim-bar-h chart-interactive" x="225" y="72" width="111.5" height="16" fill="var(--accent)"
                 data-tt-title="Nitrato Filmes (2025)" data-tt-val="+22,3%" data-tt-desc="Forte desempenho independente num ano de queda global." data-tt-src="ECO / ICA (12 jan 2026)"/>
-              <text x="344" y="85" class="num" font-size="16" font-weight="800" fill="var(--accent)">+22,3%</text>
+              <text x="344" y="85" class="num" font-size="16" font-weight="800" fill="var(--accent-texto)">+22,3%</text>
 
               <text x="140" y="122" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">Mercado total</text>
               <rect class="chart-anim-bar-h left chart-interactive" x="184" y="110" width="41" height="16" fill="var(--muted)"
@@ -3296,7 +3394,7 @@ function renderPublico() {
             <circle class="donut-arc chart-interactive" r="62" cx="0" cy="0" fill="none" stroke="var(--ink)" stroke-width="26" stroke-dasharray="155.82 389.56" stroke-dashoffset="-233.73"
               data-tt-title="Mercados Internacionais" data-tt-val="40%" data-tt-desc="Entradas obtidas fora do país de origem da produção." data-tt-src="EAO (15 dez 2026)"/>
           </g>
-          <text x="140" y="96" text-anchor="middle" class="num" font-size="28" font-weight="800" fill="var(--accent)">60%</text>
+          <text x="140" y="96" text-anchor="middle" class="num" font-size="28" font-weight="800" fill="var(--accent-texto)">60%</text>
           <text x="140" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">NO PAÍS</text>
         </svg>
       </div>
@@ -3329,7 +3427,7 @@ function renderPublico() {
           </g>
           <rect class="chart-anim-bar-v chart-interactive" x="130" y="51" width="90" height="119" fill="var(--accent)"
             data-tt-title="Crescimento Anual (2022)" data-tt-val="+17%" data-tt-desc="Pico de expansão após o boom das plataformas e retoma pós-pandemia." data-tt-src="EAO (3 dez 2026)"/>
-          <text x="175" y="42" text-anchor="middle" class="num" font-size="24" font-weight="800" fill="var(--accent)">+17%</text>
+          <text x="175" y="42" text-anchor="middle" class="num" font-size="24" font-weight="800" fill="var(--accent-texto)">+17%</text>
           <text x="175" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">2022</text>
 
           <rect class="chart-anim-bar-v chart-interactive" x="340" y="142" width="90" height="28" fill="var(--ink)"
@@ -3337,7 +3435,7 @@ function renderPublico() {
           <text x="385" y="132" text-anchor="middle" class="num" font-size="24" font-weight="800" fill="var(--ink)">+4%</text>
           <text x="385" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">2025</text>
 
-          <text x="485" y="96" class="num" font-size="24" font-weight="800" fill="var(--accent)">24,7 mil M€</text>
+          <text x="485" y="96" class="num" font-size="24" font-weight="800" fill="var(--accent-texto)">24,7 mil M€</text>
           <text x="485" y="114" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">TOTAL EM 2025</text>
           <text x="485" y="128" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">(+80% NA DÉCADA)</text>
         </svg>
@@ -3363,7 +3461,7 @@ function renderPublico() {
             <circle class="donut-arc chart-interactive" r="62" cx="0" cy="0" fill="none" stroke="var(--ink)" stroke-width="26" stroke-dasharray="85.70 389.56" stroke-dashoffset="-303.85"
               data-tt-title="Filmes em SVOD" data-tt-val="22%" data-tt-desc="As longas-metragens representam pouco mais de um quinto do tempo total." data-tt-src="EAO (2025)"/>
           </g>
-          <text x="140" y="96" text-anchor="middle" class="num" font-size="28" font-weight="800" fill="var(--accent)">78%</text>
+          <text x="140" y="96" text-anchor="middle" class="num" font-size="28" font-weight="800" fill="var(--accent-texto)">78%</text>
           <text x="140" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">SÉRIES</text>
         </svg>
       </div>
@@ -3396,7 +3494,7 @@ function renderPublico() {
           </g>
           <rect class="chart-anim-bar-v chart-interactive" x="72" y="122" width="66" height="48" fill="var(--accent)"
             data-tt-title="Filmes da UE" data-tt-val="24%" data-tt-desc="Somados aos 8% europeus não-UE, totalizam 32% dos catálogos VOD." data-tt-src="EAO"/>
-          <text x="105" y="112" text-anchor="middle" class="num" font-size="22" font-weight="800" fill="var(--accent)">24%</text>
+          <text x="105" y="112" text-anchor="middle" class="num" font-size="22" font-weight="800" fill="var(--accent-texto)">24%</text>
           <text x="105" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink)">UE</text>
 
           <rect class="chart-anim-bar-v chart-interactive" x="186" y="154" width="66" height="16" fill="var(--muted)"
@@ -3460,6 +3558,21 @@ function showTooltip(el, clientX, clientY) {
   tooltip.style.left = `${x}px`;
   tooltip.style.top = `${y}px`;
 }
+// gráficos: cada barra ou fatia recebe o foco do teclado e diz o seu valor
+function prepararGraficos() {
+  document.querySelectorAll("#view-publico .chart-interactive").forEach(el => {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", [el.dataset.ttTitle, el.dataset.ttVal, el.dataset.ttDesc].filter(Boolean).join(". "));
+    el.closest("svg")?.setAttribute("role", "group");
+  });
+}
+new MutationObserver(prepararGraficos).observe(document.getElementById("publicoCharts"), { childList: true, subtree: true }); // há gráficos desenhados depois
+document.addEventListener("focusin", e => {
+  const alvo = e.target.closest?.(".chart-interactive");
+  if (alvo) requestAnimationFrame(() => { const r = alvo.getBoundingClientRect(); showTooltip(alvo, r.x + r.width / 2, r.y); });
+});
+document.addEventListener("focusout", e => { if (e.target.closest?.(".chart-interactive")) hideTooltip(); });
 function hideTooltip() {
   tooltip.classList.remove("is-visible");
   tooltip.setAttribute("aria-hidden", "true");
@@ -3656,15 +3769,15 @@ function openModal(type, id) {
       </div>
       <h1 class="article-title">${esc(a.title)}</h1>
       ${a.auto ? "" : `<p class="article-deck">${esc(a.excerpt)}</p>`}
-      ${renderMedia(a, "ratio-wide", true)}
+      ${renderMedia(a, "ratio-wide", true, true)}
       ${pointsHtml ? `<div class="article-section">
         <h2 class="article-sec-label">Na fonte original</h2>
         ${pointsHtml}
       </div>` : ""}
       ${a.analysis ? `<div class="article-section is-analysis">
         <h2 class="article-sec-label">Contexto &amp; Análise</h2>
+        <p><small>Texto escrito com inteligência artificial${a.auto ? ", a partir de pesquisa na web" : ""}. Pode conter erros: confirme nas fontes.</small></p>
         <p>${esc(a.analysis)}</p>
-        ${a.auto ? "<small>Contexto gerado por IA a partir de pesquisa na web. Pode conter erros.</small>" : ""}
       </div>` : ""}
       <div class="article-source-bar">
         <span>Fonte: <strong>${esc(a.source)}</strong></span>
@@ -3683,7 +3796,7 @@ function openModal(type, id) {
     fig.textContent = `FIG. ${c.fig || "PT"}`;
     body.innerHTML = `
       <div class="bio-header">
-        ${renderCreatorPortrait(c)}
+        ${renderCreatorPortrait(c, true)}
         <div class="bio-meta">
           <div class="meta-line"><span class="meta-cat">${esc(c.role)}</span></div>
           <h1>${esc(c.name)}</h1>
@@ -4114,6 +4227,7 @@ window.addEventListener("resize", () => {
 
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
+    hideTooltip();
     hideLoupe();
     if (activeModalType) closeModal();
   }
@@ -4218,11 +4332,28 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSalas();
   renderOndeVer();
   if (CONTACTO_EMAIL) {
-    const a = document.querySelector("#contacto a");
-    a.textContent = CONTACTO_EMAIL;
-    a.href = "mailto:" + CONTACTO_EMAIL;
-    document.getElementById("contacto").hidden = false;
+    document.querySelectorAll("[data-contacto]").forEach(bloco => {
+      const a = bloco.querySelector(".contacto-mail");
+      a.textContent = CONTACTO_EMAIL;
+      a.href = "mailto:" + CONTACTO_EMAIL;
+      bloco.hidden = false;
+    });
   }
+  document.getElementById("creditosLista").innerHTML = Object.entries(CREDITOS_WIKI).map(([nome, [autor, licenca]]) => {
+    const [, tipo, versao] = licenca.split(" ");
+    const texto = licenca === "CC0" ? "publicdomain/zero/1.0" : `licenses/${tipo.toLowerCase()}/${versao}`;
+    return `<li><a class="source-link" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(nome.replace(/ /g, "_"))}" target="_blank" rel="noopener noreferrer">${esc(nome.replace(/\.+\w+$/, ""))}</a> — ${esc(autor)}, <a class="source-link" href="https://creativecommons.org/${texto}/" target="_blank" rel="noopener noreferrer">${esc(licenca)}</a></li>`;
+  }).join("");
+  document.getElementById("apagarDados").addEventListener("click", () => {
+    try { localStorage.removeItem("cinept_theme"); } catch (e) {}
+    document.getElementById("apagarEstado").textContent = "Feito: não há nada guardado neste navegador.";
+  });
+  document.getElementById("saltar").addEventListener("click", () => {
+    const m = document.querySelector("main");
+    m.tabIndex = -1;
+    m.focus();
+    m.scrollIntoView();
+  });
   syncLoupeUI();
   initScrollDynamics();
   initRevelarFotos();
@@ -4252,7 +4383,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.hidden || wheel.matches(":hover, :focus-within")) return;
     const track = wheel.firstChild, [first, next] = track.children;
     first.animate([{ opacity: 1 }, { opacity: 0, filter: "blur(2px)", transform: "scale(.88)" }], opt);
-    next.animate([{ opacity: .45, filter: "blur(.7px)", transform: "scale(.88)", fontWeight: 400 }, { opacity: 1, filter: "blur(0px)", transform: "scale(1)", fontWeight: 700 }], opt);
+    next.animate([{ opacity: .6, filter: "blur(.7px)", transform: "scale(.88)", fontWeight: 400 }, { opacity: 1, filter: "blur(0px)", transform: "scale(1)", fontWeight: 700 }], opt);
     track.animate([{ transform: "translateY(0)" }, { transform: "translateY(-26px)" }], opt).onfinish = () => { n = (n + 1) % list.length; show(); };
   }, 6000);
 
@@ -4398,7 +4529,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = card.querySelector(".poster-meta-title, .release-day-title").textContent.trim();
     const img = card.querySelector("img");
     const q = encodeURIComponent(title);
-    box.innerHTML = `${img ? `<img src="${esc(img.src)}" alt="">` : ""}<h3>${esc(title)}</h3><p>${esc(SYN[title] || card.dataset.sinopse || "Sinopse ainda não disponível.")}</p>
+    box.innerHTML = `${img ? `<img src="${esc(img.src)}" alt="Cartaz de ${esc(title)}">` : ""}<h3>${esc(title)}</h3><p>${esc(SYN[title] || card.dataset.sinopse || "Sinopse ainda não disponível.")}</p>
       <a class="poster-imdb-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}+trailer">Trailer ↗</a>
       <a class="poster-imdb-btn" target="_blank" rel="noopener" href="https://www.imdb.com/find/?q=${q}">Fotos no IMDb ↗</a>
       <button type="button" class="poster-imdb-btn" data-f="partilhar">Partilhar</button>
