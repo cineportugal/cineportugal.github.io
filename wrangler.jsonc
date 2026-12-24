@@ -1,0 +1,6 @@
+{
+  // Cloudflare: serve os ficheiros deste repositório tal como estão (não há nada para compilar).
+  "name": "cineportugal",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}

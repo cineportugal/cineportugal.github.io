@@ -1,0 +1,10 @@
+# O que está no repositório mas não faz parte do site
+.git
+.github
+.wrangler
+.assetsignore
+wrangler.jsonc
+node_modules
+*.py
+excluidas.txt
+README.md
