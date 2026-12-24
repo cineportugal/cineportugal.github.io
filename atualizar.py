@@ -396,7 +396,7 @@ if __name__ == "__main__":
                 if relevante(n["title"], " ".join(n["resumo"])):
                     if fonte not in SEM_PAGINA | SECCAO:  # as de secção já vêm completas
                         completar(n)
-                    if not n["img"].startswith("https://"):
+                    if not n["img"].startswith("https://") or "/default_" in n["img"]:  # a RTP manda um cartão com o seu símbolo
                         n["img"] = ""
                     novas.append(n)
     if falhas == len(FEEDS):  # nada recolhido: mantém o que existe e assinala o erro
