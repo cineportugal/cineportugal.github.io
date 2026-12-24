@@ -1733,50 +1733,50 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
 const WIKI = name => `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=960`;
 const IMDB_URL = (title, year) => `https://www.imdb.com/find/?q=${encodeURIComponent(title + (year ? ' ' + year : ''))}&s=tt&ttype=ft`;
 
-/* ==================== 15 ARTIGOS (14 ORIGINAIS + 1 NOVA NOTÍCIA DE 21 DEZ 2026) ==================== */
+/* ==================== ARTIGOS FIXOS (cada ligação leva ao artigo que confirma o texto) ==================== */
 const BASE_ARTICLES = [
   {
     id: "premio-curtas-agencia-2026", fig: "00", section: "Cinema", category: "Cinema Português", ptSub: "Prémios",
     date: "21 Dez 2026", sortDate: "2026-12-21", readTime: "3 min",
-    title: "Cinema português conquista prémio de 20 mil euros para levar curtas-metragens além-fronteiras",
+    title: "Agência da Curta Metragem vence prémio de 20 mil euros por promover o cinema português lá fora",
     excerpt: "Iniciativa conjunta dos ministérios da Cultura e dos Negócios Estrangeiros distingue pela primeira vez a Agência da Curta Metragem com entrega no Palácio da Bolsa, no Porto.",
     img: WIKI("Teatro_Municipal_de_Vila_do_Conde_-_Portugal_(38650639280).jpg"),
-    imgCredit: "Vila do Conde, casa da curta-metragem portuguesa · Wikimedia Commons", source: "Marketeer / SAPO",
-    sourceUrl: "https://marketeer.sapo.pt/cinema-portugues-conquista-premio-de-20-mil-euros-para-levar-curtas-metragens-alem-fronteiras/",
+    imgCredit: "Vila do Conde, casa da curta-metragem portuguesa · Wikimedia Commons", source: "Cinema Sétima Arte",
+    sourceUrl: "https://www.cinema7arte.com/agencia-da-curta-metragem-distinguida-por-promocao-internacional-da-cultura-portuguesa/",
     sourcePoints: [
-      "A Agência da Curta Metragem recebeu o primeiro prémio conjunto dos ministérios da Cultura e dos Negócios Estrangeiros, no valor de 20 mil euros.",
-      "A cerimónia de entrega decorreu no Palácio da Bolsa, no Porto, destacando o papel da diplomacia cultural na internacionalização do cinema português.",
-      "O montante destina-se a reforçar a circulação de curtas-metragens portuguesas em festivais, mercados e mostras internacionais."
+      "A Agência da Curta Metragem venceu o Prémio de Incentivo à Promoção Internacional da Cultura Portuguesa, no valor de 20 mil euros, atribuído pela primeira vez pelos ministérios da Cultura e dos Negócios Estrangeiros.",
+      "A entrega ficou marcada para 22 de dezembro, no Palácio da Bolsa, no Porto.",
+      "O júri reconheceu 27 anos de distribuição e agenciamento de curtas-metragens portuguesas em festivais e mercados de todo o mundo."
     ],
     analysis: "A distinção reconhece um trabalho contínuo de décadas da Agência da Curta Metragem na promoção de novos realizadores portugueses fora de portas — um segmento que continua a ser a principal porta de entrada do cinema nacional em Cannes, Berlim e nos Óscares."
   },
   {
     id: "santo-antonio-balanco-2026", fig: "01", section: "Cinema", category: "Cinema Português", ptSub: "Salas",
     date: "17 Dez 2026", sortDate: "2026-12-17", readTime: "4 min",
-    title: "Entre os 244 mil de 'Santo António' e os blockbusters: o balanço de 2026",
+    title: "Entre os 240 mil de 'Santo António' e os blockbusters: o balanço de 2026",
     excerpt: "O filme de Ruben Alves fechou o ano como o maior fenómeno comercial português, mas o resto da produção nacional continua a lutar por salas.",
     img: WIKI("Teatro_S%C3%A3o_Luiz.jpg"),
-    imgCredit: "Teatro São Luiz, Lisboa · Wikimedia Commons", source: "Visão",
-    sourceUrl: "https://visao.pt/atualidade/cultura/2026-12-17-2026-um-ano-de-cinema-portugues-entre-os-milagres-de-santo-antonio-e-a-ditadura-dos-blockbusters/",
+    imgCredit: "Teatro São Luiz, Lisboa · Wikimedia Commons", source: "Magazine.HD",
+    sourceUrl: "https://www.magazine-hd.com/apps/wp/2026-ano-cinema-portugues-portugal-filmes-falta-agora-descobrir-como-vender/",
     sourcePoints: [
-      "Com mais de 244 mil espectadores, 'Santo António – O Casamenteiro de Lisboa', de Ruben Alves, foi o maior sucesso comercial português de 2026.",
-      "No conjunto do ano, a quota de mercado das produções nacionais manteve-se a rondar os 4%, recuperando face aos 1,5% do primeiro semestre.",
-      "Fora do fenómeno de bilheteira, 'Projecto Global' (Ivo M. Ferreira) e 'Entroncamento' (Pedro Cabeleira) ficaram abaixo dos 10 mil espectadores."
+      "Com mais de 240 mil espectadores, 'Santo António – O Casamenteiro de Lisboa', de Ruben Alves, foi o grande vencedor comercial do cinema português em 2026.",
+      "A quota de mercado das produções nacionais continuou reduzida.",
+      "Filmes como 'Entroncamento', de Pedro Cabeleira, e 'Projecto Global', de Ivo M. Ferreira, mostram as dificuldades comerciais do cinema de autor."
     ],
-    analysis: "A distância entre um sucesso popular acima dos 200 mil bilhetes e o cinema de autor abaixo dos 10 mil mostra que o problema não está apenas em produzir filmes — está na janela de exibição e na divulgação fora das semanas de festival."
+    analysis: "A distância entre um sucesso popular acima dos 200 mil bilhetes e um cinema de autor com muito menos público mostra que o problema não está apenas em produzir filmes: está também no tempo em sala e na divulgação fora das semanas de festival."
   },
   {
     id: "estudo-60-por-cento", fig: "02", section: "Cinema", category: "Mercado & Público", ptSub: "Salas",
     date: "16 Dez 2026", sortDate: "2026-12-16", readTime: "4 min",
     title: "Seis em cada dez espectadores vão ao cinema uma vez por ano, raramente ou nunca",
-    excerpt: "Um estudo divulgado em dezembro aponta o preço do bilhete como barreira central: o público considera 5,00€ justo face à média real de 6,18€ em 2025.",
+    excerpt: "Um estudo do ICA aponta a falta de tempo e o preço do bilhete como as principais razões para não ir mais vezes ao cinema.",
     img: WIKI("Empty_Cinema_(51189700235).jpg"),
     imgCredit: "Sala de cinema vazia · Wikimedia Commons (CC BY 2.0)", source: "RTP / Agência Lusa",
     sourceUrl: "https://www.rtp.pt/noticias/cultura/estudo-indica-que-60-dos-espectadores-vai-ao-cinema-uma-vez-por-ano-raramente-ou-nunca_n1785917",
     sourcePoints: [
-      "60% dos espectadores inquiridos vão ao cinema uma vez por ano, raramente ou nunca.",
+      "60,7% dos espectadores inquiridos vão ao cinema uma vez por ano, raramente ou nunca.",
       "Cinco euros é o valor apontado pelos espectadores como o preço mais adequado para uma ida ao cinema.",
-      "Segundo os dados do ICA citados no estudo, a média nacional do bilhete em 2025 fixou-se nos 6,18 euros."
+      "Segundo o ICA, o bilhete custou em média 6,18 euros em 2025."
     ],
     analysis: "A diferença de 1,18€ por bilhete parece curta num caso isolado, mas para uma ida em casal ou em família muda o cálculo imediato frente ao streaming doméstico."
   },
@@ -1784,13 +1784,13 @@ const BASE_ARTICLES = [
     id: "goya-porque-hoje-e-sabado", fig: "03", section: "Cinema", category: "Cinema Português", ptSub: "Prémios",
     date: "16 Dez 2026", sortDate: "2026-12-16", readTime: "3 min",
     title: "'Porque hoje é sábado' nomeado para os Goya e na shortlist dos Óscares",
-    excerpt: "A curta de animação 2D de Alice Eça Guimarães, produzida pela Animais AVPL com França e Espanha, entra nas listas finais de prémios.",
+    excerpt: "A curta de animação de Alice Eça Guimarães, produzida pela Animais AVPL com França e Espanha, entra nas listas finais de prémios.",
     img: WIKI("Premios_Goya_2026_-_Avelina_Prat,_Mar%C3%ADa_de_Medeiros_%26_Manolo_Solo.jpg"),
-    imgCredit: "Prémios Goya 2026 · Wikimedia Commons", source: "Diário de Notícias / Forbes PT",
+    imgCredit: "Prémios Goya 2026 · Wikimedia Commons", source: "Diário de Notícias",
     sourceUrl: "https://www.dn.pt/cultura/porque-hoje-sbado-finalista-para-nomeaes-aos-scares-e-nomeado-para-os-goya",
     sourcePoints: [
-      "A curta-metragem de animação 2D sem diálogos de Alice Eça Guimarães foi nomeada para os Prémios Goya 2027 na categoria de Melhor Curta de Animação.",
-      "O filme integra também a shortlist aos Óscares 2027."
+      "A curta-metragem de animação de Alice Eça Guimarães foi nomeada para os Prémios Goya 2027 na categoria de Melhor Curta de Animação.",
+      "O filme integra também a lista de finalistas aos Óscares 2027."
     ],
     analysis: "A animação portuguesa continua a ser o segmento com maior capacidade de viajar sem depender da barreira da língua."
   },
@@ -1812,13 +1812,13 @@ const BASE_ARTICLES = [
     id: "salas-novembro-2026", fig: "05", section: "Cinema", category: "Mercado & Público", ptSub: "Salas",
     date: "07 Dez 2026", sortDate: "2026-12-07", readTime: "3 min",
     title: "Salas portuguesas sobem +16,5% em novembro após disparo de outubro",
-    excerpt: "Novembro somou 791.472 bilhetes, consolidando a recuperação iniciada em outubro (+60,8%) e confirmando o peso de 68% de duas distribuidoras.",
+    excerpt: "Novembro somou 791.472 espectadores, depois de uma subida de 60,8% em outubro.",
     img: WIKI("In89_PIER-2_Cinema_tickets_20160331.jpg"),
-    imgCredit: "Bilhetes de cinema · Wikimedia Commons", source: "RTP / Cinemax RTP",
+    imgCredit: "Bilhetes de cinema · Wikimedia Commons", source: "RTP",
     sourceUrl: "https://www.rtp.pt/noticias/cultura/cinemas-com-aumento-de-16-5-no-numero-de-espectadores-em-novembro_n1783955",
     sourcePoints: [
-      "As salas portuguesas receberam 791.472 espectadores em novembro de 2026 (+16,5% homólogo).",
-      "Outubro já tinha disparado +60,8% (mais de 929 mil espectadores)."
+      "As salas portuguesas receberam 791.472 espectadores em novembro de 2026, mais 16,5% do que um ano antes.",
+      "Em outubro, a subida tinha sido de 60,8%."
     ],
     analysis: "Dois meses consecutivos de forte subida mostram que a frequência responde rapidamente quando há oferta forte em cartaz."
   },
@@ -1826,13 +1826,13 @@ const BASE_ARTICLES = [
     id: "doclisboa-2026-palmares", fig: "06", section: "Cinema", category: "Cinema Português", ptSub: "Festivais",
     date: "24 Out 2026", sortDate: "2026-10-24", readTime: "4 min",
     title: "Doclisboa 2026 consagra Manuel Mozos e Éric Baudelaire no palmarés",
-    excerpt: "'A Voz de Todos – Jornal do Fundão' venceu a Competição Portuguesa da 24.ª edição; regresso marcado para outubro.",
+    excerpt: "'A Voz de Todos – Jornal do Fundão' venceu a Competição Portuguesa da 24.ª edição.",
     img: WIKI("Cinema_S%C3%A3o_Jorge.jpg"),
-    imgCredit: "Cinema São Jorge, Lisboa · Wikimedia Commons", source: "Doclisboa",
-    sourceUrl: "https://doclisboa.org/",
+    imgCredit: "Cinema São Jorge, Lisboa · Wikimedia Commons", source: "RTP",
+    sourceUrl: "https://www.rtp.pt/noticias/cultura/filmes-de-eric-baudelaire-e-manuel-mozos-premiados-no-festival-doclisboa_n1774088",
     sourcePoints: [
-      "'Car la Lune', de Éric Baudelaire, venceu a Competição Internacional.",
-      "'A Voz de Todos – Jornal do Fundão', de Manuel Mozos, venceu a Competição Portuguesa."
+      "'Car la Lune', de Éric Baudelaire, venceu o Grande Prémio da competição internacional.",
+      "'A Voz de Todos – Jornal do Fundão', de Manuel Mozos, foi o Melhor Filme da competição portuguesa."
     ],
     analysis: "O palmarés cruzou memória coletiva e pesquisa formal: do arquivo jornalístico da Beira Baixa em Mozos ao gesto colaborativo filmado em Paris."
   },
@@ -1840,29 +1840,15 @@ const BASE_ARTICLES = [
     id: "cinemateca-prr-miragaia", fig: "07", section: "Cinema", category: "Cinema Português", ptSub: "Património & Formação",
     date: "28 Out 2026", sortDate: "2026-10-28", readTime: "3 min",
     title: "PRR na Cinemateca digitaliza mais de mil filmes e recupera 'A Lenda de Miragaia'",
-    excerpt: "A instituição apresentou em 35 mm uma curta descoberta ao acaso e encerrou o ciclo de digitalização financiado pelo PRR.",
+    excerpt: "A Cinemateca recuperou uma animação de 1931 dada como perdida, no final do investimento do PRR na digitalização.",
     img: WIKI("Bobines_de_Filme_na_Cinemateca_Portuguesa..png"),
-    imgCredit: "Bobines na Cinemateca Portuguesa · Wikimedia Commons", source: "Recuperar Portugal / Cinemateca",
-    sourceUrl: "https://recuperarportugal.gov.pt/",
+    imgCredit: "Bobines na Cinemateca Portuguesa · Wikimedia Commons", source: "RTP",
+    sourceUrl: "https://www.rtp.pt/noticias/cultura/cinemateca-exibe-animacao-portuguesa-de-1931-encontrada-na-feira-da-ladra_n1772154",
     sourcePoints: [
-      "O investimento do PRR permitiu digitalizar mais de mil filmes portugueses na Cinemateca Portuguesa.",
-      "Foi apresentada a nova cópia restaurada em 35 mm de 'A Lenda de Miragaia'."
+      "O PRR permitiu à Cinemateca digitalizar mais de 1.000 obras portuguesas produzidas em película.",
+      "'A Lenda de Miragaia' (1931), cujo paradeiro era desconhecido, teve exibição marcada para 27 de outubro, depois de um restauro analógico."
     ],
-    analysis: "A preservação digital resolve o acesso imediato e a circulação em escolas e festivais, enquanto o 35 mm garante estabilidade histórica."
-  },
-  {
-    id: "rtp-lab-series-em-serie-2026", fig: "08", section: "Séries", category: "Séries",
-    date: "18 Dez 2026", sortDate: "2026-12-18", readTime: "3 min",
-    title: "RTP Lab revela 'Ecos do Mar' e '3000 Depois de Cristo' no Séries em Série 2026",
-    excerpt: "Com mais de 700 pessoas na Culturgest em Lisboa, o laboratório digital da RTP apresentou trailers em palco e reforçou a aposta em primeiras obras.",
-    img: WIKI("Culturgest,_Lisboa_01.jpg"),
-    imgCredit: "Culturgest, Lisboa · Wikimedia Commons", source: "RTP Lab / Séries em Série 2026",
-    sourceUrl: "https://www.rtp.pt/play/",
-    sourcePoints: [
-      "O evento Séries em Série 2026 encheu a Culturgest com mais de 700 espectadores para ver em primeira mão novos projetos de ficção nacional.",
-      "'Ecos do Mar' (drama com fantasia, 6 episódios) e '3000 Depois de Cristo' (ficção especulativa) estiveram entre os destaques."
-    ],
-    analysis: "Num mercado dominado por comédias familiares e dramas históricos seguros, o RTP Lab assume o risco criativo essencial para novas vozes."
+    analysis: "A preservação digital resolve o acesso imediato e a circulação em escolas e festivais, enquanto a película garante a conservação a longo prazo."
   },
   {
     id: "lisbon-noir-t2-prime", fig: "09", section: "Séries", category: "Séries",
@@ -1870,21 +1856,13 @@ const BASE_ARTICLES = [
     title: "'Lisbon Noir' regressa para a 2.ª temporada na Prime Video a 21 de dezembro",
     excerpt: "O thriller policial português retoma a investigação em Lisboa logo antes do Natal, consolidando a presença nacional em plataformas globais.",
     img: WIKI("Lisbon-Alfama.jpg"),
-    imgCredit: "Alfama, Lisboa · Wikimedia Commons", source: "Séries da TV",
-    sourceUrl: "https://www.seriesdatv.pt/",
-    sourcePoints: ["A segunda temporada de 'Lisbon Noir' estreia a 21 de dezembro de 2026 no catálogo da Prime Video."],
-    analysis: "A renovação confirma que o género policial urbano continua a ser uma das apostas mais consistentes para exportar ficção portuguesa."
-  },
-  {
-    id: "rabo-de-peixe-netflix", fig: "10", section: "Séries", category: "Séries",
-    date: "17 Out 2026", sortDate: "2026-10-17", readTime: "2 min",
-    title: "'Rabo de Peixe' regressa com nova temporada na Netflix",
-    excerpt: "A produção protagonizada por José Condessa estreou novo capítulo em outubro e mantém os Açores no radar da ficção internacional.",
-    img: WIKI("Jos%C3%A9_Condessa_-_Entrevista_em_Mar%C3%A7o_de_2020_(02).jpg"),
-    imgCredit: "José Condessa · Wikimedia Commons", source: "RTP Açores",
-    sourceUrl: "https://acores.rtp.pt/",
-    sourcePoints: ["A nova temporada de 'Rabo de Peixe' estreou a 17 de outubro na Netflix."],
-    analysis: "A continuidade de uma produção portuguesa em plataforma global ajuda a fixar equipas técnicas fora do eixo Lisboa–Porto."
+    imgCredit: "Alfama, Lisboa · Wikimedia Commons", source: "Magazine.HD",
+    sourceUrl: "https://www.magazine-hd.com/apps/wp/serie-policial-historia-real-prime-video-lisbon-noir/",
+    sourcePoints: [
+      "A segunda e última temporada de 'Lisbon Noir' estreia a 21 de dezembro de 2026 na Prime Video.",
+      "A série chega também à televisão em canal aberto, na TVI."
+    ],
+    analysis: "Ao chegar ao mesmo tempo a uma plataforma global e à televisão aberta, a série mostra como a ficção policial portuguesa circula hoje entre os dois meios."
   },
   {
     id: "se-eu-quiser-choro-rtp-play", fig: "11", section: "Séries", category: "Séries",
@@ -1892,8 +1870,8 @@ const BASE_ARTICLES = [
     title: "'Se Eu Quiser, Choro' e 'Ruído' reforçam streaming gratuito na RTP Play",
     excerpt: "Séries pensadas diretamente para consumo digital ganham peso na estratégia da estação pública em 2026.",
     img: WIKI("Teatro_Tivoli-Lisbon.jpg"),
-    imgCredit: "Teatro Tivoli, Lisboa · Wikimedia Commons", source: "Séries da TV / Magazine.HD",
-    sourceUrl: "https://www.rtp.pt/play/",
+    imgCredit: "Teatro Tivoli, Lisboa · Wikimedia Commons", source: "RTP Play",
+    sourceUrl: "https://www.rtp.pt/play/p17147/se-eu-quiser-choro",
     sourcePoints: [
       "'Se Eu Quiser, Choro' chegou à RTP Play a 15 de outubro de 2026.",
       "A segunda temporada de 'Ruído', de Bruno Nogueira, ficou integralmente disponível na plataforma pública."
@@ -1906,41 +1884,13 @@ const BASE_ARTICLES = [
     title: "'Leonor, Marquesa de Alorna' estreou no horário nobre da RTP1",
     excerpt: "A minissérie histórica dedicada à escritora e pensadora portuguesa levou biografias literárias à televisão pública generalista.",
     img: WIKI("Teatro_S%C3%A3o_Luiz.jpg"),
-    imgCredit: "Arquitetura histórica de Lisboa · Wikimedia Commons", source: "RTP1 / Séries da TV",
-    sourceUrl: "https://www.rtp.pt/play/",
+    imgCredit: "Arquitetura histórica de Lisboa · Wikimedia Commons", source: "Magazine.HD",
+    sourceUrl: "https://www.magazine-hd.com/apps/wp/leonor-marquesa-alorna-primeiras-impressoes-clausura-sara-matos-tambem-rebelde/",
     sourcePoints: [
-      "A minissérie histórica 'Leonor, Marquesa de Alorna' estreou na antena linear da RTP1 a 9 de novembro de 2026.",
-      "Integra a aposta televisiva do serviço público na dramatização do património histórico e literário português."
+      "A minissérie histórica 'Leonor, Marquesa de Alorna' estreou na RTP1 a 9 de novembro de 2026.",
+      "São seis episódios, inspirados no romance de Maria João Lopo de Carvalho, com Sara Matos no papel principal."
     ],
     analysis: "Ao revisitar o século XVIII através de uma figura feminina central das letras portuguesas, a ficção de época em TV ganha maior vida útil em arquivo."
-  },
-  {
-    id: "rtp2-ciclo-cinema-autor-2026", fig: "13", section: "Televisão", category: "Televisão",
-    date: "22 Nov 2026", sortDate: "2026-11-22", readTime: "3 min",
-    title: "RTP2 reforça ciclos de cinema de autor e documentário europeu na grelha noturna",
-    excerpt: "O canal público mantém programação regular de longas e médias premiadas em festivais como Doclisboa, IndieLisboa e Curtas Vila do Conde.",
-    img: WIKI("Cinemateca_Portuguesa_MRD_02.jpg"),
-    imgCredit: "Cinemateca Portuguesa · Wikimedia Commons", source: "RTP2 / Cinemax",
-    sourceUrl: "https://www.rtp.pt/rtp2/",
-    sourcePoints: [
-      "A RTP2 continua a ser a principal janela televisiva aberta para cinema português independente e documentário contemporâneo.",
-      "Os ciclos noturnos articulam-se com o magazine 'Cinemax', acompanhando estreias e palmarés nacionais."
-    ],
-    analysis: "Num cenário dominado por catálogos pagos, a exibição gratuita em televisão aberta continua decisiva para a formação de cinefilia em todo o país."
-  },
-  {
-    id: "sic-tvi-ficcao-audiovisual-2026", fig: "14", section: "Televisão", category: "Televisão",
-    date: "03 Dez 2026", sortDate: "2026-12-03", readTime: "3 min",
-    title: "Canais privados apostam em coproduções e janelas híbridas entre TV e plataformas",
-    excerpt: "SIC e TVI reforçam acordos de distribuição digital para rentabilizar telefilmes, documentários de atualidade e ficção nacional.",
-    img: WIKI("Teatro_Municipal_de_Vila_do_Conde_-_Portugal_(38650639280).jpg"),
-    imgCredit: "Auditório e produção audiovisual · Wikimedia Commons", source: "Meios & Publicidade / Observador",
-    sourceUrl: "https://www.meiosepublicidade.pt/",
-    sourcePoints: [
-      "As estações privadas procuram equilibrar a liderança da grelha linear com novos formatos curtos e documentais para plataformas digitais.",
-      "Coproduções com produtoras independentes portuguesas sustentam boa parte do volume anual de rodagens em televisão."
-    ],
-    analysis: "A fronteira entre televisão linear, streaming e cinema está cada vez mais porosa, partilhando equipas técnicas, diretores de fotografia e som."
   }
 ];
 
@@ -2518,7 +2468,7 @@ const FACTS = [
   { num: "04 / Streaming", title: "0,1% das obras captam 14% do tempo total", text: "A atenção no SVOD está fortemente concentrada no topo do catálogo e em séries (78%), enquanto o conteúdo original já supera 40% da visualização de TV nas principais plataformas em 9 países da UE.", src: "EAO · 2025" }
 ];
 
-BASE_ARTICLES.push(...[{"id": "canto-cadafalso", "date": "17 Dez 2026", "sortDate": "2026-12-17", "title": "'Canto & Cadafalso', de Carlos Conceição, vai estrear-se mundialmente em Roterdão", "excerpt": "O novo filme do realizador tem primeira apresentação no festival de Roterdão.", "source": "Cinema em Portugal", "sourceUrl": "https://cinemaemportugal.pt/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["Canto & Cadafalso, de Carlos Conceição, tem estreia mundial no Festival de Roterdão."], "analysis": "Carlos Conceição é um realizador português nascido em Angola, autor de Serpentário, Um Fio de Baba Escarlate, Nação Valente e Bodyhackers. O Festival de Roterdão, no início do ano, é conhecido por dar destaque a cinema de autor e experimental, e uma estreia mundial ali coloca o filme à frente de programadores e distribuidores internacionais antes de chegar às salas.", "fig": "N1", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam%20de%20doelen.jpg?width=1280", "imgCredit": "De Doelen, Roterdão · Foto: Wikifrits, CC BY 3.0, Wikimedia Commons"}, {"id": "blockbusters-recorde", "date": "19 Dez 2026", "sortDate": "2026-12-19", "title": "'Duna 3' e 'Vingadores: Doomsday' chegam às salas com procura histórica", "excerpt": "Só o filme da Marvel já tinha levado à venda antecipada de pelo menos 130 mil bilhetes.", "source": "Observador", "sourceUrl": "https://observador.pt/seccao/cultura/cinema-cultura/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["Duna: Parte Três e Vingadores: Doomsday chegaram às salas portuguesas a 17 de dezembro.", "Duna: Parte Três, de Denis Villeneuve, fecha a trilogia. Vingadores: Doomsday é realizado por Anthony e Joe Russo.", "Só o filme da Marvel já tinha levado à venda antecipada de pelo menos 130 mil bilhetes."], "analysis": "A estreia de dois grandes filmes na mesma semana, à porta do Natal, é um teste à capacidade das salas num ano em que um estudo do ICA mostra que cerca de 60% dos espectadores vão ao cinema uma vez por ano ou menos. Os grandes títulos continuam a ser o que mais facilmente tira o público de casa. A questão para os exibidores é se esse público volta em janeiro, para filmes mais pequenos, incluindo os portugueses.", "fig": "N2", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/S.Jorge2014-3.JPG?width=1280", "imgCredit": "Cinema São Jorge, Lisboa · Foto: 69joehawkins, CC BY-SA 3.0, Wikimedia Commons"}, {"id": "ilhas-100-anos", "date": "12 Dez 2026", "sortDate": "2026-12-12", "title": "Ciclo celebra 100 anos de cinema insular português a partir de 5 de janeiro", "excerpt": "O programa abre com 'O Fauno das Montanhas' (1926) e 'Calhau' (2025).", "source": "Observador", "sourceUrl": "https://observador.pt/seccao/cultura/cinema-cultura/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["O ciclo 'As Ilhas Portuguesas – 100 Anos de Cinema Insular' começa a 5 de janeiro.", "Abre com O Fauno das Montanhas (1926) e Calhau (2025)."], "analysis": "Ao juntar um filme mudo rodado na Madeira em 1926 e uma obra de 2025, a abertura cobre um século de olhares sobre as ilhas. O ciclo é uma oportunidade para ver como a paisagem, o isolamento e o mar foram filmados em épocas muito diferentes, num cinema que raramente tem destaque fora dos arquipélagos.", "fig": "N3", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20seafront%20at%20Ponta%20do%20Sol%2C%20Madeira%2C%20Portugal.jpg?width=1280", "imgCredit": "Ponta do Sol, Madeira · Foto: Paul Mannix, CC BY 2.0, Wikimedia Commons"}, {"id": "velho-salazar", "date": "07 Dez 2026", "sortDate": "2026-12-07", "title": "'O Velho Salazar', de João Botelho, leva o realizador a Coimbra", "excerpt": "O documentário, premiado nos Caminhos do Cinema Português, teve sessão com conversa aberta ao público na Casa do Cinema de Coimbra.", "source": "Caminhos do Cinema Português", "sourceUrl": "https://www.caminhos.info/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["O Velho Salazar é o novo documentário de João Botelho.", "Recebeu os prémios de Melhor Argumento e Melhores Figurinos (Seleção Caminhos) na 32.ª edição dos Caminhos do Cinema Português.", "A sessão de 11 de dezembro, em Coimbra, teve a presença do realizador e uma conversa com o historiador Miguel Cardina, moderada por Esmeralda Sousa."], "analysis": "João Botelho é um dos realizadores portugueses com obra mais longa, conhecido por filmes como Filme do Desassossego e Os Maias. Levar o documentário a uma sala com o realizador e um historiador transforma a sessão num debate sobre a memória do Estado Novo, um tema que o cinema português continua a revisitar.", "fig": "N4", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Coimbra%20from%20above%20(8628397249).jpg?width=1280", "imgCredit": "Coimbra vista do ar · Foto: pedrik, CC BY-SA 2.0, Wikimedia Commons"}]);
+BASE_ARTICLES.push(...[{"id": "canto-cadafalso", "date": "17 Dez 2026", "sortDate": "2026-12-17", "title": "'Canto & Cadafalso', de Carlos Conceição, vai estrear-se mundialmente em Roterdão", "excerpt": "O novo filme do realizador tem primeira apresentação no festival de Roterdão.", "source": "Cinema Sétima Arte", "sourceUrl": "https://www.cinema7arte.com/canto-cadafalso-de-carlos-conceicao-tem-estreia-mundial-em-roterdao/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["Canto & Cadafalso, de Carlos Conceição, tem estreia mundial no Festival de Roterdão."], "analysis": "Carlos Conceição é um realizador português nascido em Angola, autor de Serpentário, Um Fio de Baba Escarlate, Nação Valente e Bodyhackers. O Festival de Roterdão, no início do ano, é conhecido por dar destaque a cinema de autor e experimental, e uma estreia mundial ali coloca o filme à frente de programadores e distribuidores internacionais antes de chegar às salas.", "fig": "N1", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam%20de%20doelen.jpg?width=1280", "imgCredit": "De Doelen, Roterdão · Foto: Wikifrits, CC BY 3.0, Wikimedia Commons"}, {"id": "blockbusters-recorde", "date": "19 Dez 2026", "sortDate": "2026-12-19", "title": "'Vingadores: Doomsday' bate recorde de bilheteira nas salas portuguesas", "excerpt": "O novo filme da Marvel teve a melhor estreia de sempre em receita nos cinemas portugueses, segundo a Disney.", "source": "Magazine.HD", "sourceUrl": "https://www.magazine-hd.com/apps/wp/vingadores-doomsday-recorde-bilheteira-fim-de-semana-cinemas/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'Vingadores: Doomsday' estreou em Portugal a 16 de dezembro.", "Arrecadou 1,8 milhões de euros no fim de semana de estreia, segundo a Disney.", "É a melhor estreia de sempre nos cinemas portugueses em receita."], "analysis": "Os grandes títulos continuam a ser o que mais facilmente tira o público de casa, num ano em que um estudo do ICA indica que cerca de 60% dos espectadores vão ao cinema uma vez por ano ou menos. A questão para os exibidores é se esse público volta em janeiro, para filmes mais pequenos, incluindo os portugueses.", "fig": "N2", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/S.Jorge2014-3.JPG?width=1280", "imgCredit": "Cinema São Jorge, Lisboa · Foto: 69joehawkins, CC BY-SA 3.0, Wikimedia Commons"}, {"id": "ilhas-100-anos", "date": "12 Dez 2026", "sortDate": "2026-12-12", "title": "Ciclo celebra 100 anos de cinema insular português a partir de 5 de janeiro", "excerpt": "O programa abre com 'O Fauno das Montanhas' (1926) e 'Calhau' (2025).", "source": "Observador", "sourceUrl": "https://observador.pt/2026/12/11/cinemateca-dedica-janeiro-as-ilhas-com-50-filmes-sobre-um-seculo-de-cinema-acoriano-e-madeirense/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["O ciclo 'As Ilhas Portuguesas – 100 Anos de Cinema Insular' começa a 5 de janeiro.", "Abre com O Fauno das Montanhas (1926) e Calhau (2025)."], "analysis": "Ao juntar um filme mudo rodado na Madeira em 1926 e uma obra de 2025, a abertura cobre um século de olhares sobre as ilhas. O ciclo é uma oportunidade para ver como a paisagem, o isolamento e o mar foram filmados em épocas muito diferentes, num cinema que raramente tem destaque fora dos arquipélagos.", "fig": "N3", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20seafront%20at%20Ponta%20do%20Sol%2C%20Madeira%2C%20Portugal.jpg?width=1280", "imgCredit": "Ponta do Sol, Madeira · Foto: Paul Mannix, CC BY 2.0, Wikimedia Commons"}, {"id": "velho-salazar", "date": "07 Dez 2026", "sortDate": "2026-12-07", "title": "'O Velho Salazar', de João Botelho, premiado nos Caminhos do Cinema Português", "excerpt": "O documentário recebeu dois prémios na 32.ª edição do festival de Coimbra.", "source": "C7nema", "sourceUrl": "https://c7nema.net/producoes/item/149725-virgem-fandango-vence-grande-premio-do-festival-caminhos-do-cinema-portugues.html", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'O Velho Salazar' recebeu o prémio de Melhor Argumento, para João Botelho.", "Recebeu também o de Melhor Figurino, para Susana Moura.", "O Grande Prémio desta edição foi para 'Virgem Fandango'."], "analysis": "João Botelho é um dos realizadores portugueses com obra mais longa, conhecido por filmes como Filme do Desassossego e Os Maias. O documentário volta à memória do Estado Novo, um tema que o cinema português continua a revisitar.", "fig": "N4", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Coimbra%20from%20above%20(8628397249).jpg?width=1280", "imgCredit": "Coimbra vista do ar · Foto: pedrik, CC BY-SA 2.0, Wikimedia Commons"}]);
 let ALL_ARTICLES = [...BASE_ARTICLES];
 let activeCinemaSub = "Todos";
 let activeFestType = "Todos";
@@ -4596,14 +4546,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const BANCO = [
         [/goya/, ["goya-porque-hoje-e-sabado"]],
         [/roterd/, ["canto-cadafalso"]],
-        [/cinemateca|arquivo|restaur|retrospetiva/, ["cinemateca-prr-miragaia", "rtp2-ciclo-cinema-autor-2026"]],
+        [/cinemateca|arquivo|restaur|retrospetiva/, ["cinemateca-prr-miragaia"]],
         [/curtas|vila do conde/, ["premio-curtas-agencia-2026"]],
         [/bilhet|bilheteira|espectadores|audiencias de cinema/, ["salas-novembro-2026", "estudo-60-por-cento"]],
         [/madeira|acores|\bilhas?\b/, ["ilhas-100-anos"]],
         [/coimbra/, ["velho-salazar"]],
         [/guarda/, ["ensino-superior-guarda"]],
         [/festival|mostra|premio|oscar|vence|nomea/, ["doclisboa-2026-palmares", "blockbusters-recorde", "se-eu-quiser-choro-rtp-play", "santo-antonio-balanco-2026"]],
-        [/lisboa|alfama/, ["lisbon-noir-t2-prime", "rtp-lab-series-em-serie-2026"]],
+        [/lisboa|alfama/, ["lisbon-noir-t2-prime"]],
       ];
       const GERAL = ["estudo-60-por-cento", "cinemateca-prr-miragaia", "salas-novembro-2026", "santo-antonio-balanco-2026", "se-eu-quiser-choro-rtp-play"];
       items.filter(n => !n.fotoPropria).forEach(n => {
