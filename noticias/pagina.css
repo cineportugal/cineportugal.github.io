@@ -1,0 +1,12 @@
+@font-face { font-family: Anybody; font-weight: 700 800; font-stretch: 60% 80%; font-display: swap; src: url(../fontes/anybody-700-800-latin.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../fontes/barlow-400-latin.woff2) format("woff2"); }
+:root { color-scheme: light dark; --fundo: #fff; --tinta: #0f0f0e; --vermelho: #7a1c1c; }
+@media (prefers-color-scheme: dark) { :root { --fundo: #0a0a09; --tinta: #efeee8; --vermelho: #e06c6c; } }
+body { margin: 0; padding: 0 20px 60px; background: var(--fundo); color: var(--tinta); font: 18px/1.6 Barlow, "Helvetica Neue", Arial, sans-serif; }
+header, main { max-width: 44rem; margin: 0 auto; }
+header { padding: 18px 0; border-bottom: 3px solid var(--vermelho); }
+header a, h1, h2 { font-family: Anybody, "Arial Narrow", Arial, sans-serif; font-stretch: 70%; text-transform: uppercase; line-height: 1.1; }
+header a { font-size: 1.6rem; font-weight: 800; color: var(--tinta); text-decoration: none; }
+a { color: var(--vermelho); }
+blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--vermelho); }
+.meta { font-size: 0.85em; opacity: 0.8; }

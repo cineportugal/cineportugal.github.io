@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cineportugal.github.io/sitemap.xml
