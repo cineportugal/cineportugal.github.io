@@ -36,7 +36,7 @@ MODELO = """<!DOCTYPE html>
 <p><a href="{url}" rel="noopener">Ler o artigo completo em {fonte} ↗</a></p>
 <h2>Contexto</h2>
 <p>{contexto}</p>
-<p class="meta">Texto escrito com inteligência artificial. Pode conter erros: confirme sempre nas fontes.</p>
+<p class="meta">Texto escrito com inteligência artificial. Pode conter erros: confirma sempre nas fontes.</p>
 <p><a href="../#artigo/{id}">Abrir no CinePortugal</a></p>
 </main>
 </body>
@@ -138,7 +138,7 @@ def gerar_filmes(filmes, fichas):
 <header><a href="../">CinePortugal</a></header>
 <main>
 <h1>50 filmes portugueses</h1>
-<p>São os filmes da Caderneta do CinePortugal: <a href="../#caderneta">abra-a e marque os que já viu</a>.</p>
+<p>São os filmes da Caderneta do CinePortugal: <a href="../#caderneta">abre-a e marca os que já viste</a>.</p>
 """
         + "".join(f'<p><a href="{chave_filme(f[0])}.html">{e(f[0])}</a> ({f[1]}), de {e(f[2])}</p>\n' for f in filmes)
         + "</main>\n</body>\n</html>\n", encoding="utf-8")
