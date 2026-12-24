@@ -1,7 +1,7 @@
 """Recolhe notícias de cinema e audiovisual português, dos feeds (ou páginas de secção) dos próprios sites, para noticias.json.
 Escreve também filmes.json: o cinema português que está grátis na RTP Play e, com a chave do TMDB, as próximas estreias
 e onde ver em casa cada filme."""
-import json, hashlib, html, os, paginas, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import glob, json, hashlib, html, os, paginas, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
@@ -360,6 +360,8 @@ def atualizar_filmes(chave):
             continue
         filmes[nome] = novo
         print(f"filmes.json, {nome}: {len(novo['filmes'] if nome == 'rtp' else novo)} títulos.")
+    # fotografias que o dono do site carregou na raiz (foto-<id>.jpg): substituem as de outros sites
+    filmes["fotos"] = sorted(f[5:-4] for f in glob.glob("foto-*.jpg"))
     with open("filmes.json", "w", encoding="utf-8") as f:
         json.dump(filmes, f, ensure_ascii=False, indent=1)
 
