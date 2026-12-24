@@ -1261,6 +1261,109 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
   .mini-logo { left: 50%; bottom: 13px; width: 132px; transform: translateX(-50%); }
   .masthead.colado .mini-logo { visibility: visible; opacity: 1; }
 }
+
+/* ==================== JOGAR: bilhete no início, filme do dia, Caderneta e "O que vejo hoje?" ==================== */
+.novo { margin-left: 5px; padding: 2px 4px; vertical-align: top; background: var(--vermelho); color: #fff; font: 700 8.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.jg-so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.jg-titulo { display: block; margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 60%; text-transform: uppercase; line-height: .92; }
+.jg-vermelho { position: relative; overflow: hidden; background: #7a1c1c; color: #fff; }
+.jg-vermelho::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 215deg at 100% 0, transparent 0 8deg, rgba(255,255,255,.13) 8deg 30deg, transparent 30deg); pointer-events: none; }
+button.jg-vermelho:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.jg-canhoto { position: relative; color: var(--ink); }
+.jg-canhoto::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: -7px; height: 14px; background: radial-gradient(circle, var(--bg) 5px, transparent 5.5px) 0 0 / 22px 14px space no-repeat; }
+.jg-cta { min-height: 40px; padding: 0 16px; background: #7a1c1c; color: #fff; font: 700 12px var(--font-body); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.jg-lk { min-height: 40px; font: 700 11.5px var(--font-body); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.jg-lk:hover { color: var(--accent-texto); }
+.jg-meta { margin: 6px 0 0; font: 700 12.5px var(--font-body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.jg-texto { margin: 8px 0 0; font: 500 16px/1.5 var(--font-body); color: var(--ink-soft); }
+.jg-accoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.jg-accoes .poster-imdb-btn, #filmBox .jg-accoes .poster-imdb-btn { display: inline-flex; align-items: center; min-height: 40px; margin: 0; align-self: auto; }
+
+.jg-bil { display: flex; flex-direction: column; margin: -8px 0 18px; background: var(--surface); }
+.jg-bil-cima { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 16px 16px; text-align: left; }
+.jg-bil .jg-titulo { font-size: clamp(2.1rem, 10.3vw, 2.5rem); }
+.jg-bil-pista { margin-top: 5px; font: 500 14px/1.35 var(--font-body); opacity: .92; }
+.jg-bil .jg-canhoto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 13px 16px 7px; }
+@media (min-width: 1100px) {
+  .jg-bil { flex-direction: row; margin-top: -22px; }
+  .jg-bil-cima { flex: 1; flex-direction: row; align-items: baseline; gap: 24px; padding: 14px 28px; }
+  .jg-bil .jg-titulo { font-size: 42px; }
+  .jg-bil-pista { margin: 0; font-size: 15px; }
+  .jg-bil .jg-canhoto { flex-wrap: nowrap; gap: 28px; padding: 8px 22px 8px 30px; }
+  .jg-bil .jg-canhoto::before { right: auto; bottom: 0; top: 0; left: -7px; width: 14px; height: auto; background: radial-gradient(circle, var(--bg) 5px, transparent 5.5px) 0 0 / 14px 19px no-repeat space; }
+}
+
+.jg-abas { margin: -8px 0 18px; }
+.jg-jogo { max-width: 620px; margin: 0 auto; background: var(--surface); }
+.jg-jogo .jg-vermelho { padding: 16px 18px 22px; }
+.jg-jogo .jg-titulo { font-size: clamp(2.6rem, 11.5vw, 4rem); }
+.jg-sub { position: relative; margin: 8px 0 0; font: 500 14px var(--font-body); opacity: .92; }
+.jg-jogo .jg-canhoto { padding: 18px 18px 18px; }
+.jg-pistas { list-style: none; margin: 0 0 16px; padding: 0; }
+.jg-pistas li { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 8px; min-height: 46px; padding: 8px 0; border-bottom: 1px solid var(--rule-light); font: 500 16px/1.4 var(--font-body); }
+.jg-pistas b { font: 800 28px/1 var(--font-display); font-stretch: 60%; color: var(--accent-texto); }
+.jg-pistas .nova { animation: jg-entra .45s cubic-bezier(.22,1,.36,1) both; }
+.jg-mascara { font-family: var(--font-mono); letter-spacing: .1em; overflow-wrap: anywhere; }
+@keyframes jg-entra { from { opacity: 0; transform: translateX(-20px); } }
+.jg-form { display: flex; gap: 8px; scroll-margin-top: 70px; }
+.jg-form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; background: var(--bg); color: var(--ink); border: 2px solid var(--ink); border-radius: 0; font: 500 16px var(--font-body); }
+.jg-form .jg-cta { min-height: 46px; }
+.jg-sug { list-style: none; margin: 0; padding: 0; }
+.jg-sug button { display: block; width: 100%; padding: 11px 12px; text-align: left; background: var(--bg); border: 1px solid var(--rule-light); border-top: 0; font: 500 15px var(--font-body); }
+.jg-sug button:hover, .jg-sug button:focus-visible { background: var(--vermelho); color: #fff; }
+.jg-passar { text-decoration: underline; text-underline-offset: 3px; }
+.jg-estado { margin: 8px 0 0; font: 700 15px/1.4 var(--font-body); }
+.jg-estado:empty { margin: 0; }
+.jg-tentativas { display: flex; gap: 6px; margin-top: 10px; }
+.jg-tentativas i { flex: 1; max-width: 44px; height: 8px; background: var(--rule-light); }
+.jg-tentativas .errou { background: var(--vermelho); }
+.jg-tentativas .certa { background: #1f7a4a; }
+@media (min-width: 900px) {
+  .jg-jogo { display: grid; grid-template-columns: 36% 1fr; max-width: 1000px; }
+  .jg-jogo .jg-vermelho { padding: 24px 28px; }
+  .jg-jogo .jg-vermelho .jg-titulo { font-size: 4rem; }
+  .jg-jogo .jg-canhoto { padding: 8px 28px 20px 32px; }
+  .jg-jogo .jg-canhoto::before { right: auto; bottom: 0; top: 0; left: -7px; width: 14px; height: auto; background: radial-gradient(circle, var(--bg) 5px, transparent 5.5px) 0 0 / 14px 19px no-repeat space; }
+}
+.jg-resposta { margin-top: 18px; }
+.jg-resposta .jg-titulo { font-size: clamp(2.2rem, 9vw, 3.2rem); color: var(--accent-texto); }
+.jg-carimbo { display: inline-block; margin: 0 0 12px; padding: 3px 12px; border: 3px solid currentColor; color: #1f7a4a; font: 800 24px var(--font-display); font-stretch: 70%; text-transform: uppercase; transform: rotate(-5deg); animation: jg-carimbo .45s cubic-bezier(.22,1.4,.36,1) both; }
+html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
+.jg-carimbo.falhou, html[data-theme="dark"] .jg-carimbo.falhou { color: var(--accent-texto); }
+@keyframes jg-carimbo { from { opacity: 0; transform: rotate(-5deg) scale(1.9); } }
+
+.jg-prog { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.jg-conta { margin: 0; font: 800 4rem/.9 var(--font-display); font-stretch: 60%; color: var(--vermelho); }
+.jg-conta small { font-size: 1.5rem; text-transform: uppercase; color: var(--ink); }
+.jg-barra { height: 10px; margin-bottom: 12px; background: var(--rule-light); }
+.jg-barra i { display: block; width: 0; height: 100%; background: var(--vermelho); transition: width .4s ease; }
+.jg-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 10px; list-style: none; margin: 16px 0 0; padding: 0; }
+.jg-cromo { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; width: 100%; height: 100%; min-height: 134px; padding: 10px; text-align: left; background: var(--surface); color: var(--ink); border: 3px solid var(--img-border); transition: transform .2s ease; }
+.jg-cromo:hover { transform: translateY(-3px) rotate(-.6deg); }
+.jg-cromo small { font: 600 11px var(--font-mono); color: var(--muted); }
+.jg-cromo strong { font: 800 1.45rem/.98 var(--font-display); font-stretch: 62%; text-transform: uppercase; }
+.jg-cromo.visto { background: var(--vermelho); color: #fff; }
+.jg-cromo.visto small { color: #fff; }
+.jg-selo { position: absolute; top: 6px; right: 6px; padding: 2px 6px; border: 2px solid #fff; font: 700 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; transform: rotate(7deg); }
+#filmBox .jg-titulo { margin: 4px 0 0; font-size: 2.6rem; }
+
+.jg-hoje { margin: 0 0 28px; padding: 16px 16px 18px; background: #111110; color: #f3f2ed; border: 5px solid var(--img-border); }
+.jg-hoje :focus-visible { outline-color: #fff; }
+.jg-hoje > h2 { font-size: 2.7rem; }
+.jg-hoje > p { margin: 8px 0 0; font: 500 14.5px/1.45 var(--font-body); }
+.jg-humores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.jg-humores button { min-height: 40px; padding: 0 13px; border: 1px solid #ffffff66; font: 700 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.jg-humores button[aria-pressed="true"] { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+.jg-sugestao:not(:empty) { margin-top: 14px; padding-top: 14px; border-top: 1px solid #ffffff33; }
+.jg-sugestao .jg-titulo { font-size: 2.2rem; }
+.jg-sugestao .jg-meta { color: #b9b7ae; }
+.jg-sugestao .jg-texto { color: #f3f2ed; }
+.jg-sugestao .poster-imdb-btn { background: transparent; color: #f3f2ed; border-color: #ffffff55; border-left-color: var(--vermelho); }
+@media (prefers-reduced-motion: reduce) {
+  .jg-pistas .nova, .jg-carimbo { animation: none; }
+  .jg-barra i, .jg-cromo { transition: none; }
+  .jg-cromo:hover { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -1299,6 +1402,7 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
 
       <nav class="primary-nav" aria-label="Secções principais">
         <button type="button" class="nav-btn is-active" data-view="inicio">Início</button>
+        <button type="button" class="nav-btn" data-view="jogar">Jogar<span class="novo">novo</span></button>
         <button type="button" class="nav-btn" data-view="cinema">Cinema</button>
         <button type="button" class="nav-btn" data-view="series">Séries</button>
         <button type="button" class="nav-btn" data-view="televisao">Televisão</button>
@@ -1316,6 +1420,7 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-nav-list">
         <button type="button" class="nav-btn is-active" data-view="inicio">Início</button>
+        <button type="button" class="nav-btn" data-view="jogar">Jogar<span class="novo">novo</span></button>
         <button type="button" class="nav-btn" data-view="cinema">Cinema</button>
         <button type="button" class="nav-btn" data-view="series">Séries</button>
         <button type="button" class="nav-btn" data-view="televisao">Televisão</button>
@@ -1350,6 +1455,17 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
   <main class="wrap">
     <!-- 1. INÍCIO -->
     <section class="view is-active" id="view-inicio">
+      <div class="jg-bil">
+        <button type="button" class="jg-bil-cima jg-vermelho" data-view="jogar">
+          <span class="jg-titulo">Que filme é este?</span>
+          <span class="jg-bil-pista" id="jgPista1">Um filme português por dia. Adivinhe o de hoje.</span>
+        </button>
+        <div class="jg-canhoto">
+          <button type="button" class="jg-cta" data-view="jogar" id="jgBotao">Adivinhar</button>
+          <button type="button" class="jg-lk" data-view="caderneta">Caderneta →</button>
+          <button type="button" class="jg-lk" data-view="ondever">O que vejo? →</button>
+        </div>
+      </div>
       <div id="homeHero"></div>
 
       <div class="section-head" style="margin-bottom:0">
@@ -1404,6 +1520,62 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
         </div>
         <div class="festivals-grid is-teaser" id="homeFestivalsTeaser"></div>
       </div>
+    </section>
+
+    <!-- JOGAR: o filme do dia -->
+    <section class="view" id="view-jogar">
+      <div class="section-head">
+        <div class="section-head-left">
+          <div class="section-kicker">Um filme português por dia</div>
+          <h1>Jogar</h1>
+        </div>
+        <span class="section-kicker is-muted" id="jgSerie"></span>
+      </div>
+      <div class="filter-row jg-abas">
+        <button type="button" class="filter-btn is-active" data-view="jogar" aria-current="page">Filme do dia</button>
+        <button type="button" class="filter-btn" data-view="caderneta">A Caderneta</button>
+      </div>
+      <div class="jg-jogo">
+        <div class="jg-vermelho">
+          <h2 class="jg-titulo">Que filme é este?</h2>
+          <p class="jg-sub" id="jgData"></p>
+        </div>
+        <div class="jg-canhoto">
+          <ol class="jg-pistas" id="jgPistas" aria-label="Pistas"></ol>
+          <div id="jgJogada">
+            <form class="jg-form" id="jgForm" autocomplete="off">
+              <input id="jgNome" type="text" placeholder="Nome do filme" aria-label="Nome do filme" autocapitalize="off" enterkeyhint="send">
+              <button type="submit" class="jg-cta">Tentar</button>
+            </form>
+            <ul class="jg-sug" id="jgSug" aria-label="Filmes que correspondem"></ul>
+            <button type="button" class="jg-lk jg-passar" id="jgPassar">Não sei, mostrar outra pista</button>
+          </div>
+          <p class="jg-estado" id="jgEstado" role="status"></p>
+          <div class="jg-tentativas" id="jgTentativas" aria-hidden="true"></div>
+          <div id="jgFim"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOGAR: a Caderneta -->
+    <section class="view" id="view-caderneta">
+      <div class="section-head">
+        <div class="section-head-left">
+          <div class="section-kicker">50 filmes portugueses</div>
+          <h1>Jogar</h1>
+        </div>
+      </div>
+      <div class="filter-row jg-abas">
+        <button type="button" class="filter-btn" data-view="jogar">Filme do dia</button>
+        <button type="button" class="filter-btn is-active" data-view="caderneta" aria-current="page">A Caderneta</button>
+      </div>
+      <div class="jg-prog">
+        <p class="jg-conta" id="jgConta" role="status"></p>
+        <button type="button" class="poster-imdb-btn" id="jgPartilharCaderneta">Partilhar</button>
+      </div>
+      <div class="jg-barra" aria-hidden="true"><i id="jgBarra"></i></div>
+      <p class="fest-about">Quantos já viu? Toque num filme para saber mais e marcá-lo. Fica guardado só neste navegador.</p>
+      <ul class="jg-grelha" id="jgGrelha"></ul>
     </section>
 
     <!-- 2. CINEMA -->
@@ -1545,6 +1717,19 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
         <span class="section-kicker is-muted" id="ondeverCount"></span>
       </div>
       <p class="fest-about">Onde encontrar cinema, séries e televisão portuguesa para ver em casa.</p>
+      <div class="jg-hoje">
+        <h2 class="jg-titulo">O que vejo hoje?</h2>
+        <p>Escolha a disposição e sugerimos um filme português.</p>
+        <div class="jg-humores" role="group" aria-label="Disposição">
+          <button type="button" data-humor="rir" aria-pressed="false">Rir</button>
+          <button type="button" data-humor="emocionar" aria-pressed="false">Emoção</button>
+          <button type="button" data-humor="suspense" aria-pressed="false">Suspense</button>
+          <button type="button" data-humor="musica" aria-pressed="false">Música</button>
+          <button type="button" data-humor="historia" aria-pressed="false">História</button>
+          <button type="button" data-humor="diferente" aria-pressed="false">Algo diferente</button>
+        </div>
+        <div class="jg-sugestao" id="jgSugestao" aria-live="polite"></div>
+      </div>
       <div class="festivals-grid plataformas" id="plataformasGrid"></div>
       <div id="ondeverTitulos"></div>
     </section>
@@ -1580,10 +1765,10 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
       <div class="sobre">
         <p class="fest-about">Atualizado a 24 de dezembro de 2026. O CinePortugal não tem contas, publicidade, estatísticas de visitas nem cookies próprios. Não pedimos nomes, emails ou outros dados.</p>
         <h2 class="article-sec-label">O que fica no seu aparelho</h2>
-        <p class="fest-about">Se mudar entre o tema claro e o escuro, essa escolha fica guardada no seu navegador, para o site abrir como a deixou. Não é enviada a ninguém.</p>
-        <p><button type="button" class="poster-imdb-btn" id="apagarDados">Apagar a escolha guardada</button> <span id="apagarEstado" role="status"></span></p>
+        <p class="fest-about">Se mudar entre o tema claro e o escuro, essa escolha fica guardada no seu navegador, para o site abrir como a deixou. O mesmo acontece com o jogo do filme do dia, a sua série de vitórias e os filmes que marca na Caderneta. Nada disto é enviado a ninguém.</p>
+        <p><button type="button" class="poster-imdb-btn" id="apagarDados">Apagar o que está guardado</button> <span id="apagarEstado" role="status"></span></p>
         <h2 class="article-sec-label">Cookies</h2>
-        <p class="fest-about">O CinePortugal não usa cookies próprios nem ferramentas de publicidade ou de estatística. A escolha do tema só é guardada quando a faz. Por isso não há aviso de cookies para aceitar.</p>
+        <p class="fest-about">O CinePortugal não usa cookies próprios nem ferramentas de publicidade ou de estatística. Só fica guardado o que escolhe fazer: o tema, o jogo e a Caderneta. Por isso não há aviso de cookies para aceitar.</p>
         <h2 class="article-sec-label">Pesquisa</h2>
         <p class="fest-about">A pesquisa é feita no seu aparelho: o que escreve não é enviado nem guardado.</p>
         <h2 class="article-sec-label">Serviços externos</h2>
@@ -2291,6 +2476,8 @@ let revealObserver = null;
 
 const VIEW_TITLES = {
   inicio: "CinePortugal — Cinema e Audiovisual Português",
+  jogar: "Que filme é este? — CinePortugal",
+  caderneta: "A Caderneta — CinePortugal",
   cinema: "Cinema — CinePortugal",
   series: "Séries — CinePortugal",
   televisao: "Televisão — CinePortugal",
@@ -2406,13 +2593,14 @@ const hojeISO = () => new Date().toLocaleDateString("sv-SE");
 
 /* ==================== PARTILHAR E GUARDAR NO CALENDÁRIO ==================== */
 const urlSite = hash => location.origin + location.pathname + hash;
-async function partilhar(title, url, botao) {
+async function partilhar(title, url, botao, text) {
   if (navigator.share) {
-    try { return await navigator.share({ title, url }); }
+    try { return await navigator.share(text ? { title, text, url } : { title, url }); }
     catch (e) { if (e.name === "AbortError") return; }
   }
-  try { await navigator.clipboard.writeText(url); botao.textContent = "Ligação copiada"; }
-  catch (e) { prompt("Copie a ligação:", url); }
+  const copia = text ? `${text}\n${url}` : url;
+  try { await navigator.clipboard.writeText(copia); botao.textContent = text ? "Copiado" : "Ligação copiada"; }
+  catch (e) { prompt("Copie:", copia); }
 }
 const soDigitos = iso => iso.replaceAll("-", "");
 const diaSeguinte = iso => new Date(Date.parse(iso) + 864e5).toISOString().slice(0, 10);
@@ -3869,7 +4057,7 @@ function openView(viewName) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("is-active"));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add("is-active");
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("is-active", b.dataset.view === viewName));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("is-active", b.dataset.view === (viewName === "caderneta" ? "jogar" : viewName)));
   document.getElementById("mobileDrawer").classList.remove("is-open");
   document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
   document.getElementById("breakingDrawer").classList.remove("is-open");
@@ -4376,6 +4564,281 @@ document.addEventListener("DOMContentLoaded", () => {
 (() => {
   const main = document.querySelector("main"), open = window.openView;
   window.openView = function (...a) { const r = open.apply(this, a); main.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "ease-out" }); return r; };
+})();
+</script>
+<script>
+/* ==================== JOGAR: o filme do dia, a Caderneta e "O que vejo hoje?" ==================== */
+(() => {
+  // [título, ano, realização, elenco, história, disposição], por ordem de ano.
+  // Factos confirmados na filmspot.pt e noutras fontes a 24 de dezembro de 2026.
+  // A história não pode conter palavras do título (há uma verificação em baixo).
+  const F = [
+    ["A Canção de Lisboa", 1933, "Cottinelli Telmo", "Vasco Santana e Beatriz Costa", "Um estudante de Medicina que pouco liga aos estudos namora uma costureira.", "rir"],
+    ["O Pai Tirano", 1941, "António Lopes Ribeiro", "Vasco Santana, Ribeirinho e Leonor Maia", "Um empregado de sapataria esconde da rapariga de quem gosta que faz teatro amador.", "rir"],
+    ["Aniki Bóbó", 1942, "Manoel de Oliveira", "Nascimento Fernandes, Fernanda Matos e Horácio Silva", "Dois miúdos do Porto disputam a atenção da mesma menina, e um deles rouba uma boneca para a conquistar.", "emocionar"],
+    ["O Pátio das Cantigas", 1942, "Francisco Ribeiro (Ribeirinho)", "Vasco Santana, António Silva e Ribeirinho", "A vida de um bairro popular da capital em pleno tempo dos Santos Populares.", "rir"],
+    ["O Costa do Castelo", 1943, "Arthur Duarte", "António Silva, Milú e Curado Ribeiro", "Um rapaz rico faz-se passar por motorista para se aproximar de uma rapariga e vai viver na pensão dos padrinhos dela.", "rir"],
+    ["A Menina da Rádio", 1944, "Arthur Duarte", "Maria Matos, António Silva e Maria Eugénia", "Dois comerciantes vizinhos que não se podem ver têm filhos apaixonados e com jeito para a música.", "musica"],
+    ["O Leão da Estrela", 1947, "Arthur Duarte", "António Silva, Milú e Maria Eugénia", "Um adepto fanático do Sporting leva a família ao Porto e finge ser rico.", "rir"],
+    ["Os Verdes Anos", 1963, "Paulo Rocha", "Rui Gomes e Isabel Ruth", "Um jovem sapateiro chegado da província conhece uma empregada doméstica.", "emocionar"],
+    ["Belarmino", 1964, "Fernando Lopes", "Baptista-Bastos e Albano Martins", "Retrato, entre o documentário e a ficção, de um antigo pugilista.", "diferente"],
+    ["Kilas, o Mau da Fita", 1980, "José Fonseca e Costa", "Mário Viegas e Lia Gama", "Um pequeno vigarista que imita os gangsters do cinema mete-se numa teia de espiões.", "rir"],
+    ["A Ilha dos Amores", 1982, "Paulo Rocha", "Luís Miguel Cintra, Clara Joana e Zita Duarte", "Inspirado na vida do escritor Wenceslau de Moraes, que trocou Portugal pelo Japão.", "historia"],
+    ["O Lugar do Morto", 1984, "António-Pedro Vasconcelos", "Ana Zanatti, Pedro Oliveira e Teresa Madruga", "Um jornalista adormece no carro junto ao mar e acorda no meio de um crime.", "suspense"],
+    ["Recordações da Casa Amarela", 1989, "João César Monteiro", "João César Monteiro, Manuela de Freitas e Luís Miguel Cintra", "Um pobre diabo de meia-idade vive numa pensão barata da zona ribeirinha, de onde acaba expulso.", "diferente"],
+    ["Vale Abraão", 1993, "Manoel de Oliveira", "Leonor Silveira, Luís Miguel Cintra e Ruy de Carvalho", "Ema, presa a um casamento sem amor, tem três amantes e uma desilusão que não passa.", "diferente"],
+    ["Casa de Lava", 1994, "Pedro Costa", "Inês de Medeiros, Isaach de Bankolé e Pedro Hestnes", "Uma enfermeira acompanha um operário em coma no regresso a Cabo Verde.", "diferente"],
+    ["Três Irmãos", 1994, "Teresa Villaverde", "Maria de Medeiros e Marcello Urgeghe", "Uma rapariga de vinte anos não consegue viver como as pessoas da sua idade.", "diferente"],
+    ["Adão e Eva", 1995, "Joaquim Leitão", "Maria de Medeiros, Joaquim de Almeida e Karra Elejalde", "Uma repórter de televisão que quer ter um filho sozinha seduz um homem.", "emocionar"],
+    ["Tentação", 1997, "Joaquim Leitão", "Joaquim de Almeida, Cristina Câmara e Diogo Infante", "O padre de uma aldeia do Norte vê a sua vida virada do avesso por uma jovem marginalizada.", "emocionar"],
+    ["Os Mutantes", 1998, "Teresa Villaverde", "Ana Moreira, Alexandre Pinto e Nelson Varela", "Três jovens à margem fazem da rua a sua casa.", "emocionar"],
+    ["Zona J", 1998, "Leonel Vieira", "Félix Fontoura, Núria Madruga e Ivo Canelas", "Um rapaz negro de Chelas apaixona-se por uma rapariga branca.", "emocionar"],
+    ["Jaime", 1999, "António-Pedro Vasconcelos", "Saúl Fonseca, Fernanda Serrano e Nicolau Breyner", "Um rapaz de 13 anos do Porto procura trabalho, às escondidas da mãe, para voltar a juntar os pais.", "emocionar"],
+    ["Capitães de Abril", 2000, "Maria de Medeiros", "Stefano Accorsi, Maria de Medeiros e Joaquim de Almeida", "O dia em que os militares derrubaram a ditadura.", "historia"],
+    ["Balas & Bolinhos", 2001, "Luís Ismael", "Luís Ismael, J. D. Duarte, João Pires e Jorge Neto", "Acabado de sair da prisão, um bandido junta os velhos amigos para um novo assalto.", "rir"],
+    ["O Delfim", 2002, "Fernando Lopes", "Rogério Samora, Alexandra Lencastre e Isabel Ruth", "No fim dos anos 60, o senhor de uma lagoa vê desabar o mundo em que mandava.", "historia"],
+    ["Alice", 2005, "Marco Martins", "Nuno Lopes e Beatriz Batarda", "Depois de a filha desaparecer, um pai percorre a cidade à procura dela, dia após dia.", "emocionar"],
+    ["O Crime do Padre Amaro", 2005, "Carlos Coelho da Silva", "Jorge Corrula, Soraia Chaves e Nicolau Breyner", "Adaptação de Eça de Queirós sobre o amor proibido de um jovem sacerdote.", "emocionar"],
+    ["Coisa Ruim", 2006, "Tiago Guedes e Frederico Serra", "Adriano Luz, Manuela Couto e Sara Carinhas", "Um professor herda uma casa numa aldeia e, com ela, uma maldição.", "suspense"],
+    ["Filme da Treta", 2006, "José Sacramento", "José Pedro Gomes e António Feio", "A dupla Zezé e Tóni salta do palco e da televisão para o cinema.", "rir"],
+    ["Amália", 2008, "Carlos Coelho da Silva", "Sandra Barata Belo e Carla Chambel", "A vida da mais famosa fadista portuguesa.", "musica"],
+    ["Aquele Querido Mês de Agosto", 2008, "Miguel Gomes", "Sónia Bandeira e Fábio Oliveira", "No verão do interior, entre festas e bandas, o documentário mistura-se com a ficção.", "musica"],
+    ["Mistérios de Lisboa", 2010, "Raúl Ruiz", "Adriano Luz, Maria João Bastos e Clotilde Hesme", "Um órfão de um colégio interno descobre uma teia de identidades escondidas.", "historia"],
+    ["Sangue do Meu Sangue", 2011, "João Canijo", "Rita Blanco, Anabela Moreira e Cleia Almeida", "Num bairro municipal, uma mãe e uma tia estão dispostas a tudo para salvar a filha e o sobrinho.", "emocionar"],
+    ["Florbela", 2012, "Vicente Alves do Ó", "Dalila Carmo, Albano Jerónimo e Ivo Canelas", "Uma poetisa inquieta tenta, num novo casamento, voltar a escrever.", "emocionar"],
+    ["Tabu", 2012, "Miguel Gomes", "Teresa Madruga, Laura Soveral e Ana Moreira", "A morte de uma idosa revela uma história de amor e crime passada em África.", "diferente"],
+    ["A Gaiola Dourada", 2013, "Ruben Alves", "Rita Blanco, Joaquim de Almeida e Roland Giraud", "Um casal de emigrantes em Paris recebe uma herança em Portugal.", "rir"],
+    ["Os Maias", 2014, "João Botelho", "Maria Flor, Rita Blanco e Filipe Vargas", "Um avô, o neto médico e a decadência de uma família, tirado de um romance de Eça.", "historia"],
+    ["Cartas da Guerra", 2016, "Ivo M. Ferreira", "Miguel Nunes, Margarida Vila-Nova e Ricardo Pereira", "Em 1971, um médico mobilizado para Angola escreve à mulher.", "historia"],
+    ["O Ornitólogo", 2016, "João Pedro Rodrigues", "Paul Hamy e Xelo Cagiao", "Um observador de aves é arrastado por um rio no Norte e entra numa floresta cheia de provações.", "diferente"],
+    ["São Jorge", 2016, "Marco Martins", "Nuno Lopes, Beatriz Batarda e Gonçalo Waddington", "Nos anos da troika, um pugilista desempregado faz de tudo para não perder o filho e a mulher.", "emocionar"],
+    ["A Fábrica de Nada", 2017, "Pedro Pinho", "Carla Galvão, Dinis Gomes e Américo Silva", "Operários descobrem que a administração está a levar as máquinas e ficam a guardá-las, sem trabalho para fazer.", "diferente"],
+    ["Raiva", 2018, "Sérgio Tréfaut", "Sergi López, Adriano Luz e Luís Miguel Cintra", "Alentejo, 1950: numa só noite há vários assassinatos a sangue-frio.", "suspense"],
+    ["A Herdade", 2019, "Tiago Guedes", "Albano Jerónimo, Sandra Faleiro e Miguel Borges", "A saga da família dona de um dos maiores latifúndios da Europa, a sul do Tejo.", "historia"],
+    ["Variações", 2019, "João Maia", "Sérgio Praia, Filipe Duarte e Victoria Guerra", "Um barbeiro de Lisboa que não sabia uma nota de música quer ser cantor.", "musica"],
+    ["Vitalina Varela", 2019, "Pedro Costa", "Ventura, entre outros", "Uma cabo-verdiana chega a Portugal três dias depois do funeral do marido.", "diferente"],
+    ["Listen", 2020, "Ana Rocha de Sousa", "Lúcia Moniz, Sophia Myles e Ruben Garcia", "Um casal português nos arredores de Londres luta para que os serviços sociais não separem a família.", "emocionar"],
+    ["Bem Bom", 2021, "Patrícia Sequeira", "Bárbara Branco, Lia Carvalho e Ana Marta Ferreira", "Em 1979, quatro raparigas formam um grupo que escandaliza e conquista o país.", "musica"],
+    ["Alma Viva", 2022, "Cristèle Alves Meira", "Ana Padrão e Pedro Lacerda", "Numa aldeia de Trás-os-Montes, uma menina é assombrada pelo espírito da avó.", "suspense"],
+    ["Restos do Vento", 2022, "Tiago Guedes", "Albano Jerónimo, Nuno Lopes e Isabel Abreu", "Uma tradição pagã numa vila do interior deixa marcas que regressam 25 anos depois.", "suspense"],
+    ["Mal Viver", 2023, "João Canijo", "Anabela Moreira, Rita Blanco e Madalena Almeida", "Várias mulheres da mesma família gerem um hotel decadente na costa norte.", "diferente"],
+    ["Grand Tour", 2024, "Miguel Gomes", "Gonçalo Waddington, Crista Alfaiate e Teresa Madruga", "Em 1917, um funcionário britânico foge pela Ásia da noiva, que vai atrás dele.", "historia"]
+  ];
+  const MAX = 5;
+  const chave = t => slug(t.replace("&", "e"));
+  // 17 e 50 não têm divisores comuns: em 50 dias seguidos saem os 50 filmes, sem repetir
+  const filmeDoDia = d => F[(d * 17 + 13) % F.length];
+  const porChave = k => F.find(f => chave(f[0]) === k);
+
+  console.assert(F.length === 50 && new Set(F.map(f => chave(f[0]))).size === 50, "Jogar: a lista tem de ter 50 filmes diferentes");
+  console.assert(new Set(Array.from({ length: 50 }, (_, d) => filmeDoDia(d))).size === 50, "Jogar: há filmes que nunca saem");
+  console.assert(F.every(f => {
+    const pistas = semAcentos(`${f[3]} ${f[4]}`).split(/[^a-z0-9]+/);
+    return semAcentos(f[0]).split(/[^a-z0-9]+/).every(p => p.length < 4 || !pistas.includes(p));
+  }), "Jogar: há uma pista que entrega o título");
+
+  const el = id => document.getElementById(id);
+  const ler = (k, vazio) => { try { return JSON.parse(localStorage.getItem(k)) ?? vazio; } catch (e) { return vazio; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const hoje = () => Math.floor(Date.parse(hojeISO()) / 864e5);
+  const dataLonga = () => new Date().toLocaleDateString("pt-PT", { day: "numeric", month: "long" });
+  const trailer = f => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${f[0]} ${f[1]} trailer`)}`;
+
+  // fica em memória: se o navegador não deixar guardar, o jogo funciona na mesma até fechar a página
+  let jogo = null, serie = ler("cinept_serie", null), vistos = new Set(ler("cinept_vistos", [])), sugestao = null;
+  const carregar = () => {
+    const d = hoje(), g = ler("cinept_jogo", null);
+    if (g && g.dia === d && Array.isArray(g.p)) jogo = g;
+    else if (!jogo || jogo.dia !== d) jogo = { dia: d, p: [] };
+  };
+  const estadoDoJogo = () => {
+    const f = filmeDoDia(jogo.dia), ganhou = jogo.p.includes(chave(f[0]));
+    return { f, ganhou, fim: ganhou || jogo.p.length >= MAX };
+  };
+
+  /* ---------- o filme do dia ---------- */
+  const textoPista = (f, i) => {
+    if (i === 0) return `É um filme de ${f[1]}.`;
+    if (i === 1) return esc(f[4]);
+    if (i === 2) return `Com ${esc(f[3])}.`;
+    if (i === 3) return `Realização de ${esc(f[2])}.`;
+    const palavras = f[0].match(/[\p{L}\p{N}]+/gu);
+    const mascara = f[0].replace(/[\p{L}\p{N}]+/gu, p => p[0] + "_".repeat(p.length - 1));
+    return `O título: <span class="jg-mascara" aria-hidden="true">${esc(mascara)}</span><span class="jg-so-leitor">${palavras.length} ${palavras.length === 1 ? "palavra, começada" : "palavras, começadas"} por ${palavras.map(p => p[0]).join(", ")}</span>`;
+  };
+
+  function pintarJogo(nova) {
+    const { f, ganhou, fim } = estadoDoJogo();
+    const n = fim ? MAX : jogo.p.length + 1;
+    el("jgData").textContent = `O filme de ${dataLonga()}. Tem ${MAX} tentativas e uma pista a mais de cada vez.`;
+    el("jgPistas").innerHTML = Array.from({ length: n }, (_, i) =>
+      `<li${i === nova ? ' class="nova"' : ""}><b aria-hidden="true">${i + 1}</b><span>${textoPista(f, i)}</span></li>`).join("");
+    el("jgJogada").hidden = fim;
+    el("jgEstado").classList.toggle("jg-so-leitor", fim);
+    el("jgTentativas").innerHTML = Array.from({ length: MAX }, (_, i) =>
+      `<i class="${i >= jogo.p.length ? "" : jogo.p[i] === chave(f[0]) ? "certa" : "errou"}"></i>`).join("");
+    el("jgSerie").textContent = serie && serie.dia >= jogo.dia - 1 && serie.n > 1 ? `${serie.n} dias seguidos` : "";
+    el("jgFim").innerHTML = !fim ? "" : `<div class="jg-resposta">
+      <span class="jg-carimbo${ganhou ? "" : " falhou"}">${ganhou ? `Acertou à ${jogo.p.length}.ª` : "Ficou por adivinhar"}</span>
+      <h3 class="jg-titulo">${esc(f[0])}</h3>
+      <p class="jg-meta">${f[1]} · ${esc(f[2])}</p>
+      <p class="jg-texto">${esc(f[4])}</p>
+      <div class="jg-accoes">
+        <button type="button" class="poster-imdb-btn" data-resultado>Partilhar resultado</button>
+        ${botaoVisto(f)}
+        <a class="poster-imdb-btn" target="_blank" rel="noopener" href="${trailer(f)}">Trailer ↗</a>
+      </div>
+      <p class="jg-texto">Amanhã há outro filme.</p>
+    </div>`;
+    // o bilhete da página inicial acompanha o jogo
+    el("jgPista1").textContent = ganhou ? `Acertou à ${jogo.p.length}.ª pista. Amanhã há outro filme.`
+      : fim ? "Hoje ficou por adivinhar. Amanhã há outro filme."
+      : jogo.p.length ? `Já vai na pista ${n} de ${MAX}.` : `Pista 1: é um filme de ${f[1]}.`;
+    el("jgBotao").textContent = fim ? "Ver" : jogo.p.length ? "Continuar" : "Adivinhar";
+  }
+
+  function jogar(palpite) {
+    const antes = jogo.dia;
+    carregar();
+    if (jogo.dia !== antes) { el("jgEstado").textContent = "Já é um dia novo, com outro filme."; return pintarJogo(); }
+    const { f, fim } = estadoDoJogo();
+    if (fim) return pintarJogo();
+    if (palpite && jogo.p.includes(palpite)) { el("jgEstado").textContent = "Já tentou esse filme."; return; }
+    jogo.p.push(palpite);
+    guardar("cinept_jogo", jogo);
+    const depois = estadoDoJogo();
+    if (depois.ganhou) {
+      serie = { n: serie && serie.dia === jogo.dia - 1 ? serie.n + 1 : 1, dia: jogo.dia };
+      guardar("cinept_serie", serie);
+    }
+    el("jgNome").value = "";
+    el("jgSug").innerHTML = "";
+    el("jgEstado").textContent = depois.ganhou ? "Acertou!"
+      : depois.fim ? `Era «${f[0]}».`
+      : palpite ? `Não é «${porChave(palpite)[0]}». Aqui vai outra pista.` : "Aqui vai outra pista.";
+    pintarJogo(depois.fim ? -1 : jogo.p.length);
+  }
+
+  const correspondem = texto => {
+    const q = chave(texto);
+    return q.length < 2 ? [] : F.filter(f => chave(f[0]).includes(q) && !jogo.p.includes(chave(f[0]))).slice(0, 6);
+  };
+  el("jgNome").addEventListener("input", e => {
+    carregar();
+    el("jgSug").innerHTML = correspondem(e.target.value).map(f =>
+      `<li><button type="button" data-palpite="${chave(f[0])}">${esc(f[0])}</button></li>`).join("");
+  });
+  el("jgNome").addEventListener("focus", () => {
+    if (matchMedia("(pointer: coarse)").matches) setTimeout(() => el("jgForm").scrollIntoView({ block: "start", behavior: "smooth" }), 300);
+  });
+  el("jgForm").addEventListener("submit", e => {
+    e.preventDefault();
+    carregar();
+    const texto = el("jgNome").value, exato = porChave(chave(texto)), lista = correspondem(texto);
+    const escolha = exato || (lista.length === 1 ? lista[0] : null);
+    if (escolha) return jogar(chave(escolha[0]));
+    el("jgEstado").textContent = lista.length ? "Escolha um filme da lista." : "Esse filme não está na lista. Experimente outro nome.";
+  });
+  el("jgSug").addEventListener("click", e => {
+    const b = e.target.closest("[data-palpite]");
+    if (!b) return;
+    jogar(b.dataset.palpite);
+    // no telemóvel não se volta à caixa: o teclado taparia a pista nova
+    if (!matchMedia("(pointer: coarse)").matches && !estadoDoJogo().fim) el("jgNome").focus({ preventScroll: true });
+  });
+  el("jgPassar").addEventListener("click", () => jogar(""));
+  el("jgFim").addEventListener("click", e => {
+    const b = e.target.closest("[data-resultado]");
+    if (!b) return;
+    const { f, ganhou } = estadoDoJogo();
+    const quadrados = Array.from({ length: MAX }, (_, i) => i >= jogo.p.length ? "⬜" : jogo.p[i] === chave(f[0]) ? "🟩" : "🟥").join("");
+    partilhar("Que filme é este?", urlSite("#jogar"), b,
+      `Que filme é este? (${dataLonga()}) ${ganhou ? `Acertei à ${jogo.p.length}.ª pista.` : "Hoje não consegui."}\n${quadrados}`);
+  });
+
+  /* ---------- "já vi", a Caderneta e a ficha de cada filme ---------- */
+  function botaoVisto(f) {
+    const v = vistos.has(chave(f[0]));
+    return `<button type="button" class="poster-imdb-btn" data-ver="${chave(f[0])}" aria-pressed="${v}">${v ? "Já vi ✓" : "Já vi este filme"}</button>`;
+  }
+  const numero = f => `N.º ${String(F.indexOf(f) + 1).padStart(2, "0")} · ${f[1]}`;
+
+  function pintarCaderneta() {
+    el("jgConta").innerHTML = `${vistos.size} <small>de ${F.length} vistos</small>`;
+    el("jgBarra").style.width = `${vistos.size / F.length * 100}%`;
+    el("jgGrelha").innerHTML = F.map(f => {
+      const v = vistos.has(chave(f[0]));
+      return `<li><button type="button" class="jg-cromo${v ? " visto" : ""}" data-cromo="${chave(f[0])}">
+        <small>${numero(f)}</small><strong>${esc(f[0])}</strong>${v ? '<span class="jg-selo">Visto</span>' : ""}</button></li>`;
+    }).join("");
+  }
+
+  const caixa = el("filmBox");
+  el("jgGrelha").addEventListener("click", e => {
+    const b = e.target.closest("[data-cromo]");
+    if (!b) return;
+    const f = porChave(b.dataset.cromo);
+    caixa.innerHTML = `<p class="jg-meta">${numero(f)}</p><h3 class="jg-titulo">${esc(f[0])}</h3>
+      <p class="jg-meta">Realização de ${esc(f[2])}</p><p class="jg-texto">Com ${esc(f[3])}.</p><p class="jg-texto">${esc(f[4])}</p>
+      <div class="jg-accoes">${botaoVisto(f)}<a class="poster-imdb-btn" target="_blank" rel="noopener" href="${trailer(f)}">Trailer ↗</a>
+      <button type="button" class="poster-imdb-btn" data-f="fechar">Fechar</button></div>`;
+    caixa.showModal();
+    history.pushState({ filme: true }, ""); // o "voltar" do telemóvel fecha a ficha
+  });
+
+  // um só sítio trata o "já vi", esteja o botão no jogo, na ficha ou na sugestão
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-ver]");
+    if (!b) return;
+    const k = b.dataset.ver;
+    vistos.has(k) ? vistos.delete(k) : vistos.add(k);
+    guardar("cinept_vistos", [...vistos]);
+    document.querySelectorAll(`[data-ver="${k}"]`).forEach(x => {
+      x.setAttribute("aria-pressed", vistos.has(k));
+      x.textContent = vistos.has(k) ? "Já vi ✓" : "Já vi este filme";
+    });
+    pintarCaderneta();
+  });
+  el("jgPartilharCaderneta").addEventListener("click", e => partilhar("A Caderneta", urlSite("#caderneta"), e.currentTarget,
+    `Já vi ${vistos.size} dos ${F.length} filmes portugueses da Caderneta. E você?`));
+
+  /* ---------- "O que vejo hoje?" ---------- */
+  function sugerir(humor) {
+    const todos = F.filter(f => f[5] === humor);
+    // primeiro os que ainda não viu; nunca o mesmo duas vezes seguidas
+    const porVer = todos.filter(f => !vistos.has(chave(f[0])) && f !== sugestao);
+    const lista = porVer.length ? porVer : todos.filter(f => f !== sugestao);
+    const f = sugestao = lista[Math.floor(Math.random() * lista.length)];
+    el("jgSugestao").innerHTML = `<h3 class="jg-titulo">${esc(f[0])}</h3><p class="jg-meta">${f[1]} · ${esc(f[2])}</p><p class="jg-texto">${esc(f[4])}</p>
+      <div class="jg-accoes"><button type="button" class="poster-imdb-btn" data-outra="${humor}">Outra sugestão</button>${botaoVisto(f)}
+      <a class="poster-imdb-btn" target="_blank" rel="noopener" href="${trailer(f)}">Trailer ↗</a></div>`;
+  }
+  document.querySelector(".jg-hoje").addEventListener("click", e => {
+    const h = e.target.closest("[data-humor]"), outra = e.target.closest("[data-outra]");
+    if (h) {
+      document.querySelectorAll("[data-humor]").forEach(x => x.setAttribute("aria-pressed", x === h));
+      sugerir(h.dataset.humor);
+    } else if (outra) sugerir(outra.dataset.outra);
+  });
+
+  /* ---------- arranque ---------- */
+  const tudo = () => {
+    serie = ler("cinept_serie", serie);
+    vistos = new Set(ler("cinept_vistos", [...vistos]));
+    carregar();
+    pintarJogo();
+    pintarCaderneta();
+    if (ler("cinept_jogo", null)) document.querySelectorAll(".novo").forEach(x => x.remove());
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tudo(); }); // página deixada aberta de um dia para o outro
+  el("apagarDados").addEventListener("click", () => {
+    ["cinept_jogo", "cinept_serie", "cinept_vistos"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    jogo = serie = null;
+    vistos = new Set();
+    el("jgEstado").textContent = "";
+    tudo();
+  });
+  tudo();
 })();
 </script>
 </body>
