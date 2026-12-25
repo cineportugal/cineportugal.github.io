@@ -1,6 +1,7 @@
 # O que está no repositório mas não faz parte do site
 .git
 .github
+.claude
 .wrangler
 .assetsignore
 wrangler.jsonc
