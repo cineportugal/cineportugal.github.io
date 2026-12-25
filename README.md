@@ -1,3 +1,3 @@
 # cineportugal.github.io
 
-O site é publicado pelo GitHub Pages e, em teste, pela Cloudflare (`wrangler.jsonc`). Cada alteração no ramo `main` é publicada.
+O site está em https://cineportugal.pt, publicado pela Cloudflare (`wrangler.jsonc`), e também no GitHub Pages. Cada alteração no ramo `main` é publicada.

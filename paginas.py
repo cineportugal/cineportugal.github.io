@@ -6,8 +6,7 @@ import hashlib, html, json, pathlib, re, unicodedata
 RAIZ = pathlib.Path(__file__).parent
 PASTA = RAIZ / "noticias"
 FILMES = RAIZ / "filmes"
-CNAME = RAIZ / "CNAME"  # existe quando o site tiver domínio próprio
-SITE = "https://" + (CNAME.read_text().strip() if CNAME.exists() else "cineportugal.github.io")
+SITE = "https://cineportugal.pt"  # ligado na Cloudflare (wrangler.jsonc); não criar ficheiro CNAME
 ID = re.compile(r"auto-[0-9a-f]{10}")
 e = html.escape
 
