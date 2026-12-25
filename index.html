@@ -1393,6 +1393,23 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
   .jg-grelha.a-chegar li, .jg-cromo.colar:not(.com-foto), .jg-cromo.colar > img, .jg-cromo.colar .jg-selo { animation-name: aparece; }
   .jg-cromo:hover { transform: none; }
 }
+/* da Caderneta para o filme (caderneta.js): uma camada por cima da página, com uma peça por quadrado */
+.gt-camada { position: fixed; inset: 0; z-index: 850; overflow: hidden; pointer-events: none; perspective: 1500px; }
+.gt-fundo { position: absolute; inset: 0; background: var(--bg); }
+.gt-topo { position: absolute; left: 0; top: 0; }
+.gt-topo:not(.gt-pagina) > * { margin: 0; }
+.gt-pagina { z-index: 101; }
+.gt-peca { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; }
+.gt-frente, .gt-verso { position: absolute; margin: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gt-frente.jg-grelha { display: block; margin: 0; }
+.gt-frente .jg-cromo { transform: none; transition: none; animation: none; aspect-ratio: auto; }
+.gt-verso { overflow: hidden; background: #111110; transform: rotateY(180deg); }
+.gt-vermelha .gt-verso { background: var(--vermelho); }
+.gt-caixa { position: absolute; inset: 0; }
+.gt-bocado { position: absolute; max-width: none; object-fit: cover; }
+.gt-vazia { background: none !important; }
+.gt-vazia > img, .gt-vazia > .tinta { visibility: hidden; }
+
 /* ==================== ESTA SEMANA (início) ==================== */
 @property --abre { syntax: "<angle>"; inherits: false; initial-value: 30deg; }
 .sem { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 6px 0 46px; }
@@ -5577,5 +5594,10 @@ document.addEventListener("DOMContentLoaded", () => {
   tudo();
 })();
 </script>
+<!-- a passagem animada da Caderneta para o filme; sem estes ficheiros o site funciona na mesma -->
+<script src="gsap/gsap.min.js" defer></script>
+<script src="gsap/CustomEase.min.js" defer></script>
+<script src="gsap/SplitText.min.js" defer></script>
+<script src="caderneta.js" defer></script>
 </body>
 </html>
