@@ -20,6 +20,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>try { if (localStorage.getItem("cinept_theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
+<script>
+// pedidos já aqui, chegam enquanto o resto da página ainda se lê; "no-cache" pergunta se mudaram e só os descarrega de novo se for preciso
+const pedir = nome => fetch(nome, { cache: "no-cache" }).then(r => r.ok ? r.text() : "").catch(() => "");
+const PEDIDOS = { noticias: pedir("noticias.json"), filmes: pedir("filmes.json") };
+</script>
+<link rel="preload" href="fontes/anybody-700-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* letras OFL guardadas em fontes/: nada é pedido à Google */
 @font-face { font-family: 'Anybody'; font-style: normal; font-weight: 700 800; font-stretch: 60% 80%; font-display: swap; src: url(fontes/anybody-700-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -1113,7 +1119,6 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
 }
 
 @media (max-width: 980px) {
-  .masthead-note { display: none; }
   .masthead-top { grid-template-columns: auto minmax(0, 1fr); }
   .brand-btn { align-items: flex-start; text-align: left; }
   .hero-grid, .charts-grid, .chart-dual { grid-template-columns: 1fr; }
@@ -1125,7 +1130,7 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
 
 @media (max-width: 720px) {
   .masthead-top { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-block: 14px; }
-  .masthead-note, .masthead-tools .search-box, .primary-nav { display: none; }
+  .masthead-tools .search-box, .primary-nav { display: none; }
   .brand-btn { align-items: flex-start; text-align: left; }
   .brand-sub { font-size: 8.5px; letter-spacing: 0.08em; }
   .menu-btn { display: inline-flex; align-items: center; }
@@ -1216,6 +1221,7 @@ main:focus { outline: none; }
 :root { transition: --bg 1.6s ease-in-out, --surface 1.6s ease-in-out, --ink .45s ease-in-out .6s, --ink-soft .45s ease-in-out .6s, --muted .45s ease-in-out .6s, --rule 1.6s ease-in-out, --rule-light 1.6s ease-in-out, --accent 1.6s ease-in-out, --accent-soft 1.6s ease-in-out, --img-border 1.6s ease-in-out, --invert-bg 1.6s ease-in-out, --invert-ink 1.6s ease-in-out; }
 body { transition: none; }
 .wheel { height: 52px; }
+#homeHero:empty { min-height: 100vh; } /* guarda o lugar das notícias: ao chegarem, nada salta no ecrã */
 .brand-sub { text-wrap: balance; }
 #editorialModal:not(.is-open) { transition: opacity .4s ease, visibility 0s linear .4s; }
 .marca { display: block; height: auto; fill: #fff; }
@@ -1530,7 +1536,6 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 .ff-fita .media-frame { flex: var(--r) 1 0; min-width: calc(205px * var(--r)); aspect-ratio: var(--r); border: 0; scroll-snap-align: center; }
 .ff-meio .ff-fita { margin: 28px 0 0; }
 .ff-mais { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0 0 10px; padding: 0; }
-.ff-sobe { display: block; overflow: hidden; }
 #view-filme.a-entrar .ff-nome { animation: varre .5s .28s cubic-bezier(.65,0,.35,1) both; }
 #view-filme.a-entrar .ff-nome h1 { animation: sobe .6s .46s cubic-bezier(.22,1,.36,1) both; }
 #view-filme.a-entrar .ff-bil > .jg-vermelho, #view-filme.a-entrar .ff-bil > .jg-canhoto { animation: imprime .5s .4s cubic-bezier(.33,1,.68,1) both; }
@@ -1639,6 +1644,7 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
     <div class="wrap">
       <div class="breaking-inner">
         <span class="breaking-tag"><i class="pulse-dot" aria-hidden="true"></i>Última Hora</span>
+        <div class="wheel"></div>
         <span class="breaking-meta" id="breakingMeta"></span>
         <button type="button" class="breaking-expand" id="breakingToggleBtn" aria-expanded="false">Ver +3</button>
       </div>
@@ -2821,7 +2827,7 @@ const https = u => /^https:\/\//.test(u || "") ? u : "";
 // do filmes.json: filmes grátis hoje na RTP Play e plataformas dos 50 filmes da Caderneta (estas precisam da chave do TMDB)
 let NA_RTP = [], diaRTP = "", ONDE_VER = {}, ESTREIAS_PT = [];
 // o mesmo título pode ter uma versão nova: só conta se o ano bater certo
-const naRTP = f => NA_RTP.find(t => chaveFilme(t.titulo) === chaveFilme(f[0]) && Math.abs(t.ano - f[1]) <= 1);
+const naRTP = f => { const k = chaveFilme(f[0]); return NA_RTP.find(t => t.chave === k && Math.abs(t.ano - f[1]) <= 1); };
 function renderOndeVer(titulos = []) {
   document.getElementById("plataformasGrid").innerHTML = PLATAFORMAS_PT.map(([nome, tipo, cor, url, desc]) => `
     <article class="fest-card reveal" style="--cor:${cor}">
@@ -2895,7 +2901,7 @@ function juntarFilmes({ estreias = [], ondever = [], caderneta = {}, rtp, fotos 
   if (fotos.length) ["#view-realizadores.is-active", "#view-filme", "#modalBody"].forEach(z => hydrateCreatorPortraits(z));
   // se o robô parar, a lista da RTP Play envelhece: ao fim de três dias deixa de aparecer, para não prometer o que já saiu
   if (rtp?.dia >= new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)) {
-    NA_RTP = rtp.filmes.filter(t => /^https:\/\/www\.rtp\.pt\/play\//.test(t.url) && https(t.img));
+    NA_RTP = rtp.filmes.filter(t => /^https:\/\/www\.rtp\.pt\/play\//.test(t.url) && https(t.img)).map(t => ({ ...t, chave: chaveFilme(t.titulo) }));
     diaRTP = rtp.dia;
   }
   ONDE_VER = caderneta;
@@ -2928,6 +2934,8 @@ const FACTS = [
 
 BASE_ARTICLES.push(...[{"id": "canto-cadafalso", "date": "17 Dez 2026", "sortDate": "2026-12-17", "title": "'Canto & Cadafalso', de Carlos Conceição, vai estrear-se mundialmente em Roterdão", "excerpt": "O novo filme do realizador tem primeira apresentação no festival de Roterdão.", "source": "Cinema Sétima Arte", "sourceUrl": "https://www.cinema7arte.com/canto-cadafalso-de-carlos-conceicao-tem-estreia-mundial-em-roterdao/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["Canto & Cadafalso, de Carlos Conceição, tem estreia mundial no Festival de Roterdão."], "analysis": "Carlos Conceição é um realizador português nascido em Angola, autor de Serpentário, Um Fio de Baba Escarlate, Nação Valente e Bodyhackers. O Festival de Roterdão, no início do ano, é conhecido por dar destaque a cinema de autor e experimental, e uma estreia mundial ali coloca o filme à frente de programadores e distribuidores internacionais antes de chegar às salas.", "fig": "N1", "img": "https://www.cinema7arte.com/wp-content/uploads/2026/12/Canto-Cadafalso-de-Carlos-Conceicao-Roterdao.jpg", "imgCredit": "“Canto & Cadafalso” · Cinema Sétima Arte"}, {"id": "blockbusters-recorde", "date": "19 Dez 2026", "sortDate": "2026-12-19", "title": "'Vingadores: Doomsday' bate recorde de bilheteira nas salas portuguesas", "excerpt": "O novo filme da Marvel teve a melhor estreia de sempre em receita nos cinemas portugueses, segundo a Disney.", "source": "Magazine.HD", "sourceUrl": "https://www.magazine-hd.com/apps/wp/vingadores-doomsday-recorde-bilheteira-fim-de-semana-cinemas/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'Vingadores: Doomsday' estreou em Portugal a 16 de dezembro.", "Arrecadou 1,8 milhões de euros no fim de semana de estreia, segundo a Disney.", "É a melhor estreia de sempre nos cinemas portugueses em receita."], "analysis": "Os grandes títulos continuam a ser o que mais facilmente tira o público de casa, num ano em que um estudo do ICA indica que cerca de 60% dos espectadores vão ao cinema uma vez por ano ou menos. A questão para os exibidores é se esse público volta em janeiro, para filmes mais pequenos, incluindo os portugueses.", "fig": "N2", "img": "fotos/cinema-sao-jorge-fachada.webp", "imgCredit": "Cinema São Jorge, Lisboa · Foto: 69joehawkins, CC BY-SA 3.0, Wikimedia Commons"}, {"id": "ilhas-100-anos", "date": "12 Dez 2026", "sortDate": "2026-12-12", "title": "Ciclo celebra 100 anos de cinema insular português a partir de 5 de janeiro", "excerpt": "O programa abre com 'O Fauno das Montanhas' (1926) e 'Calhau' (2025).", "source": "Observador", "sourceUrl": "https://observador.pt/2026/12/11/cinemateca-dedica-janeiro-as-ilhas-com-50-filmes-sobre-um-seculo-de-cinema-acoriano-e-madeirense/", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["O ciclo 'As Ilhas Portuguesas – 100 Anos de Cinema Insular' começa a 5 de janeiro.", "Abre com O Fauno das Montanhas (1926) e Calhau (2025)."], "analysis": "Ao juntar um filme mudo rodado na Madeira em 1926 e uma obra de 2025, a abertura cobre um século de olhares sobre as ilhas. O ciclo é uma oportunidade para ver como a paisagem, o isolamento e o mar foram filmados em épocas muito diferentes, num cinema que raramente tem destaque fora dos arquipélagos.", "fig": "N3", "img": "fotos/ponta-do-sol.webp", "imgCredit": "Ponta do Sol, Madeira · Foto: Paul Mannix, CC BY 2.0, Wikimedia Commons"}, {"id": "velho-salazar", "date": "07 Dez 2026", "sortDate": "2026-12-07", "title": "'O Velho Salazar', de João Botelho, premiado nos Caminhos do Cinema Português", "excerpt": "O documentário recebeu dois prémios na 32.ª edição do festival de Coimbra.", "source": "C7nema", "sourceUrl": "https://c7nema.net/producoes/item/149725-virgem-fandango-vence-grande-premio-do-festival-caminhos-do-cinema-portugues.html", "section": "Cinema", "category": "Cinema Português", "ptSub": "Salas", "readTime": "2 min", "sourcePoints": ["'O Velho Salazar' recebeu o prémio de Melhor Argumento, para João Botelho.", "Recebeu também o de Melhor Figurino, para Susana Moura.", "O Grande Prémio desta edição foi para 'Virgem Fandango'."], "analysis": "João Botelho é um dos realizadores portugueses com obra mais longa, conhecido por filmes como Filme do Desassossego e Os Maias. O documentário volta à memória do Estado Novo, um tema que o cinema português continua a revisitar.", "fig": "N4", "img": "fotos/coimbra-do-ar.webp", "imgCredit": "Coimbra vista do ar · Foto: pedrik, CC BY-SA 2.0, Wikimedia Commons"}]);
 let ALL_ARTICLES = [...BASE_ARTICLES];
+let fotosNoticias = false; // até chegar o noticias.json, as notícias aparecem sem pedir fotografias que podem sair logo a seguir
+let desenhado = false;
 let activeCinemaSub = "Todos";
 let activeFestType = "Todos";
 let activeFestRegion = "Todas";
@@ -3013,7 +3021,7 @@ function renderMedia(a, cls = "", showCaption = false, ligarCredito = false) {
   return `
     <figure class="media">
       <div class="media-frame ${cls}" data-fig="${esc(a.fig)}" data-title="${esc(a.title)}">
-        <img src="${esc(a.img)}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer">
+        ${fotosNoticias || ligarCredito ? `<img src="${esc(a.img)}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer">` : ""}
       </div>
       ${cap}
     </figure>
@@ -3229,10 +3237,11 @@ function renderBreaking() {
 }
 
 // a notícia é sobre cinema ou televisão de cá? Vê-se pelo título, sem as expressões que só falam do mercado ("nos cinemas portugueses")
+const NOMES_PT = [...CREATORS.map(c => c.name), ...FILMES_PT.map(f => f[2])].map(semAcentos);
 function ePortugues(a) {
   const t = semAcentos(a.title).replace(/\b(cinemas|salas|espectadores) portugues\w*|\bnetflix portugal\b|\bem portugal\b/g, "");
   return /\b(portugues(a|es|as)?|rtp\d?|sic|tvi|opto|cinemateca|fantasporto|indielisboa|doclisboa|motelx|monstra)\b/.test(t)
-    || [...CREATORS.map(c => c.name), ...FILMES_PT.map(f => f[2])].some(nome => t.includes(semAcentos(nome)));
+    || NOMES_PT.some(nome => t.includes(nome));
 }
 console.assert(ePortugues({ title: "“Aquí”, realizado por Tiago Guedes, estreia nos cinemas portugueses" }) && !ePortugues({ title: "Vingadores bate recorde nas salas portuguesas" }), "ePortugues");
 
@@ -4647,22 +4656,24 @@ function triggerPageWipe() {
   wipe.classList.add("is-sweeping");
 }
 
+function desenhar(...partes) {
+  [...partes, attachMediaGuards, observeReveals].forEach(f => { try { f(); } catch (e) { console.error(e); } });
+}
+const renderArtigos = () => desenhar(renderBreaking, renderHome, renderCinema, renderSeries, renderTelevisao, renderNoticias);
 function renderAll() {
-  try { renderBreaking(); } catch (e) { console.error(e); }
-  try { renderHome(); } catch (e) { console.error(e); }
-  try { renderCinema(); } catch (e) { console.error(e); }
-  try { renderSeries(); } catch (e) { console.error(e); }
-  try { renderTelevisao(); } catch (e) { console.error(e); }
-  try { renderFestivais(); } catch (e) { console.error(e); }
-  try { renderEventos(); } catch (e) { console.error(e); }
-  try { renderEstreias(); } catch (e) { console.error(e); }
-  try { renderCreators(); } catch (e) { console.error(e); }
-  try { renderNoticias(); } catch (e) { console.error(e); }
-  try { renderPublico(); } catch (e) { console.error(e); }
-  try { attachMediaGuards(); } catch (e) { console.error(e); }
-  try { observeReveals(); } catch (e) { console.error(e); }
+  desenhado = true;
+  desenhar(renderFestivais, renderEventos, renderEstreias, renderCreators, renderPublico);
+  renderArtigos();
 }
 
+// a passagem animada da Caderneta para o filme só se descarrega quando se vai para perto dela; sem estes ficheiros o site funciona na mesma
+let mosaico = false;
+function pedirMosaico() {
+  if (mosaico || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  mosaico = true;
+  ["gsap/gsap.min.js", "gsap/CustomEase.min.js", "gsap/SplitText.min.js", "caderneta.js"].forEach(src =>
+    document.head.append(Object.assign(document.createElement("script"), { src, async: false }))); // async: false = pela ordem da lista
+}
 const MENU = { caderneta: "jogar", filme: "jogar", festivais: "eventos" }; // secções sem botão próprio no menu
 function openView(viewName) {
   if (!Object.hasOwn(VIEW_TITLES, viewName)) viewName = "inicio";
@@ -4670,6 +4681,7 @@ function openView(viewName) {
   esconderJanela();
   const anterior = vista;
   vista = viewName;
+  if (["jogar", "caderneta", "filme"].includes(viewName)) pedirMosaico();
   if (location.hash !== (viewName === "inicio" ? "" : urlVista(viewName))) history.pushState(null, "", urlVista(viewName));
   hideTooltip();
   hideLoupe();
@@ -4963,8 +4975,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Roleta da Última Hora
   const newest = () => porData().slice(0, 8);
   let list = newest();
-  const wheel = document.createElement("div"); wheel.className = "wheel";
-  document.getElementById("breakingMeta").before(wheel);
+  const wheel = document.querySelector(".wheel");
   let n = 0;
   const at = i => list[(n + i) % list.length];
   const row = x => `<button type="button" data-article="${esc(x.id)}">${esc(x.title)}</button>`;
@@ -5174,10 +5185,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let seenData = "";
   const dataCurta = iso => { const [a, m, d] = iso.split("-"); return `${d} ${MESES[m - 1].slice(0, 3)} ${a}`; };
   console.assert(dataCurta("2026-12-07") === "07 Dez 2026", "dataCurta");
-  fetch("filmes.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => d && juntarFilmes(d)).catch(e => console.warn("filmes.json:", e));
-  const load = async () => {
+  const pronta = new Promise(r => document.addEventListener("DOMContentLoaded", r)); // só depois de se saber que página se vai abrir
+  Promise.all([PEDIDOS.filmes, pronta]).then(([txt]) => txt && juntarFilmes(JSON.parse(txt))).catch(e => console.warn("filmes.json:", e));
+  const mostrar = () => { fotosNoticias = true; if (desenhado) renderArtigos(); };
+  const load = async pedido => {
     try {
-      const txt = await (await fetch("noticias.json?t=" + Date.now())).text();
+      const txt = await pedido;
       const found = JSON.parse(txt);
       if (txt === seenData || !found.length) return;
       seenData = txt;
@@ -5211,11 +5224,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const limit = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
       const own = BASE_ARTICLES.filter(a => items.length < 12 || a.sortDate >= limit);
       ALL_ARTICLES = [...own, ...items];
-      renderAll(); window.refreshWheel();
-      if (!activeModalType && location.hash.startsWith("#artigo/")) abrirEndereco(); // ligação para uma notícia automática
+      mostrar(); window.refreshWheel();
+      if (desenhado && !activeModalType && location.hash.startsWith("#artigo/")) abrirEndereco(); // ligação para uma notícia automática
     } catch (e) { console.warn("noticias.json:", e); }
+    finally { if (!fotosNoticias) mostrar(); } // sem notícias novas, ficam as que vêm na página
   };
-  load(); setInterval(load, 30 * 60 * 1000);
+  load(PEDIDOS.noticias); setInterval(() => load(pedir("noticias.json")), 30 * 60 * 1000);
+  setTimeout(() => { if (!fotosNoticias) mostrar(); }, 3000);
 })();
 </script>
 
@@ -5594,10 +5609,5 @@ document.addEventListener("DOMContentLoaded", () => {
   tudo();
 })();
 </script>
-<!-- a passagem animada da Caderneta para o filme; sem estes ficheiros o site funciona na mesma -->
-<script src="gsap/gsap.min.js" defer></script>
-<script src="gsap/CustomEase.min.js" defer></script>
-<script src="gsap/SplitText.min.js" defer></script>
-<script src="caderneta.js" defer></script>
 </body>
 </html>
