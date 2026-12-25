@@ -7,11 +7,30 @@ on:
 
 permissions:
   contents: write
+  actions: read             # para ver se a recolha já correu hoje
 
 concurrency: noticias
 
 jobs:
+  # O GitHub atrasa-se muitas vezes na hora marcada e a rotina das 06:43 inicia a recolha por ele.
+  # Quando ele chega tarde, não volta a recolher: as notícias da manhã ficam o resto do dia.
+  hoje:
+    runs-on: ubuntu-latest
+    outputs:
+      feitas: ${{ steps.ver.outputs.feitas }}
+    steps:
+      - id: ver
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          feitas=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/noticias.yml/runs?status=success&created=$(date -u +%F)&per_page=1" --jq .total_count) || feitas=0
+          echo "Recolhas já feitas hoje: $feitas"
+          echo "feitas=$feitas" >> "$GITHUB_OUTPUT"
+
   atualizar:
+    needs: hoje
+    if: github.event_name != 'schedule' || needs.hoje.outputs.feitas == '0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
