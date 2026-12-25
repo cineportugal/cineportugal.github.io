@@ -967,7 +967,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .salas-zona li span { grid-column: 1; font-size: 13px; color: var(--muted); }
 .salas-zona li a { grid-column: 2; grid-row: 1 / span 2; }
 .z-Ilhas { --z: #3f7f5f; }
-.festivals-grid.plataformas { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); margin-bottom: 12px; }
+.festivals-grid.plataformas { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); margin-bottom: 12px; }
 .plataformas .fest-poster { min-height: 120px; }
 .sobre { max-width: 68ch; }
 .sobre h2 { margin: 26px 0 0; }
@@ -3263,7 +3263,6 @@ function renderSalas() {
 const PLATAFORMAS_PT = [
   ["RTP Play", "Gratuito", "#1f3a5f", "https://www.rtp.pt/play/", "Em direto e a pedido: séries, documentários e programas da RTP."],
   ["RTP Arquivos", "Gratuito", "#17494d", "https://arquivos.rtp.pt/", "Décadas de televisão portuguesa para rever."],
-  ["Cinemateca Digital", "Gratuito", "#7a1c1c", "https://digital.cinemateca.pt/", "Filmes digitalizados do arquivo da Cinemateca Portuguesa."],
   ["Filmin", "Subscrição e aluguer", "#3f2a52", "https://www.filmin.pt/", "Cinema de autor e independente, incluindo filmes portugueses."],
   ["OPTO", "Gratuito e pago", "#8a4b12", "https://opto.sic.pt/", "Séries, novelas e programas da SIC."],
   ["TVI Player", "Gratuito", "#2f4f2f", "https://tviplayer.iol.pt/", "Novelas, séries e programas da TVI."]
