@@ -1,17 +1,5 @@
 [
  {
-  "id": "auto-bc8793876a",
-  "title": "A Odisseia de Christopher Nolan já tem regresso garantido aos nossos cinemas",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/odisseia-christopher-nolan-regressa-cinemas-portugueses/",
-  "section": "Cinema",
-  "resumo": [
-   "\"A Odisseia\", o épico de Christopher Nolan com Matt Damon e Anne Hathaway, tem regresso garantido aos cinemas portugueses."
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/07/a-odisseia-1024x576.webp",
-  "sortDate": "2026-12-24"
- },
- {
   "id": "auto-781c95983b",
   "title": "Comédia com Gabriela Barros (Ruído) é o filme perfeito para este Natal (RTP Play)",
   "source": "Magazine.HD",
@@ -21,7 +9,8 @@
    "\"Pôr do Sol: O Mistério do Colar de São Cajó\" é a prequela de \"Pôr do Sol\", uma das séries portuguesas mais vistas recentemente."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/gabriela-barros-por-sol-1024x576.webp",
-  "sortDate": "2026-12-24"
+  "sortDate": "2026-12-24",
+  "contexto": "Realizado por Manuel Pureza, que assina o argumento com Henrique Dias e Rui Melo, o filme estreou nos cinemas a 3 de agosto de 2023. Na semana de estreia somou cerca de 44 mil espectadores, segundo o ICA, o que bastou para se tornar o filme português mais visto do ano até então. Conta a origem do colar da família Bourbon de Linhaça e, tal como a série que a RTP exibiu em 2021 e 2022, faz sátira aos lugares-comuns das telenovelas. Gabriela Barros interpreta três gémeas separadas à nascença."
  },
  {
   "id": "auto-bc351358cd",
@@ -33,7 +22,8 @@
    "Can Yaman interpreta um guerreiro otomano que encontra refúgio numa aldeia italiana e luta contra a opressão dos seus habitantes."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/can-yaman-1024x576.webp",
-  "sortDate": "2026-12-24"
+  "sortDate": "2026-12-24",
+  "contexto": "A minissérie “El Turco” tem seis episódios e conta com uma atriz portuguesa no elenco: Madalena Aragão, conhecida de “Morangos com Açúcar”, interpreta Elda. A história começa depois da derrota otomana na Batalha de Viena, em 1683, e passa-se em Moena, uma aldeia dos Alpes italianos. Inspira-se numa tradição popular dessa localidade e num romance de Orhan Yeniaras. A SIC Mulher marcou o primeiro episódio para 24 de dezembro e os restantes para os dias úteis seguintes."
  },
  {
   "id": "auto-e853c79396",
