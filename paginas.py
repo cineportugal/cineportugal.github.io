@@ -23,7 +23,10 @@ MODELO = """<!DOCTYPE html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{endereco}">
-<meta property="og:image" content="{site}/partilha.png">
+<meta property="og:image" content="{site}/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="pagina.css">
 </head>
 <body>
@@ -46,7 +49,7 @@ MODELO = """<!DOCTYPE html>
 def pagina(n):
     resumo = " ".join(n.get("resumo") or [])
     return MODELO.format(
-        id=n["id"], site=SITE, endereco=f"{SITE}/noticias/{n['id']}.html", url=e(n["url"]), titulo=e(n["title"]),
+        id=n["id"], site=SITE, endereco=f"{SITE}/noticias/{n['id']}", url=e(n["url"]), titulo=e(n["title"]),
         fonte=e(n["source"]), descricao=e((resumo or n["contexto"])[:160]), resumo=e(resumo), contexto=e(n["contexto"]),
         data=e(n["sortDate"]), dia=e("/".join(reversed(n["sortDate"].split("-")))))
 
@@ -89,14 +92,17 @@ CABECA = """<!DOCTYPE html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{endereco}">
-<meta property="og:image" content="{site}/partilha.png">
+<meta property="og:image" content="{site}/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../noticias/pagina.css">
 """
 
 def pagina_filme(n, filmes, fichas):
     titulo, ano, realizacao, elenco, historia, _ = filmes[n]
     chave = chave_filme(titulo)
-    ficha, endereco = fichas.get(chave, {}), f"{SITE}/filmes/{chave}.html"
+    ficha, endereco = fichas.get(chave, {}), f"{SITE}/filmes/{chave}"
     destaque = ficha.get("carimbo", [""])  # "Prémio da | Casa da Imprensa", mas "Melhor Realização | Cannes 2024"
     destaque = (", " if destaque[-1][:1].isupper() and not re.search(r" d[ao]$", destaque[0]) else " ").join(destaque)
     factos = [("Realização", realizacao), ("Elenco", elenco), ("Estreia em Portugal", ficha.get("estreia")),
@@ -152,8 +158,9 @@ def gerar(noticias, excluidas):
     for n in noticias:
         if ID.fullmatch(n.get("id", "")) and n.get("contexto") and n.get("url", "").startswith("https://") and n["url"] not in excluidas:
             (PASTA / f"{n['id']}.html").write_text(pagina(n), encoding="utf-8")
-    filmes = [f"{SITE}/filmes/{f.name.replace('index.html', '')}" for f in sorted(FILMES.glob("*.html"))]
-    enderecos = [f"{SITE}/"] + filmes + [f"{SITE}/noticias/{f.name}" for f in sorted(PASTA.glob("auto-*.html"))]
+    # endereços sem .html: a Cloudflare serve-os assim, e os com .html reencaminham
+    filmes = [f"{SITE}/filmes/{'' if f.stem == 'index' else f.stem}" for f in sorted(FILMES.glob("*.html"))]
+    enderecos = [f"{SITE}/"] + filmes + [f"{SITE}/noticias/{f.stem}" for f in sorted(PASTA.glob("auto-*.html"))]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{u}</loc></url>\n" for u in enderecos) + "</urlset>\n", encoding="utf-8")
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
