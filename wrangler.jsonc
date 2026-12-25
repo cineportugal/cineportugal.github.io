@@ -2,5 +2,11 @@
   // Cloudflare: serve os ficheiros deste repositório tal como estão (não há nada para compilar).
   "name": "cineportugal",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
+  "assets": { "directory": "." },
+  // o endereço do site; workers_dev mantém também o endereço .workers.dev
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "cineportugal.pt", "custom_domain": true },
+    { "pattern": "www.cineportugal.pt", "custom_domain": true }
+  ]
 }
