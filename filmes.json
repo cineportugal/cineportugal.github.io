@@ -1,6 +1,6 @@
 {
  "rtp": {
-  "dia": "2026-12-24",
+  "dia": "2026-12-25",
   "filmes": [
    {
     "titulo": "Francisca",
@@ -49,15 +49,6 @@
     "realizacao": "Jorge Brum do Canto",
     "minutos": 148,
     "img": "https://cdn-images.rtp.pt/EPG/imagens/18338_40302_18328.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
-   },
-   {
-    "titulo": "Grand Tour",
-    "url": "https://www.rtp.pt/play/p16687/grand-tour",
-    "ano": 2023,
-    "realizacao": "MIguel Gomes",
-    "minutos": 128,
-    "img": "https://cdn-images.rtp.pt/EPG/imagens/a16/48976_79312_25353.jpg?q=75&format=pjpg&auto=webp&v=3&w=600",
-    "prazo": "1 dia"
    },
    {
     "titulo": "Kilas, o Mau da Fita",
@@ -686,5 +677,8 @@
     "episodios": 4
    }
   ]
- }
+ },
+ "fotos": [
+  "rui-paulo-silva"
+ ]
 }
