@@ -28,8 +28,8 @@ const PEDIDOS = { noticias: pedir("noticias.json"), filmes: pedir("filmes.json")
 <link rel="preload" href="fontes/anybody-700-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* letras OFL guardadas em fontes/: nada é pedido à Google */
-@font-face { font-family: 'Anybody'; font-style: normal; font-weight: 700 800; font-stretch: 60% 80%; font-display: swap; src: url(fontes/anybody-700-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Anybody'; font-style: normal; font-weight: 700 800; font-stretch: 60% 80%; font-display: swap; src: url(fontes/anybody-700-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Anybody'; font-style: normal; font-weight: 700 800; font-stretch: 50% 125%; font-display: swap; src: url(fontes/anybody-700-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Anybody'; font-style: normal; font-weight: 700 800; font-stretch: 50% 125%; font-display: swap; src: url(fontes/anybody-700-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Barlow'; font-style: italic; font-weight: 400; font-display: swap; src: url(fontes/barlow-400-italico-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Barlow'; font-style: italic; font-weight: 400; font-display: swap; src: url(fontes/barlow-400-italico-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url(fontes/barlow-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -257,6 +257,7 @@ main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-ma
 @keyframes tally { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
 .breaking-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
 .breaking-expand { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule-light); padding: 4px 9px; white-space: nowrap; flex-shrink: 0; }
+#view-inicio .breaking-bar { margin: 0 calc(50% - 50vw) clamp(24px, 3.6vw, 40px); border-top: 3px solid var(--rule); }
 .breaking-expand:hover { border-color: var(--accent); color: var(--accent-texto); }
 .breaking-drawer { display: none; border-top: 1px solid var(--rule-light); padding-block: 10px 14px; }
 .breaking-drawer.is-open { display: block; }
@@ -1290,13 +1291,13 @@ button.jg-vermelho:focus-visible { outline: 2px solid #fff; outline-offset: -5px
 .jg-accoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .jg-accoes .poster-imdb-btn, #filmBox .jg-accoes .poster-imdb-btn { display: inline-flex; align-items: center; min-height: 40px; margin: 0; align-self: auto; }
 
-.jg-bil { display: flex; flex-direction: column; margin: -8px 0 18px; background: var(--surface); }
+.jg-bil { display: flex; flex-direction: column; margin: 0 0 clamp(24px, 3.6vw, 40px); background: var(--surface); }
 .jg-bil-cima { display: flex; flex-direction: column; align-items: flex-start; padding: 12px 16px 16px; text-align: left; }
 .jg-bil .jg-titulo { font-size: clamp(2.1rem, 10.3vw, 2.5rem); }
 .jg-bil-pista { margin-top: 5px; font: 500 14px/1.35 var(--font-body); opacity: .92; }
 .jg-bil .jg-canhoto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 13px 16px 7px; }
 @media (min-width: 1100px) {
-  .jg-bil { flex-direction: row; margin-top: -22px; }
+  .jg-bil { flex-direction: row; }
   .jg-bil-cima { flex: 1; flex-direction: row; align-items: baseline; gap: 24px; padding: 14px 28px; }
   .jg-bil .jg-titulo { font-size: 42px; }
   .jg-bil-pista { margin: 0; font-size: 15px; }
@@ -1471,7 +1472,7 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 /* cada linha da desculpa enche a largura: --l é o que ela ocupa com a letra a 1 px */
 .dc-frase { position: relative; container-type: inline-size; }
 .dc-linhas { display: block; margin: 0; font: 800 1em/.74 var(--font-display); font-stretch: 78%; text-transform: uppercase; text-decoration: none; }
-.dc-linhas > span { display: block; width: max-content; padding-bottom: .045em; font-size: calc(100cqw / var(--l, 6)); white-space: nowrap; animation: dc-cai .5s calc(var(--i) * 80ms) cubic-bezier(.22,1.35,.36,1) both paused; }
+.dc-linhas > span { display: block; width: max-content; padding-bottom: .045em; font-size: calc(100cqw / var(--l, 6)); white-space: nowrap; animation: dc-cai .85s calc(var(--i) * 110ms) cubic-bezier(.2,1.12,.3,1) both paused; }
 .dc-linhas > .acento { padding-top: .17em; }
 .dc-linhas > .cedilha { padding-bottom: .16em; }
 .a-vista > .dc-linhas > span { animation-play-state: running; }
@@ -1479,11 +1480,12 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 .dc-filme { margin: 12px 0 0; font: 600 15px/1.3 var(--font-body); }
 .dc-filme b { display: block; font: 800 1.75rem/1 var(--font-display); font-stretch: 68%; text-transform: uppercase; }
 .dc-texto { margin: 12px 0 0; max-width: 34em; font: 500 17px/1.5 var(--font-body); text-wrap: pretty; }
-@keyframes dc-cai { from { opacity: 0; transform: translateY(-26px) rotate(-1.2deg); } }
+@keyframes dc-cai { from { opacity: 0; transform: translateY(-30px) rotate(-1deg); } 45% { opacity: 1; } }
 
-/* no início: uma desculpa, que muda em cada visita */
-.dc-casa { position: relative; isolation: isolate; display: grid; gap: 22px; margin: 0 0 40px; padding: 20px 0 26px; border-top: 6px solid var(--ink); border-bottom: 1px solid var(--rule-light); }
-.dc-casa > h2 { margin: 0; font: 700 12.5px var(--font-body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-texto); }
+/* a capa do site: uma desculpa, que muda em cada visita */
+.dc-casa { position: relative; isolation: isolate; display: grid; gap: 20px; padding-bottom: 34px; }
+.dc-casa:empty { min-height: 100vh; } /* guarda o lugar da capa: ao chegar, nada salta no ecrã */
+.dc-casa > h2 { margin: 0; font: 800 2rem/1 var(--font-display); font-stretch: 66%; text-transform: uppercase; color: var(--accent-texto); }
 .dc-foto { position: relative; display: block; width: 100%; color: inherit; text-align: left; text-decoration: none; }
 .dc-foto .media-frame { display: block; aspect-ratio: 4 / 3; border-width: 4px; }
 .dc-foto .media-fallback strong { display: none; }
@@ -1492,9 +1494,10 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 .dc-foto:hover .dc-bloco { background: #a82824; }
 .dc-bloco strong { display: block; font: 800 2.35rem/.98 var(--font-display); font-stretch: 62%; text-transform: uppercase; text-wrap: balance; }
 .dc-bloco > span { display: block; margin-top: 8px; font: 700 14px/1.3 var(--font-body); }
+.dc-ir { margin-top: 14px; }
 .dc-ir .jg-cta { width: 100%; min-height: 54px; padding: 0 22px; background: var(--vermelho); font-size: 14.5px; transform-origin: 85% 0; }
-.dc-ir .on { animation: dc-balanca 1.1s ease-out; }
-@keyframes dc-balanca { 0% { transform: rotate(0); } 18% { transform: translateY(5px) rotate(-1.6deg); } 42% { transform: rotate(1.1deg); } 66% { transform: rotate(-.6deg); } 85% { transform: rotate(.25deg); } }
+.dc-ir .on { animation: dc-balanca 1.9s ease-in-out; }
+@keyframes dc-balanca { 0%, 100% { transform: rotate(0); } 18% { transform: translateY(4px) rotate(-1.3deg); } 40% { transform: rotate(.8deg); } 62% { transform: rotate(-.4deg); } 82% { transform: rotate(.15deg); } }
 .dc-ir .jg-cta:hover { background: #a82824; }
 
 /* a página: cenas de um lado ao outro do ecrã. Um só risco atravessa-as todas e, em cada uma, transforma-se num desenho */
@@ -1511,7 +1514,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .sai-d > .cx-texto { margin-right: 36px; }
 .sai-e > .cx-texto { margin-left: 36px; }
 :is(.cx-a-gaiola-dourada, .cx-balas-e-bolinhos) > .cx-texto { padding-top: max(16px, 4.5vw); }
-.cx-resposta { margin: 0; font: 800 clamp(2.7rem, 12vw, 3.4rem)/.94 var(--font-display); font-stretch: 62%; text-transform: uppercase; text-wrap: balance; animation: cx-varre .5s .1s cubic-bezier(.65,0,.35,1) both paused; }
+.cx-resposta { margin: 0; font: 800 clamp(2.7rem, 12vw, 3.4rem)/.94 var(--font-display); font-stretch: 62%; text-transform: uppercase; text-wrap: balance; animation: cx-varre .8s .1s cubic-bezier(.6,0,.15,1) both paused; }
 @keyframes cx-varre { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
 .a-vista .cx-resposta, .cx-resposta.a-vista { animation-play-state: running; }
 .cx .poster-imdb-btn { background: transparent; color: inherit; border-color: currentColor; }
@@ -1536,7 +1539,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-pulso { height: 118px; margin: 26px calc(-1 * var(--lado)) 0; }
 .cx-mutant-blast .cx-cena { margin-top: 12px; }
 .cx-lagosta { width: min(92%, 400px); margin: 30px -6px -14px auto; }
-.cx-lagosta img { display: block; width: 100%; height: auto; transform: translateX(110%) rotate(8deg); transition: transform .9s cubic-bezier(.3,1.3,.5,1); }
+.cx-lagosta img { display: block; width: 100%; height: auto; transform: translateX(110%) rotate(8deg); transition: transform 1.3s cubic-bezier(.2,1.08,.3,1); will-change: transform; }
 .cx-lagosta.a-vista img { transform: none; }
 .cx-nota { position: absolute; left: var(--lado); bottom: 12px; max-width: 8em; margin: 0; font: 400 10px/1.35 var(--font-mono); color: #b9b7ae; }
 /* 2. uma gaiola que se abre */
@@ -1545,7 +1548,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-a-gaiola-dourada .dc-foto .media-frame { aspect-ratio: 1 / .84; border: 0; border-radius: 50% 50% 0 0 / 46% 46% 0 0; overflow: hidden; }
 .cx-a-gaiola-dourada .ff-cred { top: auto; bottom: 0; }
 .cx-grades { position: absolute; z-index: 2; inset: 0; overflow: hidden; border-radius: 50% 50% 0 0 / 46% 46% 0 0; pointer-events: none; }
-.cx-grades::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 34px, #7a5c00 34px 35px, #ffd21f 35px 40px, #7a5c00 40px 41px); transition: transform 1.1s .5s cubic-bezier(.6,-.12,.3,1); }
+.cx-grades::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 34px, #7a5c00 34px 35px, #ffd21f 35px 40px, #7a5c00 40px 41px); transition: transform 1.4s .4s cubic-bezier(.55,-.06,.2,1); will-change: transform; }
 .viva .cx-grades::after { transform: translateY(-101%); }
 /* 3. do preto e branco para a cor: o risco abre-se em faixas de discoteca */
 .cx-bem-bom { --fundo: #c9c7c1; --letra: #0f0f0e; --risco: #6f6d67; padding-bottom: 0; transition: background-color .9s .3s, color .9s .3s; }
@@ -1569,27 +1572,28 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-credito { margin: 14px 0 0; font: 400 11px/1.4 var(--font-mono); opacity: .75; }
 .cx-horas { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .cx-horas::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: repeating-conic-gradient(from -1.2deg, #fff 0 2.4deg, transparent 2.4deg 30deg); -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 88.5%); mask: radial-gradient(closest-side, transparent 88%, #000 88.5%); }
-.cx-horas i { position: absolute; left: 50%; bottom: 50%; width: 8px; margin-left: -4px; background: #fff; transform-origin: 50% 100%; transition: transform 1.7s .3s cubic-bezier(.3,.7,.2,1); }
+.cx-horas i { position: absolute; left: 50%; bottom: 50%; width: 8px; margin-left: -4px; background: #fff; transform-origin: 50% 100%; transition: transform 2s .3s cubic-bezier(.45,0,.15,1); }
 .cx-horas i:nth-child(1) { height: 24%; transform: rotate(90deg); }
 .cx-horas i:nth-child(2) { height: 37%; transform: rotate(720deg); }
 .viva .cx-horas i:nth-child(1) { transform: rotate(31deg); }
 .viva .cx-horas i:nth-child(2) { transform: rotate(12deg); }
 .cx-num { position: absolute; z-index: 3; right: -26px; bottom: -14px; margin: 0; padding: 12px 16px 12px 18px; background: var(--vermelho); color: #fff; font: 800 5.6rem/.78 var(--font-display); font-stretch: 62%; }
-.cx-num::before { --min: 180; content: counter(min); counter-reset: min var(--min); transition: --min 1.7s .3s cubic-bezier(.3,.7,.2,1); }
+.cx-num::before { --min: 180; content: counter(min); counter-reset: min var(--min); transition: --min 2s .3s cubic-bezier(.45,0,.15,1); }
 .viva .cx-num::before { --min: 62; }
 .cx-num small { font-size: 1.9rem; text-transform: uppercase; }
 /* 5. noite de Santos: o risco é o fio das bandeirinhas; os telhados já são da cena seguinte */
 .cx-o-patio-das-cantigas { --fundo: #17494d; --letra: #f3f2ed; --risco: #ff6a5c; padding-bottom: 0; }
 .cx-fio { position: absolute; top: 26px; left: 0; width: 100%; height: 60px; }
 .cx-o-patio-das-cantigas > .dc-frase { margin-top: 74px; }
-.cx-bandeiras path { stroke: none; transform: scaleY(0); }
-.cx-bandeiras .on path { transform: none; animation: cx-cai .5s cubic-bezier(.3,1.7,.5,1); }
+.cx-bandeiras { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.cx-bandeiras i { position: absolute; width: 22px; height: 28px; margin-left: -11px; clip-path: polygon(0 0, 100% 0, 50% 100%); transform: scaleY(0); transform-origin: 50% 0; }
+.cx-bandeiras .on { transform: none; animation: cx-cai .8s cubic-bezier(.2,1.4,.35,1); }
 @keyframes cx-cai { from { transform: scaleY(0); } }
 .cx-o-patio-das-cantigas .cx-cena { margin-top: 46px; }
 .cx-o-patio-das-cantigas .cx-fig { width: 104%; margin: 0 -2%; padding-bottom: 40px; }
 .cx-o-patio-das-cantigas .cx-fig .ff-cred { bottom: 100px; left: auto; right: 2%; }
-@keyframes cx-balao { from { transform: scale(.1) rotate(-6deg); } }
-.cx-o-patio-das-cantigas .cx-resposta { position: relative; z-index: 2; animation-name: cx-balao; animation-timing-function: cubic-bezier(.3,1.5,.5,1); transform-origin: 40% 120%; width: fit-content; margin: 0 var(--lado) -34px auto; padding: 14px 20px 17px; background: #f3f2ed; color: #0f0f0e; font-size: 2.5rem; }
+@keyframes cx-balao { from { transform: scale(.4) rotate(-5deg); opacity: 0; } 35% { opacity: 1; } }
+.cx-o-patio-das-cantigas .cx-resposta { position: relative; z-index: 2; animation-name: cx-balao; animation-timing-function: cubic-bezier(.2,1.3,.35,1); transform-origin: 40% 120%; width: fit-content; margin: 0 var(--lado) -34px auto; padding: 14px 20px 17px; background: #f3f2ed; color: #0f0f0e; font-size: 2.5rem; }
 .cx-o-patio-das-cantigas .cx-resposta::after { content: ""; position: absolute; left: 56%; top: calc(100% - 1px); width: 34px; height: 30px; background: inherit; clip-path: polygon(0 0, 100% 0, 88% 100%); }
 .cx-telhados { height: 92px; }
 /* 6. uma vela na casa às escuras; o risco é a casa */
@@ -1601,25 +1605,25 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-coisa-ruim img { object-position: 36% 0 !important; }
 .cx-coisa-ruim .ff-cred { top: auto; bottom: 0; }
 .cx-vela { position: absolute; z-index: 2; inset: 0; --luz: 4%; background: radial-gradient(ellipse 90% 80% at 46% 48%, transparent var(--luz), #050507 calc(var(--luz) + 45%)); pointer-events: none; }
-.viva .cx-vela { --luz: 60%; animation: cx-vela 2.6s .3s both; }
-@keyframes cx-vela { 0% { --luz: 0%; } 12% { --luz: 18%; } 18% { --luz: 3%; } 30% { --luz: 28%; } 38% { --luz: 12%; } 100% { --luz: 60%; } }
+.viva .cx-vela { --luz: 60%; animation: cx-vela 2.8s .3s ease-in-out both; }
+@keyframes cx-vela { 0% { --luz: 0%; } 22% { --luz: 20%; } 36% { --luz: 12%; } 100% { --luz: 60%; } }
 /* 7. Cannes ligou: o risco é o fio do telefone */
 .cx-grand-tour { --fundo: var(--papel); }
 .cx-selo { position: absolute; z-index: 2; right: 14px; bottom: -26px; margin: 0; padding: 10px 16px 12px; border: 5px solid var(--vermelho); background: var(--fundo); color: var(--vermelho); font: 800 1.6rem/.96 var(--font-display); font-stretch: 66%; text-transform: uppercase; text-align: center; transform: rotate(-5deg); opacity: 0; }
-.viva .cx-selo { opacity: 1; animation: jg-carimbo .5s .9s cubic-bezier(.22,1.4,.36,1) both; }
+.viva .cx-selo { opacity: 1; animation: jg-carimbo .65s .9s cubic-bezier(.2,1.2,.3,1) both; }
 .cx-chamada { position: relative; height: 96px; margin: 54px 0 0; }
 .cx-chamada svg { position: absolute; z-index: 1; right: 0; top: 0; width: 132px; height: 96px; overflow: visible; fill: #c22f2a; }
-.vejo .cx-chamada svg { animation: cx-toca 2.2s infinite; }
-@keyframes cx-toca { 0%, 44%, 100% { transform: rotate(-14deg); } 4%, 12%, 20%, 28%, 36% { transform: rotate(-19deg) translateY(-3px); } 8%, 16%, 24%, 32%, 40% { transform: rotate(-9deg); } }
+.vejo .cx-chamada svg { animation: cx-toca 2.8s infinite ease-in-out; }
+@keyframes cx-toca { 0%, 52%, 100% { transform: rotate(-14deg); } 6% { transform: rotate(-19deg) translateY(-3px); } 13% { transform: rotate(-9.5deg); } 20% { transform: rotate(-18deg) translateY(-2px); } 27% { transform: rotate(-10.5deg); } 34% { transform: rotate(-16.5deg) translateY(-1px); } 43% { transform: rotate(-12.5deg); } }
 /* 8. passam os tanques, e o risco dá um cravo */
 .cx-capitaes-de-abril { --fundo: #39422c; --letra: #f3f2ed; --risco: #ff5648; }
 .cx-capitaes-de-abril .media-frame { aspect-ratio: 4 / 4.2; }
-.cx-capitaes-de-abril.viva .cx-cena { animation: cx-treme .9s .3s linear; }
-@keyframes cx-treme { 0%, 100% { transform: none; } 10%, 50% { transform: translate(-3px, 2px); } 20%, 60% { transform: translate(3px, -2px); } 30%, 70% { transform: translate(-2px, -2px); } 40%, 80% { transform: translate(2px, 2px); } }
+.cx-capitaes-de-abril.viva .cx-cena { animation: cx-treme 1.5s .3s ease-in-out; }
+@keyframes cx-treme { 0%, 100% { transform: none; } 10% { transform: translate(-3px, 2px); } 22% { transform: translate(3px, -2px); } 35% { transform: translate(-2.5px, -1px); } 49% { transform: translate(2px, 1.5px); } 64% { transform: translate(-1px, -1px); } 80% { transform: translate(.6px, .4px); } }
 .cx-cravo { position: absolute; left: 6px; bottom: 40px; width: 104px; height: 390px; }
 .cx-capitaes-de-abril > .cx-texto { margin-left: 104px; }
 .cx-capitaes-de-abril .cx-resposta { font-size: 2.7rem; }
-.petalas { fill: #c22f2a; stroke: none; opacity: 0; transform: scale(.1); transform-box: fill-box; transform-origin: 50% 85%; transition: opacity .15s, transform .7s cubic-bezier(.3,1.6,.5,1); }
+.petalas { fill: #c22f2a; stroke: none; opacity: 0; transform: scale(.1); transform-box: fill-box; transform-origin: 50% 85%; transition: opacity .3s, transform 1s cubic-bezier(.2,1.25,.3,1); }
 .petalas.on { opacity: 1; transform: none; }
 .cx-a-cancao-de-lisboa .petalas { fill: #0f0f0e; }
 /* 9. o local do crime: fita, giz e a resposta tapada */
@@ -1641,15 +1645,16 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-fila { position: relative; height: 226px; margin: 0 calc(-1 * var(--lado)); }
 .cx-fila::before { content: ""; position: absolute; z-index: -2; inset: 0; background: #0f0f0e; }
 .fila { stroke: #ffe14d; stroke-width: 5px; opacity: 0; transition: opacity .7s .5s; }
-.vejo .fila { animation: cx-anda 1.5s infinite cubic-bezier(.5,0,.3,1); }
+.vejo .fila { animation: cx-anda 1.7s infinite cubic-bezier(.6,0,.25,1); }
 .fila.on { opacity: 1; }
 @keyframes cx-anda { to { stroke-dashoffset: calc(var(--g) * -1px); } }
 .cx-fila b { position: absolute; left: 0; top: 86%; transform: translateY(-50%); padding: 5px 12px 7px var(--lado); background: var(--vermelho); color: #fff; font: 800 1.35rem/1 var(--font-display); font-stretch: 68%; text-transform: uppercase; }
 .cx-nota-fila { margin: 12px 0 0; font: 500 13px var(--font-mono); }
 /* 11. o quadro torto endireita-se, e a tinta escorre para a cena seguinte */
 .cx-os-maias { --fundo: var(--papel); z-index: 1; padding-bottom: 110px; }
-.cx-os-maias .cx-cena { width: calc(100% - 26px); margin: 92px auto 0; transform: rotate(-6deg); transform-origin: 50% -44px; transition: transform 1.4s .35s cubic-bezier(.3,1.9,.5,1); }
-.cx-os-maias.viva .cx-cena { transform: none; }
+.cx-os-maias .cx-cena { width: calc(100% - 26px); margin: 92px auto 0; transform: rotate(-6deg); transform-origin: 50% -44px; will-change: transform; }
+.cx-os-maias.viva .cx-cena { transform: none; animation: cx-quadro 3.2s .3s ease-in-out backwards; }
+@keyframes cx-quadro { 0% { transform: rotate(-6deg); } 24% { transform: rotate(3deg); } 48% { transform: rotate(-1.5deg); } 70% { transform: rotate(.7deg); } 87% { transform: rotate(-.2deg); } 100% { transform: none; } }
 .cx-prego { position: absolute; left: 50%; top: -44px; width: 0; height: 0; }
 .cx-os-maias .cx-cena::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 150px; height: 44px; margin-left: -75px; background: linear-gradient(to top left, transparent calc(50% - 1px), var(--ink) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 1px), var(--ink) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 100% 0 / 50% 100% no-repeat; }
 .cx-os-maias .dc-foto .media-frame { border: 15px solid #a67c2d; outline: 4px solid #6f5019; outline-offset: -9px; }
@@ -1665,16 +1670,16 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .viva .cx-frente { opacity: 1; }
 .cx-sao-jorge .dc-foto .media-frame { aspect-ratio: 1 / 1.02; }
 .cx-sao-jorge .cx-texto { margin-top: -46px; }
-.cx-sao-jorge .cx-resposta { width: fit-content; padding: 16px 22px 18px 18px; background: var(--vermelho); color: #fff; animation: cx-murro .55s .15s cubic-bezier(.3,1.5,.5,1) both paused; }
+.cx-sao-jorge .cx-resposta { width: fit-content; padding: 16px 22px 18px 18px; background: var(--vermelho); color: #fff; animation: cx-murro .7s .15s cubic-bezier(.2,1.22,.3,1) both paused; }
 .cx-sao-jorge .a-vista .cx-resposta { animation-play-state: running; }
-.cx-sao-jorge:has(.cx-texto.a-vista) :is(.dc-foto, .dc-linha) { animation: cx-recua .5s .3s cubic-bezier(.3,1.6,.5,1); }
+.cx-sao-jorge:has(.cx-texto.a-vista) :is(.dc-foto, .dc-linha) { animation: cx-recua .9s .3s ease-out; }
 @keyframes cx-murro { from { transform: translateX(-130%); } }
-@keyframes cx-recua { 0%, 100% { transform: none; } 25% { transform: translate(9px, -5px) rotate(.5deg); } }
+@keyframes cx-recua { 0%, 100% { transform: none; } 18% { transform: translate(9px, -5px) rotate(.5deg); } 52% { transform: translate(-2.5px, 1.5px) rotate(-.15deg); } }
 /* 13. chapéus há muitos, com legendas em português */
 .cx-a-cancao-de-lisboa { --fundo: var(--papel); }
 .cx-chapeus { height: 104px; margin: 34px -4px 0; }
 .cx-a-cancao-de-lisboa .cx-cena { margin-top: 20px; }
-.cx-legenda { position: absolute; z-index: 2; left: 0; right: 0; bottom: 22px; margin: 0; padding: 0 16px; color: #ffe14d; font: 600 1.35rem/1.25 var(--font-body); text-align: center; text-shadow: 0 0 5px #000, 0 2px 3px #000, 0 0 14px #000; pointer-events: none; opacity: 0; transition: opacity .12s .8s; }
+.cx-legenda { position: absolute; z-index: 2; left: 0; right: 0; bottom: 22px; margin: 0; padding: 0 16px; color: #ffe14d; font: 600 1.35rem/1.25 var(--font-body); text-align: center; text-shadow: 0 0 5px #000, 0 2px 3px #000, 0 0 14px #000; pointer-events: none; opacity: 0; transition: opacity .4s .7s; }
 .viva .cx-legenda { opacity: 1; }
 /* 14. a estrada de Vimioso a Lisboa, com o filme dentro do país */
 .cx-alma-viva { --fundo: #17494d; --letra: #f3f2ed; --risco: #ff6a5c; }
@@ -1687,7 +1692,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-alma-viva .cx-cena b:nth-of-type(2) { left: -52px; top: 68.5%; }
 /* 15. o sol nasce atrás da serra, que já é da cena seguinte */
 .cx-aquele-querido-mes-de-agosto { --fundo: #ffe14d; --letra: #0f0f0e; padding-bottom: 46px; }
-.cx-aquele-querido-mes-de-agosto .cx-cena { width: min(74%, 380px); margin: 84px auto 0; transform: translateY(46%); transition: transform 1.7s cubic-bezier(.2,.9,.3,1.04); }
+.cx-aquele-querido-mes-de-agosto .cx-cena { width: min(74%, 380px); margin: 84px auto 0; transform: translateY(46%); transition: transform 2.2s cubic-bezier(.16,.84,.24,1); will-change: transform; }
 .cx-aquele-querido-mes-de-agosto.viva .cx-cena { transform: none; }
 .cx-raios { width: min(74%, 380px); aspect-ratio: 1; margin: calc(-1 * min(74%, 380px)) auto 0; pointer-events: none; }
 .cx-aquele-querido-mes-de-agosto .dc-foto .media-frame { aspect-ratio: 1; border: 0; border-radius: 50%; overflow: hidden; }
@@ -1714,8 +1719,6 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 /* do início para a página: o risco dá a volta ao botão, foge pelo fundo do ecrã e a página desce atrás dele */
 .por-cima { z-index: 2; }
 .pontos { fill: var(--risco, #d2352f); stroke: none; }
-.pontos path { visibility: hidden; }
-.pontos .on { visibility: visible; }
 .dc-fio { position: fixed; z-index: 40; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .dc-desce .masthead { view-transition-name: topo; }
 .dc-desce::view-transition-group(topo) { z-index: 2; }
@@ -1731,10 +1734,13 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
   .dc-linha { stroke-width: 13px; }
   .dc-texto { font-size: 18px; }
   .dc-filme b { font-size: 2.2rem; }
-  .dc-casa { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 26px 54px; align-items: start; padding: 24px 0 32px; }
+  .dc-casa { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 24px 60px; align-items: start; padding-bottom: 40px; }
+  .dc-casa > h2 { font-size: 2.5rem; }
   .dc-casa .dc-lado { grid-column: 2; grid-row: 1 / -1; }
-  .dc-casa .media-frame { aspect-ratio: 16 / 9; }
-  .dc-ir { align-self: stretch; display: flex; align-items: end; }
+  .dc-casa .dc-lado, .dc-casa .dc-foto { display: flex; flex-direction: column; align-self: stretch; } /* a fotografia cresce até a coluna acabar à altura do botão */
+  .dc-casa .dc-foto, .dc-casa .media-frame { flex: 1; }
+  .dc-casa .media-frame { aspect-ratio: auto; min-height: 270px; }
+  .dc-ir { align-self: stretch; display: flex; align-items: end; min-height: 158px; margin: 0; }
   .dc-ir .jg-cta { width: auto; min-height: 66px; padding: 0 34px; font-size: 16px; }
   .dc-ir .jg-cta { width: auto; }
   .cx { padding-block: 100px 110px; }
@@ -1784,6 +1790,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
   .cx-o-patio-das-cantigas .cx-fig { width: 100%; padding-bottom: 80px; }
   .cx-o-patio-das-cantigas .cx-resposta { margin: 0 auto -58px 4%; padding: 20px 30px 25px; font-size: 4rem; }
   .cx-telhados { height: 170px; }
+  .cx-bandeiras i { width: 30px; height: 38px; margin-left: -15px; }
   /* 6 */
   .cx-par.cx-coisa-ruim > .cx-cena { margin: 0 20px 0 0; }
   /* 7 */
@@ -1847,24 +1854,24 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 /* o que continua a mexer depois de a cena acordar: sempre em desenho, e só enquanto a cena está no ecrã (.vejo) */
 .luz { stroke: #fff; opacity: 0; }
 .luz.on { opacity: 1; }
-.vejo .luz.on { animation: cx-corre 2.1s infinite linear; }
-@keyframes cx-corre { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--g) * -1px); } }
-.cx-alma-viva .luz { stroke: #ffe14d; stroke-width: 22px; animation-duration: 4.4s; animation-timing-function: cubic-bezier(.4,0,.5,1); }
+.vejo .luz.on { animation: cx-corre 2.4s infinite linear; }
+@keyframes cx-corre { from { stroke-dashoffset: 0; opacity: 0; } 8%, 90% { opacity: 1; } to { stroke-dashoffset: calc(var(--g) * -1px); opacity: 0; } }
+.cx-alma-viva .luz { stroke: #ffe14d; stroke-width: 22px; animation-duration: 5s; }
 .vejo .cx-lagosta.a-vista img { transform-origin: 72% 100%; animation: cx-come 2.6s 1.1s infinite ease-in-out; }
 @keyframes cx-come { 0%, 46%, 100% { transform: none; } 14%, 30% { transform: rotate(-2.6deg); } 22% { transform: rotate(-1.4deg); } }
 .cx-brilho { position: absolute; z-index: 2; width: 30px; aspect-ratio: 1; background: #fff; clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%); transform: scale(0); pointer-events: none; }
 .vejo.viva .cx-brilho { animation: cx-brilha 2.7s calc(1.1s + var(--i) * .43s) infinite; }
 @keyframes cx-brilha { 0%, 42%, 100% { transform: scale(0) rotate(-40deg); } 18% { transform: scale(1.15) rotate(20deg); } }
-.vejo .cx-bandeiras .on path { animation: cx-cai .5s cubic-bezier(.3,1.7,.5,1), cx-vento 1.5s calc(.5s + var(--i) * -.29s) infinite alternate ease-in-out; }
-@keyframes cx-vento { from { transform: rotate(-9deg) skewX(9deg); } to { transform: rotate(8deg) skewX(-7deg) scaleY(.94); } }
-.cx-janela { opacity: 0; transition: opacity .12s calc(.3s + var(--i) * .42s); }
+.vejo .cx-bandeiras .on { animation: cx-cai .8s cubic-bezier(.2,1.4,.35,1), cx-vento 1.9s calc(.8s + var(--i) * .13s) infinite alternate ease-in-out; }
+@keyframes cx-vento { from { transform: none; } to { transform: rotate(9deg) skewX(-9deg) scaleY(.93); } }
+.cx-janela { opacity: 0; transition: opacity .5s calc(.3s + var(--i) * .42s); }
 .viva .cx-janela { opacity: 1; }
 .vejo.viva .cx-janela { animation: cx-apaga 9s calc(4s + var(--i) * 2.3s) infinite; }
-@keyframes cx-apaga { 0%, 24.9%, 100% { opacity: 1; } 25%, 45% { opacity: 0; } 45.1% { opacity: 1; } }
-.vejo.viva .cx-vela { animation: cx-vela 2.6s .3s both, cx-chama 3.7s 3s infinite; }
-@keyframes cx-chama { 0%, 100% { opacity: 1; } 9% { opacity: .8; } 15% { opacity: .96; } 31% { opacity: .72; } 44% { opacity: .92; } 52% { opacity: .78; } 74% { opacity: .9; } }
+@keyframes cx-apaga { 0%, 23%, 49%, 100% { opacity: 1; } 27%, 45% { opacity: 0; } }
+.vejo.viva .cx-vela { animation: cx-vela 2.8s .3s ease-in-out both, cx-chama 5.2s 3.1s infinite ease-in-out; }
+@keyframes cx-chama { 0%, 100% { opacity: 1; } 22% { opacity: .78; } 41% { opacity: .92; } 63% { opacity: .74; } 80% { opacity: .9; } }
 .cx-horas i:nth-child(3) { width: 3px; height: 43%; margin-left: -1.5px; background: #ff6a5c; }
-.vejo .cx-horas i:nth-child(3) { animation: cx-roda 60s steps(60) infinite; }
+.vejo .cx-horas i:nth-child(3) { animation: cx-roda 60s linear infinite; }
 @keyframes cx-roda { to { transform: rotate(1turn); } }
 .cx-fita span { display: inline-block; }
 .vejo .cx-fita span { animation: cx-fita 30s linear infinite; }
@@ -1873,8 +1880,8 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-raios { position: relative; }
 .cx-raios::before { content: ""; position: absolute; z-index: -2; inset: -140%; background: repeating-conic-gradient(#ffd000 0 7.5deg, transparent 7.5deg 15deg); -webkit-mask: radial-gradient(closest-side, #000 25%, transparent); mask: radial-gradient(closest-side, #000 25%, transparent); opacity: 0; transition: opacity 1.6s .4s; }
 .viva .cx-raios::before { opacity: 1; }
-.vejo.cx-gosto:has(.petalas.on) :is(.petalas, .cx-resposta) { animation: cx-bate 1.25s .7s infinite; }
-@keyframes cx-bate { 0%, 40%, 100% { transform: none; } 9% { transform: scale(1.06); } 19% { transform: scale(1.005); } 27% { transform: scale(1.035); } }
+.vejo.cx-gosto:has(.petalas.on) :is(.petalas, .cx-resposta) { animation: cx-bate 1.5s 1s infinite ease-in-out; }
+@keyframes cx-bate { 0%, 52%, 100% { transform: none; } 12% { transform: scale(1.055); } 25% { transform: scale(1.008); } 36% { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) {
   .luz { display: none; }
   .dc-linhas > span, .cx *, .cx *::before, .cx *::after { animation: none !important; transition: none !important; }
@@ -2053,23 +2060,10 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
     </div>
   </header>
 
-  <section class="breaking-bar" aria-label="Última Hora">
-    <div class="wrap">
-      <div class="breaking-inner">
-        <span class="breaking-tag"><i class="pulse-dot" aria-hidden="true"></i>Última Hora</span>
-        <div class="wheel"></div>
-        <span class="breaking-meta" id="breakingMeta"></span>
-        <button type="button" class="breaking-expand" id="breakingToggleBtn" aria-expanded="false">Ver +3</button>
-      </div>
-      <div class="breaking-drawer" id="breakingDrawer">
-        <div class="breaking-drawer-list" id="breakingList"></div>
-      </div>
-    </div>
-  </section>
-
   <main class="wrap">
     <!-- 1. INÍCIO -->
     <section class="view is-active" id="view-inicio">
+      <section class="dc-casa" id="homeDesculpa"></section>
       <div class="jg-bil">
         <button type="button" class="jg-bil-cima jg-vermelho" data-view="jogar">
           <span class="jg-titulo">Que filme é este?</span>
@@ -2081,8 +2075,20 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
           <button type="button" class="jg-lk" data-view="ondever">O que vejo? →</button>
         </div>
       </div>
+      <section class="breaking-bar" aria-label="Última Hora">
+        <div class="wrap">
+          <div class="breaking-inner">
+            <span class="breaking-tag"><i class="pulse-dot" aria-hidden="true"></i>Última Hora</span>
+            <div class="wheel"></div>
+            <span class="breaking-meta" id="breakingMeta"></span>
+            <button type="button" class="breaking-expand" id="breakingToggleBtn" aria-expanded="false">Ver +3</button>
+          </div>
+          <div class="breaking-drawer" id="breakingDrawer">
+            <div class="breaking-drawer-list" id="breakingList"></div>
+          </div>
+        </div>
+      </section>
       <div id="homeHero"></div>
-      <section class="dc-casa" id="homeDesculpa"></section>
       <section class="sem" id="homeSemana" aria-label="Esta semana no cinema português"></section>
 
       <div class="section-head" style="margin-bottom:0">
@@ -5011,11 +5017,8 @@ function initScrollDynamics() {
       const ratio = Math.min(1, Math.max(0, window.scrollY / max));
       if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       colar();
-      const heroImg = document.querySelector("#view-inicio.is-active .hero-lead .media-frame img");
-      if (heroImg && window.scrollY < 700) {
-        const sc = 1 + Math.min(0.06, window.scrollY * 0.00009);
-        heroImg.style.transform = `scale(${sc.toFixed(4)})`;
-      }
+      const moldura = document.querySelector("#view-inicio.is-active .hero-lead .media-frame"), r = moldura?.getBoundingClientRect();
+      if (r && r.top < innerHeight && r.bottom > 0) moldura.querySelector("img")?.style.setProperty("transform", `scale(${(1 + .06 * (innerHeight - r.top) / (innerHeight + r.height)).toFixed(4)})`);
       ticking = false;
     });
   }, { passive: true });
@@ -5129,6 +5132,9 @@ function openView(viewName) {
   hideLoupe();
   loupeClonedTarget = null;
   if (!document.querySelector(".dc-desce")) triggerPageWipe();
+  const ultimaHora = document.querySelector(".breaking-bar"); // no início fica por baixo da capa; nas outras páginas, no topo
+  if (viewName === "inicio") document.getElementById("homeHero").before(ultimaHora);
+  else document.querySelector("main").before(ultimaHora);
   document.querySelectorAll(".view").forEach(v => v.classList.remove("is-active"));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add("is-active");
@@ -6064,11 +6070,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const regua = document.body.appendChild(Object.assign(document.createElement("p"), { className: "dc-linhas", ariaHidden: "true" }));
   regua.style.cssText = "position:absolute;visibility:hidden;top:0;left:0;height:0;overflow:hidden";
-  const largo = texto => { // largura da linha com a letra a 1 px
+  const largo = (texto, largura = 78) => { // largura da linha com a letra a 1 px
+    regua.style.fontStretch = largura + "%";
     regua.innerHTML = `<span style="font-size:100px">${esc(texto)}</span>`;
     return regua.firstChild.getBoundingClientRect().width / 100;
   };
-  const fraseHTML = (linhas, tag = "s") => `<${tag} class="dc-linhas">${linhas.map((l, i) => `<span class="${/[áâãàéêíóôõú]/i.test(l) ? "acento" : ""}${/ç/i.test(l) ? " cedilha" : ""}" style="--i:${i};--l:${largo(l)}">${esc(l)} </span>`).join("")}</${tag}>`;
+  const fraseHTML = (linhas, tag = "s", largura = 78) => `<${tag} class="dc-linhas" style="font-stretch:${largura}%">${linhas.map((l, i) => `<span class="${/[áâãàéêíóôõú]/i.test(l) ? "acento" : ""}${/ç/i.test(l) ? " cedilha" : ""}" style="--i:${i};--l:${largo(l, largura)}">${esc(l)} </span>`).join("")}</${tag}>`;
+
+  /* na capa, a frase ocupa sempre a mesma caixa, seja curta ou comprida: a letra estica ou encolhe até caber; as mais compridas partem-se em três linhas */
+  function fraseCheia(linhas) {
+    const altura = (ls, w) => ls.reduce((soma, l) => soma + (.785 + (/[áâãàéêíóôõú]/i.test(l) ? .17 : 0) + (/ç/i.test(l) ? .115 : 0)) / largo(l, w), 0);
+    const palavras = linhas.join(" ").split(" "), quebras = palavras.length > 4 ? [] : [linhas];
+    for (let i = 1; i < palavras.length - 1; i++) for (let j = i + 1; j < palavras.length; j++) quebras.push([palavras.slice(0, i), palavras.slice(i, j), palavras.slice(j)].map(x => x.join(" ")));
+    for (const q of quebras) {
+      let de = 50, ate = 112;
+      if (altura(q, de) < .54 || altura(q, ate) > 1 / 1.8) continue;
+      while (ate - de > 1) { const meio = (de + ate) / 2; if (altura(q, meio) > 1 / 1.8) de = meio; else ate = meio; }
+      return [q, "s", Math.round(ate)];
+    }
+    return [linhas];
+  }
 
   function accoesDe(k, partilha) {
     const [f] = filmeDe(k), rtp = naRTP(f);
@@ -6137,7 +6158,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const parado = matchMedia("(prefers-reduced-motion: reduce)"), noPC = matchMedia("(min-width: 900px)");
   const SVG = (nome, attrs = {}) => { const x = document.createElementNS("http://www.w3.org/2000/svg", nome); Object.entries(attrs).forEach(([a, v]) => x.setAttribute(a, v)); return x; };
-  let cenas = [], nFio = 0;
+  /* dois fios: o da capa, de uma cena só, e o da página. s: onde vai a ponta; v: a que velocidade; t: a folga do elástico, em segundos; avanco: quanto se adianta ao scroll */
+  const FIO = { capa: { cenas: [], s: 0, v: 0, t: .5, avanco: 180 }, pagina: { cenas: [], s: 0, v: 0, t: .34, avanco: 90 } };
   const margem = sec => { const l = parseFloat(getComputedStyle(sec).paddingLeft); return noPC.matches ? l / 2 : l + 2; }; // por onde o fio desce, ao lado do texto
 
   function curva(pts) { // pontos → curvas de Bézier, com o comprimento e a altura em cada bocadinho
@@ -6170,7 +6192,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function tinta(linha) { // devolve (x, y) => há letra neste ponto da linha?
     const e = getComputedStyle(linha), w = linha.offsetWidth, h = linha.offsetHeight, t = linha.textContent.trim(), no = linha.firstChild, letra = document.createRange(), q = linha.getBoundingClientRect();
     Object.assign(tela.canvas, { width: w, height: h });
-    tela.font = `800 condensed ${e.fontSize} ${e.fontFamily}`;
+    tela.font = `800 ${["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded"][Math.round((parseFloat(e.fontStretch) - 50) / 12.5)]} ${e.fontSize} ${e.fontFamily}`;
     [...t].forEach((l, i) => { // letra a letra, no sítio e com a largura que tem na página
       letra.setStart(no, i); letra.setEnd(no, i + 1);
       const r = letra.getBoundingClientRect(), m = tela.measureText(l = l.toUpperCase());
@@ -6180,31 +6202,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const { data } = tela.getImageData(0, 0, w, h);
     return (x, y) => x >= 0 && y >= 0 && x < w && y < h && data[((y | 0) * w + (x | 0)) * 4 + 3] > 90;
   }
-  function coser(tab, ha, meia) { // [[fim, desenho]] dos pontos que ficam à frente, cortados a direito para caberem no intervalo
-    const frente = [], passo = 1.5;
+  const PASSO = 1.5;
+  function coser(tab, ha, meia) { // os pontos que ficam à frente: onde começam e acabam, e as duas margens da fita, cortadas a direito para caberem no intervalo
+    const frente = [];
     let k = 1, hastes = 0, aberto = null, antes = null;
-    for (let s = 0; s < tab.at(-1)[0]; s += passo) {
+    for (let s = 0; s < tab.at(-1)[0]; s += PASSO) {
       while (tab[k][0] < s) k++;
       const [s0, x0, y0] = tab[k - 1], [s1, x1, y1] = tab[k], l = s1 - s0 || 1, ux = (x1 - x0) / l, uy = (y1 - y0) / l, x = x0 + ux * (s - s0), y = y0 + uy * (s - s0);
       const deitado = Math.abs(ux) > .5, dx = deitado ? 0 : -meia / uy, dy = deitado ? meia / ux : 0; // o corte: na vertical ou, se o fio sobe a pique, na horizontal
-      const lados = [`${(x - dx).toFixed(1)} ${(y - dy).toFixed(1)}`, `${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`];
+      const lados = [[x - dx, y - dy], [x + dx, y + dy]];
       let n = 0;
       for (let i = -4; i <= 4; i++) n += ha(x + dx * i / 4, y + dy * i / 4);
       if (n) (aberto ||= antes ? [antes] : []).push(lados);
       else if (aberto) {
         aberto.push(lados);
-        if (hastes++ % 2) frente.push([s, `M${aberto.map(p => p[0]).join("L")}L${aberto.map(p => p[1]).reverse().join("L")}z`]);
+        if (hastes++ % 2) frente.push({ de: s - (aberto.length - 1) * PASSO, ate: s, a: aberto.map(p => p[0]), b: aberto.map(p => p[1]) });
         aberto = null;
       }
       antes = lados;
     }
     return frente;
   }
+  function fita(p, n) { // a fita até ao passo n; a ponta fica entre dois passos, para avançar sem saltos
+    const i = Math.min(p.a.length - 1, Math.floor(n)), f = n - i;
+    const lado = m => (f > 0 && m[i + 1] ? [...m.slice(0, i + 1), m[i].map((v, c) => v + (m[i + 1][c] - v) * f)] : m.slice(0, i + 1)).map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`);
+    return `M${lado(p.a).join("L")}L${lado(p.b).reverse().join("L")}z`;
+  }
   const troco = (pts, seg, i, j) => `M${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}${seg.slice(i, j).join("")}`;
 
-  function tracar(c, x0) { // devolve o sítio por onde o fio sai, que é por onde entra na cena seguinte
+  function tracar(c) {
     const q = c.sec.getBoundingClientRect(), W = q.width, H = q.height, pc = noPC.matches;
-    if (!W) return x0;
     const frase = c.sec.querySelector(".dc-frase"), rf = frase.getBoundingClientRect(), lado = margem(c.sec);
     const caixa = onde => {
       if (typeof onde === "number") { // só as letras de uma linha, sem o espaço dos acentos
@@ -6215,7 +6242,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return [r.left - q.left, r.top - q.top, r.width, r.height];
     };
     const pts = [], partes = [], cima = [], baixo = [0, 1];
-    if (c.entra) pts.push([x0, -9, baixo]);
+    if (c.entra) pts.push([c.entra === "casa" ? pc ? margem(c.sec) : 8 : c.anterior.saida, -9, baixo]); // entra por onde saiu da cena de cima
     const naMargem = l => l === "d" ? W - lado : l === "e" ? lado : W / 2;
     FIOS[c.nome](pc).forEach(([onde, desenho, o = {}]) => {
       if (onde === "via") { // desce pela margem, ao lado do texto
@@ -6240,55 +6267,111 @@ document.addEventListener("DOMContentLoaded", () => {
       pts.push([x, y, baixo], [x, H + 9, baixo]);
       const chao = c.sec.querySelector(".cx-telhados, .cx-serra");
       if (chao) { const y = c.cena.getBoundingClientRect().top - q.top; cima.push([x - 20, y, 40, H - y + 2]); }
-      x0 = x;
+      c.saida = x;
     }
     const { seg, tab, ini } = curva(pts), g = c.g;
-    let ate = -1e9;
-    c.marcas = tab.map(([s, , y]) => [s, ate = Math.max(ate, y)]);
+    c.tab = tab;
     c.total = tab.at(-1)[0];
-    c.pedacos = []; // [elemento, onde começa, comprimento]
-    c.marcos = []; // [ponto do fio a que acende, elemento]
-    c.sec.querySelectorAll(".pincel, .cx-bandeiras, .luz").forEach(x => x.remove());
-    g.replaceChildren();
-    const pinta = (classe, i, j, dentro = g) => { const x = SVG("path", { class: classe, d: troco(pts, seg, i, j) }); dentro.prepend(x); c.pedacos.push([x, ini[i], ini[j] - ini[i]]); return x; };
-    c.pedacos.push([g.appendChild(SVG("path", { d: troco(pts, seg, 0, seg.length) })), 0, c.total]);
+    c.pedacos = []; // traços que vão aparecendo: { x: elemento, de, ate: em que parte do fio, v: quanto já se vê }
+    c.marcos = []; // o que acende quando o fio lá chega: { s, x }
+    c.sec.querySelectorAll(".pincel, .cx-bandeiras").forEach(x => x.remove());
+    [g, c.porCima, c.pontos].forEach(x => x.replaceChildren());
+    const guarda = (x, i, j) => { x.style.visibility = "hidden"; c.pedacos.push({ x, de: ini[i], ate: ini[j], v: 0 }); return x; };
+    const tapa = (de, ate, f) => tab.some(([s, x, y]) => s >= de && s <= ate && cima.some(([a, b, w, h]) => x > a - f && x < a + w + f && y > b - f && y < b + h + f));
+    const pinta = (classe, i, j, folga, onde) => [g, ...(tapa(ini[i], ini[j], folga) ? [c.porCima] : [])].forEach(pai => pai[onde](guarda(SVG("path", { class: classe, d: troco(pts, seg, i, j) }), i, j))); // por cima das fotografias vai uma cópia
+    // o fio vai aos bocados: em cada imagem só se redesenha o bocado onde está a ponta
+    for (let i = 0, j; i < seg.length; i = j) {
+      for (j = i + 1; j < seg.length && ini[j] - ini[i] < 240;) j++;
+      pinta("t", i, j, 12, "append");
+    }
     partes.forEach(([o, i, j, h]) => {
-      if (o.pincel) pinta("pincel", i, j, c.svg).style.strokeWidth = `${h * (h > 90 ? .5 : .55)}px`;
-      if (o.faixas) ["f3", "f2", "f1"].forEach(f => pinta("faixa " + f, i, j));
-      if (o.prende) c.marcos.push([ini[j], c.sec.querySelector(o.prende)]);
-      if (o.cheio) { const x = SVG("path", { class: "petalas", d: troco(pts, seg, i + o.cheio[0], i + o.cheio[1]) + "z" }); g.prepend(x); c.marcos.push([ini[j], x]); }
-      if (o.fila) { const x = SVG("path", { class: "fila", d: troco(pts, seg, i, j) }), passo = (ini[j] - ini[i]) / 277.5; x.style.strokeDasharray = `0 ${passo}`; x.style.setProperty("--g", passo); g.append(x); c.marcos.push([ini[j] * .8 + ini[i] * .2, x]); }
+      if (o.pincel) c.svg.prepend(guarda(SVG("path", { class: "pincel", d: troco(pts, seg, i, j), "stroke-width": h * (h > 90 ? .5 : .55) }), i, j));
+      if (o.faixas) ["f3", "f2", "f1"].forEach(f => pinta("faixa " + f, i, j, 40, "prepend"));
+      if (o.prende) c.marcos.push({ s: ini[j], x: c.sec.querySelector(o.prende) });
+      if (o.cheio) { const x = SVG("path", { class: "petalas", d: troco(pts, seg, i + o.cheio[0], i + o.cheio[1]) + "z" }); g.prepend(x); c.marcos.push({ s: ini[j], x }); }
+      if (o.fila) { const x = SVG("path", { class: "fila", d: troco(pts, seg, i, j) }), passo = (ini[j] - ini[i]) / 277.5; x.style.strokeDasharray = `0 ${passo}`; x.style.setProperty("--g", passo); g.append(x); c.marcos.push({ s: ini[j] * .8 + ini[i] * .2, x }); }
       if (o.luz) { // uma luz que corre pelo fio
         const x = SVG("path", { class: "luz", d: troco(pts, seg, i, j) }), l = ini[j] - ini[i];
         x.style.strokeDasharray = `${o.luz} ${l * 2}`; x.style.setProperty("--g", l);
-        (o.cima ? c.porCima : g).append(x); c.marcos.push([ini[j], x]);
+        (o.cima ? c.porCima : g).append(x); c.marcos.push({ s: ini[j], x });
       }
       if (o.bandeiras) {
-        const cores = ["#c22f2a", "#ffe14d", "#f3f2ed", "#ff8a5c"], corda = c.svg.appendChild(SVG("g", { class: "cx-bandeiras" })), a = pc ? 15 : 11;
+        const cores = ["#c22f2a", "#ffe14d", "#f3f2ed", "#ff8a5c"], corda = document.createElement("div");
+        corda.className = "cx-bandeiras";
+        c.svg.after(corda);
         for (let n = 0; n < o.bandeiras; n++) {
-          const s = ini[i] + (n + .5) * (ini[j] - ini[i]) / o.bandeiras, [, x, y] = tab.find(t => t[0] >= s), f = corda.appendChild(SVG("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }));
-          f.append(SVG("path", { d: `M${-a} 0H${a}L0 ${a * 2.5}z`, fill: cores[n % 4], style: `--i:${n}` }));
-          c.marcos.push([s, f]);
+          const s = ini[i] + (n + .5) * (ini[j] - ini[i]) / o.bandeiras, [, x, y] = tab.find(t => t[0] >= s), b = corda.appendChild(document.createElement("i"));
+          b.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;background:${cores[n % 4]};--i:${n}`;
+          c.marcos.push({ s, x: b });
         }
       }
     });
-    c.pontos.replaceChildren();
     const letras = [...frase.querySelectorAll(".dc-linhas > span")].map(l => [rf.left - q.left + l.offsetLeft, rf.top - q.top + l.offsetTop, tinta(l)]);
-    (partes.some(([o]) => o.pincel) ? [] : coser(tab, (x, y) => letras.some(([a, b, ha]) => ha(x - a, y - b)), pc ? 6.5 : 5)).forEach(([ate, d]) => c.marcos.push([ate, c.pontos.appendChild(SVG("path", { d }))]));
+    (partes.some(([o]) => o.pincel) ? [] : coser(tab, (x, y) => letras.some(([a, b, ha]) => ha(x - a, y - b)), pc ? 6.5 : 5)).forEach(p => c.pedacos.push({ ...p, x: c.pontos.appendChild(SVG("path", { style: "visibility:hidden" })), v: 0 }));
     c.porCima.style.display = cima.length ? "" : "none";
     c.porCima.style.clipPath = `path("${cima.map(([x, y, w, h]) => `M${x.toFixed(0)} ${y.toFixed(0)}h${w.toFixed(0)}v${h.toFixed(0)}h${-w.toFixed(0)}z`).join("")}")`;
-    if (c.feito) c.s = c.total;
-    mostrar(c);
-    return x0;
+    c.s = -1;
   }
-  function mostrar(c) {
-    c.pedacos.forEach(([x, de, l]) => { x.style.strokeDasharray = c.s >= de + l - .5 ? "none" : `${Math.max(0, c.s - de)} 99999`; x.style.visibility = c.s > de ? "" : "hidden"; });
-    c.marcos.forEach(([s, x]) => x.classList.toggle("on", c.s >= s));
+  function mostrar(c) { // só mexe no que mudou desde a última imagem
+    c.pedacos.forEach(p => {
+      const v = Math.max(0, Math.min(p.ate, c.s) - p.de);
+      if (v === p.v) return;
+      if (!v || !p.v) p.x.style.visibility = v ? "" : "hidden";
+      if (v && p.a) p.x.setAttribute("d", fita(p, v / PASSO));
+      else if (v) p.x.style.strokeDasharray = v < p.ate - p.de ? `${v.toFixed(1)} 99999` : "none";
+      p.v = v;
+    });
+    c.marcos.forEach(m => { const on = c.s >= m.s; if (on !== m.on) m.x.classList.toggle("on", m.on = on); });
   }
-  let porTracar = 0;
-  const tracarTudo = () => { porTracar ||= requestAnimationFrame(() => { porTracar = 0; let x = 0; cenas.forEach(c => { if (c.entra === "casa") x = noPC.matches ? margem(c.sec) : 8; x = tracar(c, x); }); acordar(); }); };
 
-  // o fio desce com a página, sem voltar atrás; a cena seguinte só pega nele quando a anterior acabou
+  const porTracar = new Set();
+  let aTracar = 0;
+  const tracarTudo = () => { [...FIO.capa.cenas, ...FIO.pagina.cenas].forEach(c => porTracar.add(c)); tracarFila(); };
+  function tracarFila() { // poucos milésimos em cada imagem, para as medidas não prenderem o movimento
+    aTracar ||= requestAnimationFrame(() => {
+      const inicio = performance.now(), mudou = new Set();
+      aTracar = 0;
+      for (const c of porTracar) {
+        porTracar.delete(c);
+        const medida = `${c.sec.offsetWidth} ${c.sec.offsetHeight}`;
+        if (!c.sec.offsetWidth || medida === c.medida) continue;
+        c.medida = medida;
+        tracar(c);
+        mudou.add(c.fio);
+        if (performance.now() - inicio > 5) break;
+      }
+      mudou.forEach(medirFio);
+      acordar();
+      if (porTracar.size) tracarFila();
+    });
+  }
+  const CELA = 8;
+  function medirFio(f) { // f.alvo: para cada altura da página, até onde o fio deve ir. A média à volta tira os degraus: uma frase riscada de lado a lado é muito fio para a mesma altura
+    const topo = f.cenas[0].sec.getBoundingClientRect().top;
+    let alvo = [0], alto = 0;
+    f.total = 0;
+    for (const c of f.cenas) {
+      if (!c.tab) break;
+      const y0 = c.sec.getBoundingClientRect().top - topo;
+      c.de = f.total;
+      f.total += c.total;
+      for (const [s, , y] of c.tab) {
+        alto = Math.max(alto, Math.ceil((y0 + y) / CELA));
+        while (alvo.length <= alto) alvo.push(alvo.at(-1));
+        alvo[alto] = c.de + s;
+      }
+    }
+    for (let vez = 0; vez < 2; vez++) {
+      const R = 11, cru = alvo, em = i => i < 0 ? 0 : cru[i] ?? f.total;
+      let soma = 0;
+      alvo = [];
+      for (let i = -R; i < R; i++) soma += em(i);
+      for (let i = 0; i < cru.length + R; i++) { soma += em(i + R); alvo.push(soma / (2 * R + 1)); soma -= em(i - R); }
+    }
+    f.alvo = alvo;
+  }
+
+  // o fio desce com a página e não volta atrás. A ponta vai presa ao scroll por um elástico sem ressalto: arranca e trava devagar, e não para entre duas cenas
   let ligado = false, antes = 0;
   function acordar() {
     if (ligado || vista !== "desculpa" && vista !== "inicio") return;
@@ -6297,54 +6380,59 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(riscar);
   }
   function riscar(agora) {
-    const dt = Math.min(64, agora - antes), noFim = scrollY > 0 && scrollY + innerHeight > document.documentElement.scrollHeight - 6;
-    let continuar = false, livre = true;
+    const f = vista === "inicio" ? FIO.capa : FIO.pagina, dt = Math.min(.05, Math.max(0, agora - antes) / 1000);
     antes = agora;
-    cenas.forEach(c => {
-      if (!c.marcas) return;
-      const q = c.sec.getBoundingClientRect(), ponta = noFim || parado.matches ? 1e9 : innerHeight * (c.nome === "abre" ? .96 : .76) - q.top;
-      if (!q.width || ponta < 0) return;
-      if (c.cena && !c.viva && (c.cena.getBoundingClientRect().top < innerHeight * .66 || noFim)) c.sec.classList.add(c.viva = "viva");
-      if (c.feito) return;
-      if (q.bottom < 0 || parado.matches) c.s = c.total;
-      else if (livre) {
-        let ate = 0;
-        for (const [s, y] of c.marcas) { if (y > ponta) break; ate = s; }
-        const falta = ate - c.s;
-        if (falta > 0) c.s += Math.min(falta, dt * Math.max(.5, falta / 260)); // depressa quando está longe, devagar ao chegar
-        if (falta > .5) continuar = true;
-      }
-      c.feito = c.s >= c.total - .5;
-      if (c.feito) c.s = c.total;
-      livre = c.feito;
-      mostrar(c);
+    ligado = !!f.alvo && avancar(f, dt);
+    if (ligado) requestAnimationFrame(riscar);
+  }
+  function avancar(f, dt) {
+    const topo = f.cenas[0].sec.getBoundingClientRect().top, noFim = scrollY > 0 && scrollY + innerHeight > document.documentElement.scrollHeight - 6;
+    const ler = y => { const i = Math.max(0, Math.min(f.alvo.length - 1.001, (y - topo) / CELA)), a = Math.floor(i); return f.alvo[a] + ((f.alvo[a + 1] ?? f.total) - f.alvo[a]) * (i - a); };
+    const alvo = Math.max(f.s, noFim || parado.matches ? f.total : ler(innerHeight * (.76 + .2 * Math.max(0, 1 - scrollY / 400)) + f.avanco));
+    const w = 2 / f.t, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = f.s - alvo, q = (f.v + w * d) * dt;
+    f.v = (f.v - w * q) * e;
+    f.s = Math.min(f.total, Math.max(alvo + (d + q) * e, ler(-60))); // o que já saiu por cima do ecrã está sempre riscado
+    const parou = parado.matches || alvo - f.s < .4 && f.v < 6;
+    if (parou) { f.s = alvo; f.v = 0; }
+    f.cenas.forEach(c => {
+      if (noFim && c.cena) c.sec.classList.add("viva");
+      if (!c.tab) return;
+      const s = Math.max(0, Math.min(c.total, f.s - c.de));
+      if (s !== c.s) { c.s = s; mostrar(c); }
     });
-    if (continuar) requestAnimationFrame(riscar);
-    else ligado = false;
+    return !parou;
   }
   addEventListener("scroll", acordar, { passive: true });
-  const medir = new ResizeObserver(tracarTudo);
+  const cenaDe = new Map();
+  const medir = new ResizeObserver(vistos => { vistos.forEach(v => porTracar.add(cenaDe.get(v.target))); tracarFila(); });
   const noEcra = new IntersectionObserver(vistos => vistos.forEach(v => v.target.classList.toggle("vejo", v.isIntersecting)));
+  const aAcordar = new IntersectionObserver(vistos => vistos.forEach(v => { if (v.isIntersecting) { v.target.closest("section").classList.add("viva"); aAcordar.unobserve(v.target); } }), { rootMargin: "0px 0px -34% 0px" });
   function comFio(sec, nome, entra, sai) {
-    const id = "fio" + nFio++, svg = SVG("svg", { class: "dc-linha", "aria-hidden": "true" }), g = svg.appendChild(SVG("g", { id })), porCima = SVG("svg", { class: "dc-linha por-cima", "aria-hidden": "true" }), pontos = SVG("svg", { class: "dc-linha por-cima pontos", "aria-hidden": "true" });
-    porCima.append(SVG("use", { href: "#" + id }));
-    sec.prepend(svg, porCima, pontos);
-    cenas.push({ sec, svg, g, porCima, pontos, nome, entra, sai, s: 0, cena: sec.querySelector(".cx-cena") });
+    const linha = classe => SVG("svg", { class: "dc-linha" + classe, "aria-hidden": "true" }), svg = linha(""), fio = nome === "capa" ? FIO.capa : FIO.pagina;
+    const c = { sec, svg, g: svg.appendChild(SVG("g")), porCima: linha(" por-cima"), pontos: linha(" por-cima pontos"), nome, entra, sai, fio, anterior: fio.cenas.at(-1), cena: sec.querySelector(".cx-cena") };
+    sec.prepend(svg, c.porCima, c.pontos);
+    fio.cenas.push(c);
+    cenaDe.set(sec, c);
     medir.observe(sec);
     noEcra.observe(sec);
+    if (c.cena) aAcordar.observe(c.cena);
     sec.querySelectorAll(".dc-frase, .cx-texto, .cx-cena, .cx-coracao, .cx-lagosta, .cx-tinta").forEach(x => aVista.observe(x));
   }
 
   /* no início fica uma desculpa, ao acaso em cada visita: assim muda sem guardar nada no aparelho */
-  FIOS.casa = pc => [[1, reta], [2, espelho(dupla)], ...(pc ? [] : [[".dc-lado", (w, h) => [[w + 8, 6, [0, 1]], [w + 8, h - 46, [0, 1]]], { px: true }]]),
+  FIOS.capa = pc => [[1, reta], ...(casa.querySelectorAll(".dc-linhas > span").length > 2 ? [[2, espelho(reta)], [3, onda]] : [[2, espelho(dupla)]]), ...(pc ? [] : [[".dc-lado", (w, h) => [[w + 8, 6, [0, 1]], [w + 8, h - 10, [0, 1]]], { px: true }]]),
     [".dc-ir", (w, h) => { const b = casa.querySelector(".dc-ir button"), x = b.offsetWidth * .85, y = h - b.offsetHeight; return [...(pc ? [[w * .93, y * .3], ...roda(w * .6, y * .44, y * .42, y * .27, 60, 420)] : []), [x, y + 8, [0, 1]]]; }, { px: true, prende: ".dc-ir button" }]];
   const casa = el("homeDesculpa");
   {
     const [linhas, resposta, texto, k] = DESCULPAS[Math.floor(Math.random() * DESCULPAS.length)], [f] = filmeDe(k);
-    casa.innerHTML = `<h2>Qual é a tua desculpa?</h2><div class="dc-frase">${fraseHTML(linhas)}</div>
+    casa.innerHTML = `<h2>Qual é a tua desculpa?</h2><div class="dc-frase">${fraseHTML(...fraseCheia(linhas))}</div>
       <div class="dc-lado">${fotoHTML(k, `<span class="dc-bloco"><strong>${esc(resposta)}</strong><span>${esc(f[0])} · ${esc(f[2])}, ${f[1]}</span></span>`)}<p class="dc-texto">${esc(texto)}</p>${accoes(k)}</div>
       <div class="dc-ir"><button type="button" class="jg-cta" data-dc="ir">Ver os outros ${DESCULPAS.length - 1} filmes ↓</button></div>`;
-    comFio(casa, "casa");
+    const img = casa.querySelector("img"); // está logo à vista: é a primeira a chegar
+    img.loading = "eager";
+    img.fetchPriority = "high";
+    comFio(casa, "capa");
+    window.acertarCapa = () => { casa.querySelector(".dc-frase").innerHTML = fraseHTML(...fraseCheia(linhas)); };
   }
   /* do início para a página: o fio dá a volta ao botão, foge pelo fundo do ecrã e a página sobe atrás dele */
   function seguirFio(botao) {
@@ -6427,10 +6515,11 @@ document.addEventListener("DOMContentLoaded", () => {
     el("dcForm").addEventListener("submit", procurarPar);
     attachMediaGuards();
   }
-  // a página fica pronta assim que o bloco do início se vê, para o fio não parar à espera dela
-  new IntersectionObserver((vistos, o) => { if (vistos.some(v => v.isIntersecting)) { o.disconnect(); construir(); } }).observe(el("homeDesculpa"));
+  // a página fica pronta nas horas vagas, depois de o site abrir, para o fio não parar à espera dela
+  addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(construir), 1500));
   window.mostrarDesculpas = voltou => {
     construir();
+    if (!voltou) Object.assign(FIO.pagina, { s: 0, v: 0 }); // cada visita vê o fio desde o princípio
     tracarTudo();
     if (voltou) scrollTo({ top: window.lugarDesculpa || 0, behavior: "instant" });
   };
@@ -6469,7 +6558,7 @@ document.addEventListener("DOMContentLoaded", () => {
     partilhar(titulo, urlSite("#desculpa/" + qual), b, `«${linhas.join(" ")}.» ${resposta} ${f[0]}, de ${f[2]}.`);
   });
   // as medidas feitas antes de a letra do site chegar acertam-se aqui
-  document.fonts?.ready.then(() => document.querySelectorAll(".dc-frase .dc-linhas > span").forEach(x => x.style.setProperty("--l", largo(x.textContent.trim())))).then(tracarTudo);
+  document.fonts?.ready.then(() => document.querySelectorAll(".dc-frase .dc-linhas > span").forEach(x => x.style.setProperty("--l", largo(x.textContent.trim(), parseFloat(x.parentNode.style.fontStretch))))).then(() => { window.acertarCapa(); [...FIO.capa.cenas, ...FIO.pagina.cenas].forEach(c => { c.medida = ""; }); tracarTudo(); });
 
   /* ---------- arranque ---------- */
   const tudo = () => {
