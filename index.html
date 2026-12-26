@@ -1158,7 +1158,7 @@ footer { border-top: 6px solid var(--vermelho); padding-block: 30px 44px; font-s
 body.modal-open { overflow: hidden; }
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center;
-  padding: clamp(16px, 3vw, 32px); background: rgba(8, 8, 7, 0.86); backdrop-filter: blur(4px);
+  padding: clamp(16px, 3vw, 32px); background: rgba(8, 8, 7, 0.86);
   opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
@@ -1324,7 +1324,7 @@ html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
   .section-head { flex-direction: column; align-items: flex-start; gap: 6px; }
   .article-section p { font-size: 16px; }
 
-  .modal-backdrop { padding: 0; backdrop-filter: none; }
+  .modal-backdrop { padding: 0; }
   .modal-sheet { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
   .modal-head { padding: 14px 16px; }
   .modal-head-tag { font-size: 10px; }
