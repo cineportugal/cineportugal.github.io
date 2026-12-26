@@ -9,7 +9,8 @@
    "A Cinemateca Portuguesa deu a conhecer a programação que irá marcar a primeira metade do novo ano."
   ],
   "img": "https://www.cinema7arte.com/wp-content/uploads/2026/12/Uptight-de-Jules-Dassin-Cinemateca-Portuguesa-Programacao-2027-1024x576.jpg",
-  "sortDate": "2026-12-25"
+  "sortDate": "2026-12-25",
+  "contexto": "Em fevereiro, o ciclo “Velha Nova Hollywood” olha para o cinema americano depois do fim do sistema dos grandes estúdios e abre com a presença de Karina Longworth, historiadora e autora do podcast “You Must Remember This”. Em março, “Entuziazm” junta filmes de José Leitão de Barros, Manoel de Oliveira, Reinaldo Ferreira e Chianca de Garcia a obras de cineastas como Dziga Vertov e Carl Dreyer. Abril traz a segunda parte do ciclo sobre cinema experimental português, dedicada a artistas plásticos que usaram a película nos anos 1960 e 1970."
  },
  {
   "id": "auto-9e67b991c7",
@@ -22,7 +23,8 @@
    "Se és fã de The Tudors, é perfeita para ti."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/a-crianca-rtp-1024x576.webp",
-  "sortDate": "2026-12-25"
+  "sortDate": "2026-12-25",
+  "contexto": "É uma produção da portuguesa Leopardo Filmes, de Paulo Branco, com a francesa Alfama Films, realizada por Marguerite de Hillerin e Félix Dutilloy-Liégeois. A história passa-se na Lisboa do século XVI, sob a influência crescente da Inquisição, e segue Bela, um jovem adotado por um casal franco-português de comerciantes ricos. João Arrais é o protagonista, num elenco com Inês Pires Tavares, Alba Baptista, Albano Jerónimo e Maria João Pinho. O filme esteve em competição no Festival de Roterdão."
  },
  {
   "id": "auto-dfceb9f5d1",
@@ -35,19 +37,8 @@
    "De \"Toy Story 4\" a Velocidade Furiosa X\", estes são os títulos em emissão."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/toy-story-4-1024x576.webp",
-  "sortDate": "2026-12-25"
- },
- {
-  "id": "auto-8d6d661d38",
-  "title": "Nova comédia com Brad Pitt (Once Upon a Time in Hollywood) e 90% no Rotten Tomatoes já é o filme mais visto da Netflix em Portugal",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/nova-comedia-brad-pitt-90-rotten-tomatoes-netflix-portugal/",
-  "section": "Cinema",
-  "resumo": [
-   "Brad Pitt na Netflix com Cliff Booth, um antigo duplo de Hollywood que embarca numa missão cheia de crimes, chantagens e negócios obscuros."
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/brad-pitt-cliff-booth-1024x576.webp",
-  "sortDate": "2026-12-25"
+  "sortDate": "2026-12-25",
+  "contexto": "Entre os títulos está um filme português: “Podia Ter Esperado por Agosto”, na madrugada a seguir à noite de sábado, 26 de dezembro, à 1h15. É a primeira longa-metragem realizada por César Mourão, que também a protagoniza, ao lado de Júlia Palha. A comédia passa-se na aldeia do Soajo, no Minho, onde Xavier se apaixona por Laura, uma jovem de Lisboa que ali visita o avô no verão. Estreou nos cinemas a 18 de julho de 2024."
  },
  {
   "id": "auto-781c95983b",
