@@ -1,6 +1,6 @@
 {
  "rtp": {
-  "dia": "2026-12-25",
+  "dia": "2026-12-26",
   "filmes": [
    {
     "titulo": "Francisca",
@@ -128,7 +128,8 @@
     "ano": 2019,
     "realizacao": "Gonçalo Almeida",
     "minutos": 81,
-    "img": "https://cdn-images.rtp.pt/EPG/imagens/41398_63789_16640.jpg?q=75&format=pjpg&auto=webp&v=3&w=600"
+    "img": "https://cdn-images.rtp.pt/EPG/imagens/41398_63789_16640.jpg?q=75&format=pjpg&auto=webp&v=3&w=600",
+    "prazo": "7 dias"
    },
    {
     "titulo": "Vive e Deixa Andar",
