@@ -28,3 +28,4 @@ li { padding: 10px 0; border-bottom: 1px solid var(--linha); line-height: 1.45; 
 footer { padding-block: 24px 44px; border-top: 6px solid var(--marca); font-size: 16px; }
 .botao { display: inline-block; padding: 11px 20px; background: var(--marca); color: #fff; font-weight: 600; text-decoration: none; }
 .botao:hover { background: #7a1c1c; }
+.redes { display: flex; flex-wrap: wrap; gap: 4px 22px; } .redes a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: inherit; font-weight: 600; font-size: 15px; text-decoration: none; } .redes a:hover span { text-decoration: underline; }
