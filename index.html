@@ -1158,11 +1158,15 @@ footer { border-top: 6px solid var(--vermelho); padding-block: 30px 44px; font-s
 body.modal-open { overflow: hidden; }
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center;
-  padding: clamp(16px, 3vw, 32px); background: rgba(8, 8, 7, 0.86);
-  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease, visibility 0.25s ease;
+  padding: clamp(16px, 3vw, 32px);
+  visibility: hidden; pointer-events: none;
 }
-html[data-theme="paper"] .modal-backdrop { background: rgba(15, 15, 14, 0.68); }
-.modal-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+/* o escuro apaga-se sozinho: com a janela lá dentro, cada imagem da animação redesenhava o ecrã inteiro */
+.modal-backdrop::before { content: ""; position: absolute; inset: 0; background: rgba(8, 8, 7, 0.86); opacity: 0; transition: opacity .25s ease; }
+html[data-theme="paper"] .modal-backdrop::before { background: rgba(15, 15, 14, 0.68); }
+.modal-backdrop.is-open { visibility: visible; pointer-events: auto; }
+.modal-backdrop.is-open::before { opacity: 1; }
+.modal-backdrop:not(.is-open) .modal-sheet { opacity: 0; }
 .modal-sheet {
   position: relative; width: min(100%, 880px); max-height: 90dvh; overflow-y: auto; overflow-x: hidden;
   padding: 0; margin: 0; background: var(--bg); color: var(--ink); border: 1px solid var(--rule-light);
@@ -1379,7 +1383,7 @@ body { transition: none; }
 .wheel { height: 52px; }
 #homeHero:empty { min-height: 100vh; } /* guarda o lugar das notícias: ao chegarem, nada salta no ecrã */
 .brand-sub { text-wrap: balance; }
-#editorialModal:not(.is-open) { transition: opacity .4s ease, visibility 0s linear .4s; }
+#editorialModal:not(.is-open) { transition: visibility 0s linear .28s; }
 .marca { display: block; height: auto; fill: #fff; }
 .marca-linha { width: clamp(270px, 29vw, 390px); }
 .marca-quad { display: none; width: 88px; }
@@ -6208,7 +6212,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const m = document.getElementById("editorialModal");
   let was = false;
   new MutationObserver(() => { const is = m.classList.contains("is-open"); if (is && !was) open();
-    else if (!is && was) m.querySelector(".modal-sheet").animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translate(${(px - innerWidth / 2) * .35}px, ${(py - innerHeight / 2) * .35}px) scale(.8)` }], { duration: 380, easing: "cubic-bezier(.4,0,.7,.2)" });
+    else if (!is && was) m.querySelector(".modal-sheet").animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translate(${(px - innerWidth / 2) * .35}px, ${(py - innerHeight / 2) * .35}px) scale(.8)` }], { duration: 260, easing: "cubic-bezier(.3,.3,.6,1)" }); // arranca logo: a começar devagar parecia presa
     was = is; }).observe(m, { attributes: true, attributeFilter: ["class"] });
   const f = document.getElementById("filmBox");
   new MutationObserver(() => { if (f.open) rise(f); }).observe(f, { attributes: true, attributeFilter: ["open"] });
