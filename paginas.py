@@ -13,7 +13,7 @@ e = html.escape
 
 # o topo e o fundo de todas as páginas, com ligações entre elas
 TOPO = """<header><div><a class="marca" href="../">CinePortugal</a>
-<nav><a href="../filmes/">Filmes</a> <a href="../festivais/">Festivais</a> <a href="../agenda/">Agenda</a> <a href="../factos/">Factos</a></nav></div></header>"""
+<nav><a href="../">Início</a> <a href="../filmes/">Filmes</a> <a href="../festivais/">Festivais</a> <a href="../agenda/">Agenda</a> <a href="../factos/">Factos</a></nav></div></header>"""
 FUNDO = """<footer><div><p><a class="botao" href="../">Entrar no CinePortugal</a></p>
 <p>Filmes portugueses para descobrir, estreias, festivais, um jogo por dia e notícias do cinema português, num só lugar.</p></div></footer>"""
 
@@ -261,7 +261,8 @@ def gerar(noticias, excluidas):
     fixas = [f"{SITE}/{p.name}/{'' if f.stem == 'index' else f.stem}" for p in (FILMES, RAIZ / "festivais", RAIZ / "agenda", RAIZ / "factos") for f in sorted(p.glob("*.html"))]
     artigos = [(f"{SITE}/noticias/{f.stem}", re.search(r'<time datetime="([\d-]+)"', f.read_text(encoding="utf-8"))) for f in sorted(PASTA.glob("auto-*.html"))]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"<url><loc>{u}</loc></url>\n" for u in [f"{SITE}/"] + fixas)
+                                      + f"<url><loc>{SITE}/</loc><lastmod>{datetime.date.today()}</lastmod></url>\n"  # o início muda todos os dias, com as notícias
+                                      + "".join(f"<url><loc>{u}</loc></url>\n" for u in fixas)
                                       + "".join(f"<url><loc>{u}</loc>{f'<lastmod>{dia[1]}</lastmod>' if dia else ''}</url>\n" for u, dia in artigos) + "</urlset>\n", encoding="utf-8")
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     return len(artigos)

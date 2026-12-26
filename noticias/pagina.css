@@ -12,7 +12,7 @@ header div { display: flex; flex-wrap: wrap; align-items: baseline; justify-cont
 .marca, header > a, h1, h2, h3 { font-family: Anybody, "Arial Narrow", Arial, sans-serif; font-stretch: 70%; line-height: 1.1; }
 .marca, header > a, h1, h2 { text-transform: uppercase; }
 .marca, header > a { font-size: 1.7rem; font-weight: 800; color: #fff; text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px min(18px, 3.4vw); }
 nav a { padding-block: 6px; color: #fff; font-size: 16px; font-weight: 600; text-underline-offset: 4px; }
 h1 { font-size: clamp(2.1rem, 7vw, 3.2rem); font-weight: 800; margin: 34px 0 14px; }
 h2 { margin: 38px 0 10px; padding-top: 12px; border-top: 2px solid var(--tinta); }
