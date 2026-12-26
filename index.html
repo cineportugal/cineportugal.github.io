@@ -3549,7 +3549,7 @@ function sessoesHTML(iso) {
   return !salas.length ? "" : `<h2 class="fest-year-title">O que passa neste dia, com horas</h2>
     <div class="sessoes">${salas.map(c => `<details class="salas-zona"${innerWidth > 720 || c.filmes.length < 6 ? " open" : ""}>
       <summary>${esc(c.nome)} <span>${esc(c.cidade)}, ${c.filmes.length} ${c.filmes.length === 1 ? "filme" : "filmes"}</span></summary>
-      <ul>${c.filmes.map(f => `<li><time>${f.h.map(h => `<i>${h}</i>`).join("")}</time><div>
+      <ul>${c.filmes.map(f => `<li><time>${f.h.map(h => `<i>${esc(h)}</i>`).join("")}</time><div>
         <a href="${esc(https(f.u) || c.url)}" target="_blank" rel="noopener noreferrer">${esc(f.t)}</a>
         <span>${esc([f.r && `De ${f.r}`, f.a, (f.n || "").replace(/ · Portugal$/, "")].filter(Boolean).join(" · "))}</span>${filmePortugues(f) ? "<em>Cinema português</em>" : ""}</div></li>`).join("")}</ul>
     </details>`).join("")}</div>
@@ -4579,7 +4579,7 @@ function fazerIndice() {
     }));
   Object.keys(SESSOES.dias).filter(d => d >= hoje).sort().forEach(d => Object.entries(SESSOES.dias[d]).forEach(([id, lista]) => lista.forEach(f => {
     const v = SESSOES.salas[id];
-    if (!estreias.has(f.t)) estreias.set(f.t, entrada("Estreias", f.t, `${nomeDoDia(d)}, ${f.h[0]}, ${v[0]}, ${v[1]}`, [f.r, f.n].filter(Boolean).join(". "), `data-filme="${d}" data-zona-ir="${v[2]}"`));
+    if (!estreias.has(f.t)) estreias.set(f.t, entrada("Estreias", f.t, `${nomeDoDia(d)}, ${f.h[0]}, ${v[0]}, ${v[1]}`, [f.r, f.n].filter(Boolean).join(". "), `data-filme="${d}" data-zona-ir="${esc(v[2])}"`));
   })));
   return indice = [
     ...FILMES_PT.map(f => {
