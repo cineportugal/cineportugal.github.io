@@ -6635,7 +6635,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const u = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [x / l, y / l, l]; };
     const tang = pts.map((p, i) => {
       const a = i ? u(pts[i - 1], p) : u(p, pts[1]), b = i < pts.length - 1 ? u(p, pts[i + 1]) : a;
-      if (Array.isArray(p[2])) return [p[2], p[2]];
+      if (Array.isArray(p[2])) { const l = Math.hypot(...p[2]) || 1, t = [p[2][0] / l, p[2][1] / l]; return [t, t]; } // só conta a direção
       if (p[2]) return [a, b];
       const x = a[0] * b[2] + b[0] * a[2], y = a[1] * b[2] + b[1] * a[2], l = Math.hypot(x, y); // pesa mais o lado mais curto
       const t = l > .01 ? [x / l, y / l] : [-a[1], a[0]];
