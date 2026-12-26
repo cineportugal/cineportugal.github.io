@@ -6026,10 +6026,12 @@ document.addEventListener("DOMContentLoaded", () => {
   window.refreshWheel = () => { list = newest(); n = 0; show(); };
   const opt = { duration: 1600, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" };
   setInterval(() => {
-    if (document.hidden || wheel.matches(":hover, :focus-within")) return;
+    const r = wheel.getBoundingClientRect(); // fora do ecrã ou atrás de uma janela não roda: só pesava
+    if (document.hidden || !r.height || r.bottom < 0 || r.top > innerHeight || document.body.classList.contains("modal-open") || wheel.matches(":hover, :focus-within")) return;
     const track = wheel.firstChild, [first, next] = track.children;
+    next.style.fontWeight = 700; // de uma vez: a engrossar aos poucos, a página era refeita em cada imagem
     first.animate([{ opacity: 1 }, { opacity: 0, filter: "blur(2px)", transform: "scale(.88)" }], opt);
-    next.animate([{ opacity: .6, filter: "blur(.7px)", transform: "scale(.88)", fontWeight: 400 }, { opacity: 1, filter: "blur(0px)", transform: "scale(1)", fontWeight: 700 }], opt);
+    next.animate([{ opacity: .6, filter: "blur(.7px)", transform: "scale(.88)" }, { opacity: 1, filter: "blur(0px)", transform: "scale(1)" }], opt);
     track.animate([{ transform: "translateY(0)" }, { transform: "translateY(-26px)" }], opt).onfinish = () => { n = (n + 1) % list.length; show(); };
   }, 6000);
 
