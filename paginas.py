@@ -15,6 +15,7 @@ e = html.escape
 TOPO = """<header><div><a class="marca" href="../">CinePortugal</a>
 <nav><a href="../">Início</a> <a href="../filmes/">Filmes</a> <a href="../festivais/">Festivais</a> <a href="../agenda/">Agenda</a> <a href="../factos/">Factos</a></nav></div></header>"""
 FUNDO = """<footer><div><p><a class="botao" href="../">Entrar no CinePortugal</a></p>
+<p>Todas as sextas, um filme português no teu WhatsApp: <a href="https://whatsapp.com/channel/0029Vb9zMjLADTO7hOhSRy2Q" target="_blank" rel="noopener">segue o canal ↗</a></p>
 <p>Filmes portugueses para descobrir, estreias, festivais, um jogo por dia e notícias do cinema português, num só lugar.</p></div></footer>"""
 
 MODELO = """<!DOCTYPE html>
