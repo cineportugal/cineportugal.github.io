@@ -264,7 +264,6 @@ main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-ma
 @keyframes tally { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
 .breaking-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
 .breaking-expand { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule-light); padding: 4px 9px; white-space: nowrap; flex-shrink: 0; }
-#view-inicio .breaking-bar { margin: 0 calc(50% - 50vw) clamp(24px, 3.6vw, 40px); border-top: 3px solid var(--rule); }
 .breaking-expand:hover { border-color: var(--accent); color: var(--accent-texto); }
 .breaking-drawer { display: none; border-top: 1px solid var(--rule-light); padding-block: 10px 14px; }
 .breaking-drawer.is-open { display: block; }
@@ -1155,7 +1154,6 @@ footer { border-top: 6px solid var(--vermelho); padding-block: 30px 44px; font-s
 .media-frame img.veu, .poster-art img.veu, .creator-portrait img.veu { filter: none; transform: scale(calc(1.1 - var(--p, 0) * .1)); transition: none; }
 .media-frame img.luz-feita, .poster-art img.luz-feita, .creator-portrait img.luz-feita { filter: none; }
 
-body.modal-open { overflow: hidden; }
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center;
   padding: clamp(16px, 3vw, 32px);
@@ -1166,6 +1164,10 @@ body.modal-open { overflow: hidden; }
 html[data-theme="paper"] .modal-backdrop::before { background: rgba(15, 15, 14, 0.68); }
 .modal-backdrop.is-open { visibility: visible; pointer-events: auto; }
 .modal-backdrop.is-open::before { opacity: 1; }
+/* o desfoque entra com a janela já parada e sai antes de ela fechar: feito em cada imagem do movimento, engasgava no PC */
+@media (min-width: 721px) { .modal-backdrop.is-open::before { animation: desfoca .25s ease .7s forwards; } }
+@keyframes desfoca { from { backdrop-filter: blur(0); } to { backdrop-filter: blur(4px); } }
+body.modal-open .pulse-dot { animation-play-state: paused; } /* a piscar por trás, obrigava a refazer o desfoque sem parar */
 .modal-backdrop:not(.is-open) .modal-sheet { opacity: 0; }
 .modal-sheet {
   position: relative; width: min(100%, 880px); max-height: 90dvh; overflow-y: auto; overflow-x: hidden;
@@ -1383,7 +1385,7 @@ body { transition: none; }
 .wheel { height: 52px; }
 #homeHero:empty { min-height: 100vh; } /* guarda o lugar das notícias: ao chegarem, nada salta no ecrã */
 .brand-sub { text-wrap: balance; }
-#editorialModal:not(.is-open) { transition: visibility 0s linear .28s; }
+#editorialModal:not(.is-open) { transition: visibility 0s linear .4s; }
 .marca { display: block; height: auto; fill: #fff; }
 .marca-linha { width: clamp(270px, 29vw, 390px); }
 .marca-quad { display: none; width: 88px; }
@@ -1875,11 +1877,22 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 /* do início para a página: o risco dá a volta ao botão, foge pelo fundo do ecrã e a página desce atrás dele */
 .por-cima { z-index: 2; }
 .dc-fio { position: fixed; z-index: 40; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.dc-desce .masthead { view-transition-name: topo; }
-.dc-desce::view-transition-group(topo) { z-index: 2; }
-.dc-chegou .breaking-bar { view-transition-name: faixa; background: var(--bg); }
-.dc-desce::view-transition-new(faixa) { animation: dc-faixa .4s .34s cubic-bezier(.2,.8,.3,1) both; }
-@keyframes dc-faixa { 0% { transform: translateY(-101%); opacity: 0; } 1% { opacity: 1; } }
+/* mudar de página: o cabeçalho e a "Última hora" ficam no sítio */
+:is(.dc-desce, .muda) .masthead { view-transition-name: topo; }
+:is(.dc-desce, .muda) .breaking-bar { view-transition-name: faixa; background: var(--bg); }
+:is(.dc-desce, .muda)::view-transition-group(faixa) { z-index: 2; }
+:is(.dc-desce, .muda)::view-transition-group(topo) { z-index: 3; }
+/* rolado para baixo, o cabeçalho pequeno e o grande sobrepunham-se: passa logo o grande a descer, e só o menu aberto se desvanece */
+:is(.dc-desce, .muda)::view-transition-old(topo) { display: none; }
+:is(.dc-desce, .muda)::view-transition-new(topo) { animation: none; }
+.muda .mobile-drawer.is-open { view-transition-name: gaveta; }
+.muda::view-transition-group(gaveta) { z-index: 1; }
+/* escolhida no menu, a página nova entra por baixo como uma folha, por cima da antiga */
+.muda::view-transition-old(root) { mix-blend-mode: normal; animation: muda-fica .6s cubic-bezier(.32,.04,.15,1) both; }
+.muda::view-transition-new(root) { mix-blend-mode: normal; animation: muda-entra .6s cubic-bezier(.32,.04,.15,1) both; clip-path: inset(var(--topo) 0 0 0); }
+@keyframes muda-fica { to { transform: translateY(-8vh); filter: brightness(.5); } }
+@keyframes muda-entra { from { transform: translateY(calc(100% - var(--topo))); } }
+.muda .view.is-active .reveal { transition: none; opacity: 1; transform: none; }
 .dc-desce::view-transition-old(root), .dc-desce::view-transition-new(root) { mix-blend-mode: normal; animation: dc-sobe .8s cubic-bezier(.32,.04,.15,1) both; }
 .dc-desce::view-transition-new(root) { animation-name: dc-chega; clip-path: inset(var(--topo) 0 0 0); }
 @keyframes dc-sobe { to { transform: translateY(calc(var(--topo) - 100%)); } }
@@ -2206,6 +2219,19 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
     </div>
   </header>
 
+  <section class="breaking-bar" aria-label="Última Hora">
+    <div class="wrap">
+      <div class="breaking-inner">
+        <span class="breaking-tag"><i class="pulse-dot" aria-hidden="true"></i>Última Hora</span>
+        <div class="wheel"></div>
+        <span class="breaking-meta" id="breakingMeta"></span>
+        <button type="button" class="breaking-expand" id="breakingToggleBtn" aria-expanded="false">Ver +3</button>
+      </div>
+      <div class="breaking-drawer" id="breakingDrawer">
+        <div class="breaking-drawer-list" id="breakingList"></div>
+      </div>
+    </div>
+  </section>
   <main class="wrap">
     <!-- 1. INÍCIO -->
     <section class="view is-active" id="view-inicio">
@@ -2223,19 +2249,6 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
         </div>
       </div>
       <p class="canal-wa"><span>Todas as sextas, um filme português no teu WhatsApp.</span> <a class="source-link" href="https://whatsapp.com/channel/0029Vb9zMjLADTO7hOhSRy2Q" target="_blank" rel="noopener">Seguir o canal ↗</a></p>
-      <section class="breaking-bar" aria-label="Última Hora">
-        <div class="wrap">
-          <div class="breaking-inner">
-            <span class="breaking-tag"><i class="pulse-dot" aria-hidden="true"></i>Última Hora</span>
-            <div class="wheel"></div>
-            <span class="breaking-meta" id="breakingMeta"></span>
-            <button type="button" class="breaking-expand" id="breakingToggleBtn" aria-expanded="false">Ver +3</button>
-          </div>
-          <div class="breaking-drawer" id="breakingDrawer">
-            <div class="breaking-drawer-list" id="breakingList"></div>
-          </div>
-        </div>
-      </section>
       <div id="homeHero"></div>
       <section class="sem" id="homeSemana" aria-label="Esta semana no cinema português"></section>
 
@@ -5447,9 +5460,9 @@ function openModal(type, id) {
   }
 }
 
-function esconderJanela() {
+function esconderJanela(aFechar) {
   const modal = document.getElementById("editorialModal");
-  const estava = modal.classList.contains("is-open");
+  const estava = aFechar === true || modal.classList.contains("is-open");
   modal.classList.remove("is-open");
   document.body.classList.remove("modal-open");
   document.getElementById("pageShell").inert = false;
@@ -5461,13 +5474,19 @@ function esconderJanela() {
   syncLoupeUI();
 }
 
-// fechar a pedido do leitor: desfaz também o passo no histórico
+// fechar a pedido do leitor: primeiro a animação, só depois se devolve a página e se desfaz o passo no histórico (a meio, encravava)
 function closeModal() {
   if (!activeModalType) return;
-  const voltar = history.state?.janela;
-  esconderJanela();
-  if (voltar) history.back();
-  else history.replaceState(null, "", urlVista(vista));
+  const modal = document.getElementById("editorialModal");
+  activeModalType = null;
+  modal.classList.remove("is-open");
+  requestAnimationFrame(() => Promise.allSettled(modal.querySelector(".modal-sheet").getAnimations().map(a => a.finished)).then(() => {
+    if (modal.classList.contains("is-open")) return; // entretanto abriu-se outra
+    const voltar = history.state?.janela;
+    esconderJanela(true);
+    if (voltar) history.back();
+    else history.replaceState(null, "", urlVista(vista));
+  }));
 }
 
 /* ==================== ENDEREÇOS: botão "voltar" do telemóvel e ligações partilháveis ==================== */
@@ -5695,6 +5714,25 @@ function pedirMosaico() {
     document.head.append(Object.assign(document.createElement("script"), { src, async: false }))); // async: false = pela ordem da lista
 }
 const MENU = { caderneta: "jogar", filme: "jogar", festivais: "eventos", desculpa: "inicio" }; // secções sem botão próprio no menu
+// a página nova começa no topo: o cabeçalho chega já grande (a apagar-se a meio, o logótipo pequeno dava dois logótipos)
+function cabecalhoInteiro() {
+  const cab = document.querySelector(".masthead");
+  cab.classList.remove("colado");
+  cab.querySelector(".mini-logo").getAnimations().forEach(a => a.finish());
+}
+let entradas = 0;
+function entrarPagina(v) { // o filme e a Caderneta já têm a sua passagem
+  if (v === vista || v === "filme" || vista === "filme" || !document.startViewTransition) return openView(v);
+  const raiz = document.documentElement, vez = ++entradas;
+  raiz.classList.add("muda");
+  document.startViewTransition(() => {
+    openView(v);
+    cabecalhoInteiro();
+    const main = document.querySelector("main");
+    [main, main.querySelector(".view.is-active")].forEach(x => x.getAnimations().forEach(a => a.finish())); // a página chega inteira, sem aparecer aos poucos
+    raiz.style.setProperty("--topo", `${Math.max(0, main.getBoundingClientRect().top)}px`);
+  }).finished.finally(() => { if (vez === entradas) raiz.classList.remove("muda"); });
+}
 function openView(viewName) {
   if (!Object.hasOwn(VIEW_TITLES, viewName)) viewName = "inicio";
   if (viewName === "filme" && !filmeAberto) viewName = "caderneta";
@@ -5707,9 +5745,6 @@ function openView(viewName) {
   hideLoupe();
   loupeClonedTarget = null;
   if (!document.querySelector(".dc-desce")) triggerPageWipe();
-  const ultimaHora = document.querySelector(".breaking-bar"); // no início fica por baixo da capa; nas outras páginas, no topo
-  if (viewName === "inicio") document.getElementById("homeHero").before(ultimaHora);
-  else document.querySelector("main").before(ultimaHora);
   document.querySelectorAll(".view").forEach(v => v.classList.remove("is-active"));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add("is-active");
@@ -5816,7 +5851,7 @@ document.addEventListener("click", e => {
     return;
   }
   const viewBtn = e.target.closest("[data-view]");
-  if (viewBtn && !(viewBtn.href && (e.ctrlKey || e.metaKey || e.shiftKey))) { e.preventDefault(); openView(viewBtn.dataset.view); return; }
+  if (viewBtn && !(viewBtn.href && (e.ctrlKey || e.metaKey || e.shiftKey))) { e.preventDefault(); entrarPagina(viewBtn.dataset.view); return; }
 });
 
 document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
@@ -7189,9 +7224,9 @@ document.addEventListener("DOMContentLoaded", () => {
       document.startViewTransition(() => {
         svg.remove();
         openView("desculpa");
-        raiz.classList.add("dc-chegou");
+        cabecalhoInteiro();
         raiz.style.setProperty("--topo", `${Math.max(0, el("view-desculpa").firstChild.getBoundingClientRect().top)}px`);
-      }).finished.finally(() => raiz.classList.remove("dc-desce", "dc-chegou"));
+      }).finished.finally(() => raiz.classList.remove("dc-desce"));
     });
   }
 

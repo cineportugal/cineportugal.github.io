@@ -208,6 +208,8 @@
     camada.style.clipPath = `inset(${Math.max(0, $("main").getBoundingClientRect().top)}px 0 0 0)`;
     const t = iniciar(camada);
     t.eventCallback("onUpdate", () => desenhar(ps));
+    // só arranca com o primeiro quadro no ecrã: a contar desde a construção das peças, começava a meio e parecia encravar
+    t.paused(true); requestAnimationFrame(() => requestAnimationFrame(() => t.paused(false)));
     t.to(pagina, { autoAlpha: 0, duration: .22 }, 0)
       .from(topo, { y: "-=60", autoAlpha: 0, duration: .4, ease: "power3.out" }, .5)
       .to(vs, { folga: 1, duration: .2, ease: "sine.out" }, 0)
