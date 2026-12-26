@@ -1,7 +1,7 @@
 """Recolhe notícias de cinema e audiovisual português, dos feeds (ou páginas de secção) dos próprios sites, para noticias.json.
-Escreve também filmes.json: o cinema português que está grátis na RTP Play e, com a chave do TMDB, as próximas estreias
+Escreve também filmes.json: o cinema português que está grátis na RTP Play, as sessões de cada dia nas salas que as publicam e, com a chave do TMDB, as próximas estreias
 e onde ver em casa cada filme."""
-import glob, json, hashlib, html, os, paginas, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
+import glob, json, hashlib, html, os, paginas, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, datetime as dt, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
@@ -347,6 +347,144 @@ def gratis_rtp(hoje):
         raise ValueError("nenhum título lido: as páginas dos filmes mudaram de desenho")
     return {"dia": hoje.isoformat(), "filmes": lista}
 
+# As sessões de cada dia, das salas que as publicam no próprio site: [nome, cidade, zona, página]. Só factos (dia, hora, título, realização, ano)
+MEDEIA, BATALHA, CINEMATECA, CITY = "https://medeiafilmes.com/cinemas/", "https://www.batalhacentrodecinema.pt/", "https://www.cinemateca.pt/Programacao.aspx", "https://www.cinemacity.pt/"
+SALAS = {"nimas": ["Cinema Medeia Nimas", "Lisboa", "Grande Lisboa", MEDEIA + "cinema-medeia-nimas"],
+         "cinemateca": ["Cinemateca Portuguesa", "Lisboa", "Grande Lisboa", CINEMATECA],
+         "city96": ["Cinema City Alvalade", "Lisboa", "Grande Lisboa", CITY],
+         "city2669": ["Cinema City Campo Pequeno", "Lisboa", "Grande Lisboa", CITY],
+         "city3183": ["Cinema City Alegro Alfragide", "Amadora", "Grande Lisboa", CITY],
+         "batalha": ["Batalha Centro de Cinema", "Porto", "Grande Porto", BATALHA + "calendario/"],
+         "campoalegre": ["Teatro Campo Alegre", "Porto", "Grande Porto", MEDEIA + "teatro-campo-alegre"],
+         "circo": ["Theatro Circo", "Braga", "Resto do país", MEDEIA + "theatro-circo"],
+         "tagv": ["Teatro Académico de Gil Vicente", "Coimbra", "Resto do país", MEDEIA + "teatro-academico-gil-vicente"],
+         "cae": ["Centro de Artes e Espectáculos", "Figueira da Foz", "Resto do país", MEDEIA + "centro-de-artes-e-espectaculos"],
+         "city14361": ["Cinema City Leiria", "Leiria", "Resto do país", CITY],
+         "charlot": ["Cinema Charlot", "Setúbal", "Resto do país", MEDEIA + "cinema-charlot-auditorio-municipal"],
+         "city6300511": ["Cinema City Alegro Setúbal", "Setúbal", "Resto do país", CITY]}
+MESES3 = "jan fev mar abr mai jun jul ago set out nov dez".split()
+
+def textos(pagina):
+    """Os bocados de texto de um pedaço de página, por ordem."""
+    limpa = re.sub(r"(?s)<(script|style|svg)\b.*?</\1>", "", pagina)
+    return [t for t in (" ".join(html.unescape(x).split()) for x in re.split(r"<[^>]+>", limpa)) if t]
+
+def ler_medeia(pagina):
+    """(dia, hora, título, realização, ano, nota, ligação) de cada sessão da página de uma sala da Medeia."""
+    for bloco in re.split(r"<h1[^>]*>(?=\s*\d\d\.\d\d\.\d{4})", pagina)[1:]:
+        d, m, a = re.match(r"\s*(\d\d)\.(\d\d)\.(\d{4})", bloco).groups()
+        for parte in re.split(r"<h3[^>]*>(?=\s*\d\d:\d\d\s*</h3>)", bloco)[1:]:
+            hora = re.match(r"\s*(\d\d:\d\d)", parte)[1]
+            for url, resto in re.findall(r'(?s)<h3[^>]*>\s*<a[^>]*href="(https://medeiafilmes\.com/filmes/[^"]+)"[^>]*>(.*?)(?=<h3|$)', parte):
+                t = textos("<a>" + resto)
+                real = t[1][3:] if len(t) > 1 and t[1].startswith("de ") else ""
+                fim = next((i for i, x in enumerate(t) if x == "comprar bilhetes" or re.match(r"estreia \d", x)), 2)
+                ano = re.search(r"-((?:18|19|20)\d\d)$", url)
+                yield f"{a}-{m}-{d}", hora, t[0], real, int(ano[1]) if ano else 0, " · ".join(t[2 if real else 1:fim]), url
+
+def ler_cinemateca(pagina):
+    for id_, dia, resto in re.findall(r'(?s)<a href="\?id=(\d+)&(?:amp;)?date=(\d{4}-\d\d-\d\d)">(.*?)</a>', pagina):
+        hora = re.search(r"\d\d/\d\d/\d{4}, (\d\d)h(\d\d)", resto)
+        titulos = [" ".join(textos(x)) for x in re.findall(r'(?s)<div class="infoTitle[^"]*">(.*?)</div>', resto)]
+        info = " ".join(textos(resto))
+        dados = re.search(r"(\d{4})\s*-\s*\d+ min", info)  # sem duração não é um filme: oficinas, conversas
+        if not (hora and titulos and dados):
+            continue
+        real = re.search(r'(?s)class="colorPink">de </span>(.*?)</div>', resto)
+        ciclo = re.search(r'(?s)class="colorPink">Ciclo </span>(.*?)</div>', resto)
+        nota = " ".join(textos(ciclo[1])) if ciclo else ""
+        yield (dia, f"{hora[1]}:{hora[2]}", (titulos[1] if len(titulos) > 1 and titulos[1] else titulos[0]).strip("“”"), " ".join(textos(real[1])) if real else "",
+               int(dados[1]), nota + (" · Portugal" if "Portugal" in info else ""), f"{CINEMATECA}?id={id_}&date={dia}")
+
+def ler_batalha(pagina, hoje):
+    for url, resto in re.findall(r'(?s)<a [^>]*href="(program/[^"]+)"[^>]*>(.*?)</a>', pagina):
+        t = textos(resto)
+        i = next((i for i in range(1, len(t) - 1) if re.fullmatch(r"\d{1,2}", t[i]) and t[i + 1].lower() in MESES3), 0)
+        hora = next((x for x in t if re.fullmatch(r"\d{1,2}:\d\d", x)), "")
+        if not i or not hora or "Filme" not in t:
+            continue
+        mes = MESES3.index(t[i + 1].lower()) + 1  # o site não diz o ano: um mês já passado é do ano que vem
+        dia = dt.date(hoje.year + (mes < hoje.month), mes, int(t[i]))
+        yield dia.isoformat(), hora.zfill(5), t[0], ", ".join(dict.fromkeys(", ".join(t[1:i]).split(", "))), 0, "", BATALHA + url
+
+ACERTOS = {"dune parte tres": "Duna: Parte Três", "o gato do chapeu": "O Gato do Chapéu", "hexe o reino da magia": "HEXE: O Reino da Magia", "vingadores doomsday": "Vingadores: Doomsday",
+           "angry birds 3 o filme": "Angry Birds 3: O Filme", "asterix o reino da nubia": "Astérix: O Reino da Núbia", "viana a lenda dos coracoes de ouro": "Viana: A Lenda dos Corações de Ouro",
+           "polo norte a descoberta do natal": "Pólo Norte: A Descoberta do Natal", "jumanji mundo aberto": "Jumanji: Mundo Aberto", "you can see everything": "You Can See Everything"}
+def titulo_city(t):
+    """«GATO DO CHAPEU, O VP» → («O Gato do Chapéu», «Versão portuguesa»)."""
+    versao = re.search(r"\s+(VP|VO)$", t)
+    t = t[:versao.start()] if versao else t
+    t = re.sub(r"^(.+), (OS?|AS?)$", r"\2 \1", t)
+    t = " ".join(p.lower() if i and p.lower() in {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "em", "na", "no", "ao", "à", "para", "pelo", "pela", "com"} else p.capitalize() for i, p in enumerate(t.split()))
+    return ACERTOS.get(re.sub(r"[^a-z0-9 ]", "", simples(t)), t), {"VP": "Versão portuguesa", "VO": "Versão original"}[versao[1]] if versao else ""
+
+def ler_city(pagina, dia):
+    for hora, t in re.findall(r'(?s)<span class="hour">\s*(\d\d:\d\d)\s*</span>\s*([^<]+?)\s*</a>', pagina):
+        titulo, nota = titulo_city(" ".join(html.unescape(t).split()))
+        yield dia, hora, titulo, "", 0, nota, CITY
+
+assert titulo_city("GATO DO CHAPEU, O VP") == ("O Gato do Chapéu", "Versão portuguesa") and titulo_city("NOVOS SOGROS DO PIOR, OS")[0] == "Os Novos Sogros do Pior"
+assert list(ler_medeia('<h1 class="x">27.12.2026</h1><h3 class="t">11:00</h3><h3 class="t"><a class="h" href="https://medeiafilmes.com/filmes/memorias-2026">Memórias</a></h3>'
+                       '<b>de Sérgio Graciano</b><p>sessão especial</p><a>comprar bilhetes</a>')) == [("2026-12-27", "11:00", "Memórias", "Sérgio Graciano", 2026, "sessão especial", "https://medeiafilmes.com/filmes/memorias-2026")]
+assert [x[:4] for x in ler_batalha('<a href="program/a/"><p>Bird</p><p>Andrea Arnold</p><p>15</p><p>Jan</p><p>–</p><p>15</p><p>Jan</p><p>21:15</p><p>Filme</p></a>', dt.date(2026, 12, 26))] == [("2027-01-15", "21:15", "Bird", "Andrea Arnold")]
+assert [x[:5] for x in ler_cinemateca('<a href="?id=1&date=2026-12-28"><div class="infoDate">28/12/2026, 15h30 | Sala</div><div class="infoTitle x">Ship</div><div class="infoTitle x">Capitão</div>'
+                                      '<div><span class="colorPink">de </span>Norman Taurog</div><div>Estados Unidos, 1959  - 89 min</div></a>')] == [("2026-12-28", "15:30", "Capitão", "Norman Taurog", 1959)]
+
+def sessoes_medeia(hoje):
+    return {s: list(ler_medeia(abrir(v[3]).decode("utf-8", "replace"))) for s, v in SALAS.items() if v[3].startswith(MEDEIA)}
+
+def sessoes_batalha(hoje):
+    return {"batalha": list(ler_batalha(abrir(SALAS["batalha"][3]).decode("utf-8", "replace"), hoje))}
+
+def sessoes_cinemateca(hoje):
+    lista, vazios = [], 0
+    for n in range(42):
+        dia = list(ler_cinemateca(abrir(f"{CINEMATECA}?date={hoje + dt.timedelta(n)}").decode("utf-8", "replace")))
+        vazios = 0 if dia else vazios + 1
+        lista += dia
+        if vazios == 9:  # o mês seguinte ainda não está publicado
+            break
+        time.sleep(.4)
+    return {"cinemateca": lista}
+
+def sessoes_city(hoje):
+    dias = sorted(set(re.findall(r'value="(\d{4}-\d\d-\d\d)"', abrir(CITY).decode("utf-8", "replace"))))
+    salas = {}
+    for s in SALAS:
+        for dia in dias if s.startswith("city") else []:
+            pedido = urllib.parse.urlencode({"trigger_pre_event_0": "quick_movie_session_menu", "field_id": "movie", "cinema": s[4:], "date": dia, "has_vip": ""})
+            salas.setdefault(s, []).extend(ler_city(json.loads(abrir(f"{CITY}ajaxHandler.ud121?{pedido}")).get("htmlresponse", ""), dia))
+            time.sleep(.3)
+    return salas
+
+def sessoes(hoje, antes):
+    """O que passa em cada dia. Se um site falhar, ficam as sessões que ele já tinha anunciado de hoje em diante."""
+    dias = {}
+    for buscar in (sessoes_medeia, sessoes_batalha, sessoes_cinemateca, sessoes_city):
+        try:
+            salas = buscar(hoje)
+            if not any(salas.values()):
+                raise ValueError("nenhuma sessão lida")
+        except Exception as e:
+            print(f"::warning::Sessões, {buscar.__name__}: {type(e).__name__}: {e}")
+            chaves = [s for s in SALAS if s.startswith("city") == (buscar is sessoes_city) and (s == "batalha") == (buscar is sessoes_batalha) and (s == "cinemateca") == (buscar is sessoes_cinemateca)]
+            for dia, d in antes.items():
+                for s in chaves:
+                    if dia >= hoje.isoformat() and s in d:
+                        dias.setdefault(dia, {})[s] = d[s]
+            continue
+        for s, lista in salas.items():
+            for dia, hora, titulo, real, ano, nota, url in sorted(lista, key=lambda x: x[:2]):
+                if dia < hoje.isoformat():
+                    continue
+                filmes = dias.setdefault(dia, {}).setdefault(s, [])
+                igual = next((f for f in filmes if (f["t"], f.get("n", "")) == (titulo, nota)), None)
+                if igual:  # o mesmo filme a várias horas é uma linha só
+                    igual["h"] += [hora] if hora not in igual["h"] else []
+                else:
+                    filmes.append({k: v for k, v in {"t": titulo, "r": real, "a": ano, "h": [hora], "n": nota, "u": url if url != CITY else ""}.items() if v})
+    return {"salas": SALAS, "dias": dict(sorted(dias.items()))} if dias else None
+
 def atualizar_filmes(chave):
     """Escreve filmes.json. Se uma parte falhar, fica a anterior, e as outras guardam-se na mesma."""
     try:
@@ -355,7 +493,7 @@ def atualizar_filmes(chave):
     except FileNotFoundError:
         filmes = {}
     hoje = dt.date.today()
-    partes = {"rtp": lambda: gratis_rtp(hoje)}
+    partes = {"rtp": lambda: gratis_rtp(hoje), "sessoes": lambda: sessoes(hoje, filmes.get("sessoes", {}).get("dias", {}))}
     if chave:
         partes |= {"estreias": lambda: estreias(chave, hoje), "ondever": lambda: ondever(chave), "caderneta": lambda: ondever_caderneta(chave)}
     for nome, buscar in partes.items():
@@ -367,11 +505,11 @@ def atualizar_filmes(chave):
             print(f"::warning::filmes.json, {nome}: {type(e).__name__}: {e}")
             continue
         filmes[nome] = novo
-        print(f"filmes.json, {nome}: {len(novo['filmes'] if nome == 'rtp' else novo)} títulos.")
+        print(f"filmes.json, {nome}: {len(novo['filmes'] if nome == 'rtp' else novo['dias'] if nome == 'sessoes' else novo)} {'dias' if nome == 'sessoes' else 'títulos'}.")
     # fotografias que o dono do site carregou na raiz (foto-<id>.jpg): substituem as de outros sites
     filmes["fotos"] = sorted(f[5:-4] for f in glob.glob("foto-*.jpg"))
     with open("filmes.json", "w", encoding="utf-8") as f:
-        json.dump(filmes, f, ensure_ascii=False, indent=1)
+        json.dump(filmes, f, ensure_ascii=False, separators=(",", ":"))  # todos os visitantes o descarregam
 
 if __name__ == "__main__":
     try:
