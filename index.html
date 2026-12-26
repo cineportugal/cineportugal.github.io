@@ -1599,10 +1599,11 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 /* cada linha da desculpa enche a largura: --l é o que ela ocupa com a letra a 1 px */
 .dc-frase { position: relative; container-type: inline-size; }
 .dc-linhas { display: block; margin: 0; font: 800 1em/.74 var(--font-display); font-stretch: 78%; text-transform: uppercase; text-decoration: none; }
-.dc-linhas > span { display: block; width: max-content; padding-bottom: .045em; font-size: calc(100cqw / var(--l, 6)); white-space: nowrap; animation: dc-cai .85s calc(var(--i) * 110ms) cubic-bezier(.2,1.12,.3,1) both paused; }
+.dc-linhas > span { display: block; width: max-content; padding-bottom: .045em; font-size: calc(100cqw / var(--l, 6)); white-space: nowrap; animation: dc-cai .75s calc(var(--i) * 90ms) cubic-bezier(.2,1.12,.3,1) both paused; }
 .dc-linhas > .acento { padding-top: .17em; }
 .dc-linhas > .cedilha { padding-bottom: .16em; }
 .a-vista > .dc-linhas > span { animation-play-state: running; }
+.assente > .dc-linhas > span { animation: none; }
 .dc-linha { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--risco, #d2352f); stroke-width: 10px; stroke-linecap: round; stroke-linejoin: round; transition: stroke .5s; }
 .dc-filme { margin: 12px 0 0; font: 600 15px/1.3 var(--font-body); }
 .dc-filme b { display: block; font: 800 1.75rem/1 var(--font-display); font-stretch: 68%; text-transform: uppercase; }
@@ -1694,6 +1695,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 @property --min { syntax: "<integer>"; inherits: false; initial-value: 180; }
 .cx-balas-e-bolinhos { --fundo: var(--papel); }
 .cx-balas-e-bolinhos .cx-cena { width: min(80%, 330px); margin: 40px auto 0; }
+.cx-balas-e-bolinhos > .cx-texto { margin-top: 62px; } /* o fio passa entre o relógio e o texto */
 .cx-balas-e-bolinhos .dc-foto .media-frame { aspect-ratio: 1; border: 0; border-radius: 50%; overflow: hidden; }
 .cx-credito-no-texto .media-frame .ff-cred { display: none; }
 .cx-credito { margin: 14px 0 0; font: 400 11px/1.4 var(--font-mono); opacity: .75; }
@@ -1748,17 +1750,18 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-capitaes-de-abril.viva .cx-cena { animation: cx-treme 1.5s .3s ease-in-out; }
 @keyframes cx-treme { 0%, 100% { transform: none; } 10% { transform: translate(-3px, 2px); } 22% { transform: translate(3px, -2px); } 35% { transform: translate(-2.5px, -1px); } 49% { transform: translate(2px, 1.5px); } 64% { transform: translate(-1px, -1px); } 80% { transform: translate(.6px, .4px); } }
 .cx-cravo { position: absolute; left: 6px; bottom: 40px; width: 104px; height: 390px; }
-.cx-capitaes-de-abril > .cx-texto { margin-left: 104px; }
+.cx-capitaes-de-abril > .cx-texto { margin-left: 104px; min-height: 345px; } /* o cravo cabe inteiro ao lado */
 .cx-capitaes-de-abril .cx-resposta { font-size: 2.7rem; }
 .petalas { fill: #c22f2a; stroke: none; opacity: 0; transform: scale(.1); transform-box: fill-box; transform-origin: 50% 85%; transition: opacity .3s, transform 1s cubic-bezier(.2,1.25,.3,1); }
 .petalas.on { opacity: 1; transform: none; }
-.cx-a-cancao-de-lisboa .petalas { fill: #0f0f0e; }
+.forma { stroke: none; opacity: 0; transform: scale(.05); transition: opacity .2s, transform .9s cubic-bezier(.2,1.35,.3,1); }
+.forma.on { opacity: 1; transform: none; }
 /* 9. o local do crime: fita, giz e a resposta tapada */
 .cx-o-lugar-do-morto .dc-frase { color: #ffe14d; }
 .cx-o-lugar-do-morto { --fundo: #2a2a2d; --letra: #f3f2ed; --risco: #f3f2ed; z-index: 1; padding-top: 92px; }
 .cx-fita { position: absolute; z-index: 3; top: -26px; left: -4%; width: 108%; margin: 0; padding: 9px 0 10px; overflow: hidden; background: #ffe14d; color: #0f0f0e; border-block: 3px solid #0f0f0e; font: 800 1.35rem/1 var(--font-display); font-stretch: 74%; text-transform: uppercase; white-space: nowrap; transform: translateX(-104%) rotate(-3.2deg); transition: transform .8s .1s cubic-bezier(.22,1.1,.36,1); }
 .viva .cx-fita { transform: rotate(-3.2deg); }
-.cx-giz { position: relative; height: 178px; margin: 40px 6px 6px; }
+.cx-giz { position: relative; height: 178px; margin: 40px 46px 6px 0; }
 .cx-giz b { position: absolute; padding: 3px 9px 4px; background: #ffe14d; color: #0f0f0e; font: 800 1.3rem/1 var(--font-display); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
 .cx-tarja { display: flex; align-items: center; gap: 10px; margin-top: 14px; font: 800 1.75rem/1 var(--font-display); font-stretch: 68%; text-transform: uppercase; text-align: left; }
 .cx-tarja span { position: relative; padding: 5px 10px 6px; background: #c22f2a; }
@@ -1799,7 +1802,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-sao-jorge .cx-texto { margin-top: -46px; }
 .cx-sao-jorge .cx-resposta { width: fit-content; padding: 16px 22px 18px 18px; background: var(--vermelho); color: #fff; animation: cx-murro .7s .15s cubic-bezier(.2,1.22,.3,1) both paused; }
 .cx-sao-jorge .a-vista .cx-resposta { animation-play-state: running; }
-.cx-sao-jorge:has(.cx-texto.a-vista) :is(.dc-foto, .dc-linha) { animation: cx-recua .9s .3s ease-out; }
+.cx-sao-jorge:has(.cx-texto.a-vista) .dc-foto { animation: cx-recua .9s .3s ease-out; }
 @keyframes cx-murro { from { transform: translateX(-130%); } }
 @keyframes cx-recua { 0%, 100% { transform: none; } 18% { transform: translate(9px, -5px) rotate(.5deg); } 52% { transform: translate(-2.5px, 1.5px) rotate(-.15deg); } }
 /* 13. chapéus há muitos, com legendas em português */
@@ -1819,9 +1822,9 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-alma-viva .cx-cena b:nth-of-type(2) { left: -52px; top: 68.5%; }
 /* 15. o sol nasce atrás da serra, que já é da cena seguinte */
 .cx-aquele-querido-mes-de-agosto { --fundo: #ffe14d; --letra: #0f0f0e; padding-bottom: 46px; }
-.cx-aquele-querido-mes-de-agosto .cx-cena { width: min(74%, 380px); margin: 84px auto 0; transform: translateY(46%); transition: transform 2.2s cubic-bezier(.16,.84,.24,1); will-change: transform; }
+.cx-aquele-querido-mes-de-agosto .cx-cena { left: -14px; width: min(66%, 360px); margin: 84px auto 0; transform: translateY(46%); transition: transform 2.2s cubic-bezier(.16,.84,.24,1); will-change: transform; }
 .cx-aquele-querido-mes-de-agosto.viva .cx-cena { transform: none; }
-.cx-raios { width: min(74%, 380px); aspect-ratio: 1; margin: calc(-1 * min(74%, 380px)) auto 0; pointer-events: none; }
+.cx-raios { left: -14px; width: min(66%, 360px); aspect-ratio: 1; margin: calc(-1 * min(66%, 360px)) auto 0; pointer-events: none; }
 .cx-aquele-querido-mes-de-agosto .dc-foto .media-frame { aspect-ratio: 1; border: 0; border-radius: 50%; overflow: hidden; }
 .cx-aquele-querido-mes-de-agosto .ff-cred { top: 12%; left: 24%; max-width: 52%; text-align: center; }
 .cx-serra { height: 96px; }
@@ -1845,7 +1848,6 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .dc-se { margin: 0 0 18px; padding: 12px 16px; border-left: 4px solid var(--vermelho); background: var(--surface); font: 500 16px/1.4 var(--font-body); }
 /* do início para a página: o risco dá a volta ao botão, foge pelo fundo do ecrã e a página desce atrás dele */
 .por-cima { z-index: 2; }
-.pontos { fill: var(--risco, #d2352f); stroke: none; }
 .dc-fio { position: fixed; z-index: 40; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .dc-desce .masthead { view-transition-name: topo; }
 .dc-desce::view-transition-group(topo) { z-index: 2; }
@@ -1930,7 +1932,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
   .cx-par.cx-grand-tour > .cx-texto { margin-top: 26px; }
   /* 8 */
   .cx-cravo { position: static; grid-area: t; width: 150px; height: 100%; min-height: 480px; margin-top: 30px; }
-  .cx-capitaes-de-abril > .cx-texto { margin-left: 190px !important; }
+  .cx-capitaes-de-abril > .cx-texto { margin-left: 190px !important; min-height: 0; }
   .cx-capitaes-de-abril .media-frame { aspect-ratio: 16 / 13 !important; }
   .cx-capitaes-de-abril .cx-resposta { font-size: clamp(3.4rem, 5vw, 4.7rem); }
   /* 9 */
@@ -1959,14 +1961,14 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
   .cx-chapeus { grid-area: h; height: 160px; margin: 44px 0 0; }
   .cx-legenda { bottom: 34px; font-size: 2rem; }
   /* 14 */
-  .cx-par.cx-alma-viva > .cx-cena { width: 370px; margin: 0 auto; }
+  .cx-par.cx-alma-viva > .cx-cena { width: min(370px, 34vw); margin: 0 auto; }
   .cx-alma-viva .cx-cena b { font-size: 1.7rem; }
   .cx-alma-viva .cx-cena b:nth-of-type(1) { right: -86px; }
-  .cx-alma-viva .cx-cena b:nth-of-type(2) { left: -86px; }
+  .cx-alma-viva .cx-cena b:nth-of-type(2) { left: -60px; }
   /* 15 */
   .cx-aquele-querido-mes-de-agosto { padding-bottom: 0; }
   .cx-aquele-querido-mes-de-agosto > .cx-texto { padding-bottom: 210px; }
-  .cx-par.cx-aquele-querido-mes-de-agosto > :is(.cx-cena, .cx-raios) { grid-area: c; align-self: end; width: min(460px, 32vw); margin: 90px auto 60px; }
+  .cx-par.cx-aquele-querido-mes-de-agosto > :is(.cx-cena, .cx-raios) { left: 0; grid-area: c; align-self: end; width: min(460px, 32vw); margin: 90px auto 60px; }
   .cx-serra { height: 190px; }
   .vejo .cx-raios::before { animation: cx-roda 90s linear infinite; } /* no telemóvel ficam parados: a rodar gastavam memória a mais */
   /* 16 */
@@ -6560,53 +6562,68 @@ document.addEventListener("DOMContentLoaded", () => {
   /* O FIO: um traço só, que nunca se levanta. Em cada cena risca a desculpa, transforma-se num desenho do filme e segue para a cena seguinte.
      Um desenho é uma lista de pontos [x, y, bico]; entre eles o traço é macio, menos nos que têm bico (o "!" no texto). */
   const P = s => s.split(" ").map(p => [...p.split(",").map(parseFloat), p.endsWith("!")]);
-  const espelho = pts => pts.map(([x, y, b]) => [100 - x, y, b]);
-  const invertido = pts => pts.slice().reverse();
+  const espelho = pts => pts.map(([x, y, b]) => [100 - x, y, Array.isArray(b) ? [-b[0], b[1]] : b]);
+  const invertido = x => typeof x === "function" ? (...m) => invertido(x(...m)) : x.map(([x, y, b]) => [x, y, Array.isArray(b) ? b.map(v => -v) : b]).reverse();
   const roda = (x, y, rx, ry, de, ate, rx2 = rx, ry2 = ry) => {
-    const n = Math.ceil(Math.abs(ate - de) / 24);
-    return Array.from({ length: n + 1 }, (_, i) => { const t = i / n, a = (de + (ate - de) * t) * Math.PI / 180; return [x + (rx + (rx2 - rx) * t) * Math.cos(a), y + (ry + (ry2 - ry) * t) * Math.sin(a)]; });
+    const n = Math.ceil(Math.abs(ate - de) / 24), l = Math.sign(ate - de);
+    return Array.from({ length: n + 1 }, (_, i) => { const t = i / n, a = (de + (ate - de) * t) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), p = rx + (rx2 - rx) * t, q = ry + (ry2 - ry) * t; return [x + p * c, y + q * s, [-l * p * s, l * q * c]]; });
   };
   const mola = (x0, x1, y, raio, voltas) => Array.from({ length: voltas * 8 + 1 }, (_, i) => { const a = i / 8 * 2 * Math.PI; return [x0 + (x1 - x0) * i / voltas / 8 - raio * .8 * Math.sin(a), y + raio * Math.cos(a)]; });
-  // maneiras de riscar uma linha da frase (100 × 100), da esquerda para a direita
-  const reta = P("-1,62 48,47 101,42"), onda = P("-1,55 12,30 26,70 41,30 56,70 71,30 86,68 101,45"), laco = P("-1,66 30,60 60,36 58,8 44,10 48,44 74,56 101,40"),
-    zigue = P("-1,40 10,86! 20,16! 32,86! 43,16! 55,86! 66,16! 78,86! 89,16! 101,60"), dupla = P("-1,36 50,28 99,24 101,42 60,56 -1,78"), sublinha = P("-1,112 50,107 101,109");
-  const BATER = P("0,62 26,62! 30,50! 33,62! 45,62! 48,24! 51,88! 54,62! 63,62! 67,2! 71,100! 74,40! 77,62! 84,62! 87,34! 90,62! 101,62");
-  const CASA = P("50,-2! -7,40! 0,36! 0,100! 100,100! 100,36! 107,40! 82,22! 82,3! 72,3! 72,14! 50,-2!");
+  /* maneiras de riscar uma linha da frase, da esquerda para a direita, em px: largura e altura da linha, grossura do fio.
+     As pontas saem deitadas, para as voltas entre linhas serem redondas: no PC logo a seguir à letra, no telemóvel ainda por cima dela, que a margem é curta */
+  const D = [1, 0], deLado = (w, f) => { const sobra = noPC.matches ? 3 : -9; return [[-sobra, f(0), D], [w + sobra, f(1), D]]; };
+  const reta = (w, h) => deLado(w, t => h * (.62 - .22 * t)), sublinha = (w, h, g) => deLado(w, () => h + g * 1.5), sobrelinha = (w, h, g) => deLado(w, () => -g * 1.5);
+  const onda = (w, h) => { const n = Math.max(2, Math.round(w / h / 1.15)), [[x0], [x1]] = deLado(w, () => 0); return Array.from({ length: n + 1 }, (_, i) => [x0 + (x1 - x0) * i / n, h * (i % 2 ? .3 : .68), D]); };
+  const BATER = [[.8, 22, [0, 1]], [6, 62, D], ...P("24,62! 28,50! 31,62! 42,62! 45,24! 48,88! 51,62! 59,62! 63,2! 67,100! 70,40! 73,62! 79,62! 82,34! 85,62! 88,62")];
+  const CASA = P("50,60 20,88 0,100! 0,36.1! -4,39! 50,0! 72,15.9! 72,3! 82,3! 82,23.1! 104,39! 100,36.1! 100,100! 0,100!"); // o fio entra na casa por trás da fotografia e sai pelo canto
   const CORPO = P("196,72 188,84 176,80 150,66 124,60 104,64 78,62 66,64 58,78 46,88 38,82 46,68 50,56 42,51 34,57 22,54 14,42 20,29 33,28 40,36 48,34 54,20 68,6 80,3 84,12 70,20 64,33 86,31 112,33 142,28 166,18 176,8 187,11 184,24 168,34 144,45 126,50! 150,52 178,62 197,68");
-  const CHAPEUS = [["75,64! 74,38 50,14 26,38 25,64!", -7], ["72,64! 76,4! 24,4! 28,64!", 5], ["75,64! 73,30 62,15 50,25 38,15 27,30 25,64!", -8]].map(([copa, g], i) => {
-    const a = g * Math.PI / 180, c = Math.cos(a), t = Math.sin(a);
-    return P(`3,60 50,80 97,60 ${copa} 27,51! 73,51! 75,64! 97,60`).map(([x, y, b]) => [50 + (x - 50) * c - (y - 50) * t + i * 122, 50 + (x - 50) * t + (y - 50) * c, b]).concat(i < 2 ? [[111 + i * 122, 84]] : []);
-  });
-  const CORACAO = P("112,78 78,96 50,90 24,66 2,40 8,12 30,2 50,22! 70,2 92,12 98,40 76,66 50,90 22,98 -14,92");
+  // três chapéus, com a aba e a fita: [forma, fita, inclinação]
+  const ABA = "C84 60 92 57 96 51C99 48 101 51 99 55C92 69 74 73 50 73S8 69 1 55C-1 51 1 48 4 51C8 57 16 60";
+  const CHAPEUS = [
+    [`M75 60${ABA} 25 60C24 28 33 11 50 11S76 28 75 60z`, "M25.5 46Q50 51 74.5 46L75 60Q50 66 25 60z", -7],
+    [`M72 60${ABA} 28 60L23 3Q50 -2 77 3z`, "M26.8 46Q50 51 73.2 46L72 60Q50 66 28 60z", 5],
+    [`M77 60${ABA} 23 60C26 36 29 19 36 13C42 9 45 18 52 18S63 6 69 11C75 17 75 38 77 60z`, "M24.6 46Q50 51 75.6 46L77 60Q50 66 23 60z", -9]
+  ];
+  const CORACAO = P("105,76 78,96 50,90 24,66 2,40 8,12 30,2 50,22! 70,2 92,12 98,40 76,66 50,90 22,98 -6,93");
   const ESTRADA = P("90.2,11.1 72,15 82,22 60,26 68,34 42,37 48,46 26,50 32,59 10.9,66.5");
   const raios = (de, n) => Array.from({ length: n }, (_, i) => { const a = (de + i * 7.5) * Math.PI / 180, r = i % 2 || Math.sin(a) > .75 ? 72 : 56; return [50 + r * Math.cos(a), 50 + r * Math.sin(a), true]; }); // em baixo o sol fica atrás da serra
-  const cravo = [ ...Array.from({ length: 19 }, (_, i) => { const a = (-172 + i * 9.1) * Math.PI / 180, r = i % 2 ? 44 : 56; return [54 + r * Math.cos(a), 72 + r * Math.sin(a), true]; }), ...P("104,80 88,106 64,128! 44,128! 20,106 4,78 20,94 34,84! 54,106! 74,84! 62,118 56,170")];
+  // o cravo: quatro camadas de pétalas recortadas, das de trás para as da frente, e o cálice
+  const petala = (a, raio) => {
+    const p = (graus, r) => { const t = graus * Math.PI / 180; return `${(54 + r * Math.cos(t)).toFixed(1)} ${(66 + r * Math.sin(t)).toFixed(1)}`; };
+    return `M54 66Q${p(a - 30, raio * .5)} ${Array.from({ length: 9 }, (_, i) => p(a - 24 + i * 6, raio * (i % 2 ? .87 : 1))).join("L")}Q${p(a + 30, raio * .5)} 54 66z`;
+  };
+  const CRAVO = [["#b32a26", 54, [-172, -139, -106, -74, -41, -8]], ["#d63a31", 47, [-155, -122, -90, -58, -25]], ["#ff5648", 38, [-135, -90, -45]], ["#ff8b7d", 26, [-112, -68]]]
+    .map(([cor, raio, angulos]) => [cor, angulos.map(a => petala(a, raio)).join("")]).concat([["#93a265", "M37 62L45.5 69L54 61L62.5 69L71 62C71 82 65 94 54 97C43 94 37 82 37 62z"]]);
 
-  // [onde: seletor ou número da linha da frase, desenho, { v: medidas do desenho (sem elas estica à caixa), f: folga à volta em px, cima: passa por cima da fotografia, … }]
+  // [onde: seletor ou número da linha da frase, desenho, { v: medidas do desenho (sem elas estica à caixa), f: folga à volta em px, cima: passa por cima da fotografia, formas: [cor, desenho, …] que aparecem quando o fio lá chega, … }]
   const FIOS = {
-    abre: pc => [[".dc-frase", P(pc ? "1,107 36,104 70,107" : "1,108 26,106 48,108")], [".cx-pergunta", [...P("-14,66 -3,76 6,62 5,36 24,8 54,0 86,14 95,44 77,72 55,94 50,118 50,140"), ...roda(50, 150, 5, 5, -90, 270)], { v: [100, 160] }]],
-    "mutant-blast": () => [[1, invertido(laco)], [2, reta], [2, invertido(sublinha)], [".cx-pulso", BATER, { luz: 70 }]],
+    abre: pc => [[".dc-frase", pc ? [[3, 108, D], [36, 105.5], [68, 107, D]] : [[6, 108, D], ...P("26,106 48,108")]], [".cx-pergunta", [[-24, 40, [0, 1]], [-8, 63, D], [7, 42, [0, -1]], [50, 0, D], [92, 38, [0, 1]], [50, 112, [0, 1]], ...P("50,150!"), [66, 150, D]], { v: [100, 160], formas: [["#d2352f", (r => `M${50 - r} 150a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`)(pc ? 4.8 : 8), "50px 150px", 0]] }]],
+    "mutant-blast": pc => [[1, invertido(onda)], [2, reta], [2, invertido(sublinha)], [".cx-pulso", pc ? BATER : BATER.slice(0, -1).concat([[87, 62, D], [95.6, 100, [0, 1]]]), { luz: 70 }]],
     "a-gaiola-dourada": pc => {
-      const gaiola = [...roda(50, 46, 50, 46, -90, -180), ...P("0,100! -6,100! -6,106! 106,106! 106,100! 100,100!"), ...roda(50, 46, 50, 46, 0, -90)], sai = P("44,30 28,70 5,96");
-      return pc ? [[2, invertido(reta)], [1, dupla], [".cx-cena", [...roda(50, -9, 4.4, 5.2, -90, -630), ...espelho(gaiola), ...sai], { f: 5 }]]
-        : [[1, invertido(reta)], [2, onda], [".cx-cena", [...P("50,-22"), ...roda(50, -9, 4.4, 5.2, -90, 270), ...gaiola, ...sai], { f: 5 }]];
+      // a gaiola fecha em cima; o fio volta a descer pela mesma barra e sai a direito
+      const gaiola = [...roda(50, 46, 50, 46, -90, -180), ...P("0,103! -8,103! 108,103! 100,103!"), ...roda(50, 46, 50, 46, 0, -90)];
+      return [...(pc ? [[2, invertido(onda)], [1, reta], [1, invertido(sobrelinha)]] : [[1, invertido(reta)], [2, onda]]), [".cx-cena", [...roda(50, -5.2, 4.4, 5.2, -90, -630), ...espelho(gaiola), ...roda(50, 46, 50, 46, -90, -180), [0, 103, [0, 1]]], { f: 5 }]];
     },
-    "bem-bom": () => [[1, zigue], [2, invertido(reta)], [2, sublinha], [".cx-fig", P("125,-26 100,-12 70,-11.5 34,-11.5 12,-6 1,20 10,46 40,52 74,44 125,60"), { faixas: true, cima: [20, -60, 101, 1] }]],
-    "balas-e-bolinhos": () => [[1, invertido(onda)], [2, dupla], [".cx-cena", roda(50, 50, 61, 61, -30, -540, 53, 53)]],
-    "o-patio-das-cantigas": pc => { const n = pc ? 5 : 3; return [[".cx-fio", Array.from({ length: n }, (_, i) => [[i * 100 / n, 0, true], [(i + .5) * 100 / n, 78]]).flat().concat([[100, 0, true]]), { bandeiras: pc ? 30 : 13 }], [1, invertido(reta)], [2, laco]]; },
-    "coisa-ruim": pc => [[1, invertido(reta)], pc ? [2, dupla] : [2, zigue], [".cx-cena", [...CASA, ...P("50,40 24,80 5,96")], { f: 5 }]],
-    "grand-tour": pc => [[1, reta], [2, pc ? espelho(dupla) : invertido(onda)], [".cx-chamada", (w, h) => [...mola(6, w - 158, h * .72, h * .16, Math.round((w - 158) / 27)), [w - 118, h * .98], [w - 104, h * .7], [w - 60, h * .5], [w - 28, h * .7]], { px: true }]],
-    "capitaes-de-abril": pc => [[1, invertido(onda)], [2, pc ? dupla : reta], ...(pc ? [] : [[".cx-cena", P("40,20 5,60 3,97")]]), [".cx-cravo", cravo, { v: [108, 400], cheio: [0, 24] }], [".cx-cravo", P("60,230 54,262 24,232 14,240 52,290 58,330 52,400"), { v: [108, 400] }]],
-    "o-lugar-do-morto": pc => [[1, pc ? invertido(reta) : reta], [2, pc ? reta : espelho(dupla)], ["via", "d"], [".cx-giz", CORPO, { v: [200, 90] }]],
-    "variacoes": pc => { const n = pc ? 3 : 5; return [[1, invertido(reta)], [2, onda], [".cx-fig", P("91,60 91,100")], [".cx-fila", Array.from({ length: n }, (_, i) => { const y = 14 + i * 72 / (n - 1), l = [[7, y, [1, 0]], [93, y, [1, 0]]]; return i % 2 ? l : l.reverse().map(([x, y]) => [x, y, [-1, 0]]); }).flat(), { fila: true }]]; },
-    "os-maias": pc => pc ? [[2, dupla, { pincel: true }], [1, reta, { pincel: true }], [".cx-prego", [...roda(0, 0, 9, 9, -90, 360), [0, 60], [0, 160]], { px: true }]]
-      : [[1, reta, { pincel: true }], [2, espelho(dupla), { pincel: true }], [".cx-prego", [...P("60,-40"), ...roda(0, 0, 9, 9, -60, 240), [-4, 60], [0, 160]], { px: true }]],
-    "sao-jorge": pc => [[1, invertido(zigue)], [2, pc ? dupla : reta], [".cx-cordas", [[103, 6, [-1, 0]], [-3, 10, [-1, 0]], [-3, 48, [1, 0]], [103, 52, [1, 0]], [103, 90, [-1, 0]], [-3, 94, [-1, 0]]], { cima: [-12, -5, 112, 97] }]],
-    "a-cancao-de-lisboa": () => [[1, laco], [2, invertido(onda)], ...CHAPEUS.map(x => [".cx-chapeus", x, { v: [344, 90], cheio: [0, x.findLastIndex(p => p[2])] }])],
-    "alma-viva": pc => [[1, invertido(reta)], [2, pc ? dupla : zigue], [".cx-cena", ESTRADA, { cima: true, luz: .1 }]],
-    "aquele-querido-mes-de-agosto": pc => [[1, onda], [2, espelho(dupla)], ...(pc ? [] : [["via", "d"]]), [".cx-raios", raios(pc ? 225 : -60, pc ? 67 : 57)]],
-    gosto: () => [[1, invertido(reta)], [2, dupla], [".cx-coracao", espelho(CORACAO), { cheio: [2, 12] }]],
-    fim: () => [[2, invertido(onda)], [2, sublinha], [".cx-play", P("100,50! 0,100! 0,0! 100,50!"), { v: [100, 100] }]]
+    "bem-bom": pc => [...(pc ? [[2, reta], [1, invertido(onda)], [1, sobrelinha]] : [[1, onda], [2, invertido(reta)], [2, sublinha]]), ...(pc ? [[".cx-fig", [[108, -31, D], [130, -21, [0, 1]]]]] : []), [".cx-fig", [...(pc ? [[108, -11.5, [-1, 0]]] : P("125,-26 100,-12")), ...P("70,-11.5 34,-11.5 12,-6 1,20 10,46 40,52 74,44 125,60")], { faixas: true, cima: [20, -60, 101, 1] }]],
+    "balas-e-bolinhos": pc => [...(pc ? [[2, invertido(onda)], [1, reta], [1, invertido(sobrelinha)]] : [[1, invertido(onda)], [2, reta]]), [".cx-cena", pc ? roda(50, 50, 61, 61, -66, -540, 53, 53) : [...roda(50, 50, 53, 53, -35, 455, 61, 61)]]],
+    "o-patio-das-cantigas": pc => { const n = pc ? 5 : 3; return [[".cx-fio", Array.from({ length: n }, (_, i) => [[i * 104 / n, 0, true], [(i + .5) * 104 / n, 78]]).flat().concat([[104, 0, true]]), { bandeiras: pc ? 30 : 13 }], [1, invertido(reta)], [2, onda]]; },
+    "coisa-ruim": pc => [[1, invertido(reta)], [2, onda], ...(pc ? [[2, invertido(sublinha)]] : []), [".cx-cena", [...(pc ? P("84,34") : [[93, 2, [0, 1]], [93, 30, [0, 1]]]), ...CASA], { f: 5 }]],
+    "grand-tour": pc => [...(pc ? [[2, reta], [1, invertido(onda)], [1, sobrelinha]] : [[1, reta], [2, invertido(onda)]]), [".cx-chamada", (w, h) => { const espiral = mola(6, w - 158, h * .72, h * .16, Math.round((w - 158) / 27)), [cai] = espiral[6]; return [...(pc ? espiral : [[cai, 0, [0, 1]], ...espiral.slice(6)]), [w - 118, h * .98], [w - 104, h * .7], [w - 60, h * .5], [w - 28, h * .7]]; }]],
+    "capitaes-de-abril": pc => [[1, invertido(onda)], [2, reta], pc ? [2, invertido(sublinha)] : [".cx-cena", P("40,20 5,60 3,97")],
+      [".cx-cravo", P("54,24 54,62"), { v: [108, 400], formas: CRAVO.map(([cor, d], i) => [cor, d, `54px 66px`, i * 90]) }],
+      [".cx-cravo", [[54, 96, [0, 1]], ...P("56,170 55,236 34,222 15,186! 22,226 55,262 58,300 76,286 96,250! 86,292 57,326 50,364 52,400")], { v: [108, 400] }]],
+    "o-lugar-do-morto": pc => [...(pc ? [[1, invertido(reta)], [2, onda]] : [[1, reta], [2, invertido(onda)], [2, sublinha]]), ["via", "d"], [".cx-giz", CORPO, { v: [200, 90] }]],
+    "variacoes": pc => { const n = innerWidth > 1240 ? 3 : 5, sec = el("view-desculpa").querySelector(".cx-variacoes"), [fig, fila] = [".cx-fig", ".cx-fila"].map(x => sec.querySelector(x).getBoundingClientRect()), emFila = x => (x - fila.left) / fila.width * 100; return [[1, invertido(reta)], [2, onda], [".cx-fig", [[91, 60], [91, 92, [0, 1]]]], [".cx-fila", Array.from({ length: n }, (_, i) => { const y = 14 + i * 72 / (n - 1), l = [[pc && i === n - 1 ? emFila(sec.getBoundingClientRect().left + margem(sec) + 34) : 7, y, D], [i || !pc ? 93 : emFila(fig.left + fig.width * .91 - 60), y, D]]; return i % 2 ? l : l.reverse().map(([x, y]) => [x, y, [-1, 0]]); }).flat(), { fila: true }]]; },
+    "os-maias": pc => pc ? [[2, reta, { pincel: true }], [1, invertido(reta), { pincel: true }], [1, sobrelinha], [".cx-prego", [...roda(0, 0, 9, 9, -90, 360), [0, 60], [0, 160]], { px: true }]]
+      : [[1, reta, { pincel: true }], [2, invertido(reta), { pincel: true }], [".cx-prego", [...roda(0, 0, 9, 9, -90, 360), [0, 60], [0, 160]], { px: true }]],
+    "sao-jorge": pc => [[1, invertido(onda)], [2, reta], ...(pc ? [[2, invertido(sublinha)]] : []), [".cx-cordas", (w, h) => { const sec = el("view-desculpa").querySelector(".cx-sao-jorge"), desce = sec.querySelector(".dc-frase").getBoundingClientRect().bottom - sec.querySelector(".cx-cordas").getBoundingClientRect().top, fora = y => pc ? [[w + 12, y * h, D], [w + 42, y * h + 30, [0, 1]], [w + 42, (y + .38) * h - 30, [0, 1]], [w + 12, (y + .38) * h, [-1, 0]]] : [[w * 1.03, y * h, D], [w * 1.03, (y + .38) * h, [-1, 0]]];
+      return [...(pc && h * .06 - desce > 90 ? [[w + 42, h * .06 - 30, [0, 1]]] : []), [pc ? w + 12 : w * 1.03, h * .06, [-1, 0]], [-.03 * w, h * .1, [-1, 0]], [-.03 * w, h * .48, D], ...fora(.52), [-.03 * w, h * .94, [-1, 0]]]; }, { cima: [-12, -5, 112, 97] }]],
+    "a-cancao-de-lisboa": () => [[1, onda], [2, invertido(reta)], ...CHAPEUS.map(([d, fita, g], i) => [".cx-chapeus", P("16,58 84,58" + (i < 2 ? " 111,76" : "")).map(([x, y]) => [x + i * 122, y]),
+      { v: [344, 90], formas: [["#0f0f0e", d], ["#d2352f", fita]].map(([cor, d]) => [cor, d, "50px 70px", 0, `translate(${i * 122} 6) rotate(${g} 50 45)`]) }])],
+    "alma-viva": pc => [[1, invertido(reta)], [2, onda], ...(pc ? [[2, invertido(sublinha)]] : []), [".cx-cena", ESTRADA, { cima: true, luz: .1 }]],
+    "aquele-querido-mes-de-agosto": pc => [[1, onda], [2, invertido(reta)], [2, sublinha], ...(pc ? [] : [["via", "d"]]), [".cx-raios", raios(pc ? 225 : -60, pc ? 67 : 57)]],
+    gosto: () => [[1, invertido(reta)], [2, onda], [2, invertido(sublinha)], [".cx-coracao", espelho(CORACAO), { cheio: [2, 12] }]],
+    fim: pc => [[2, invertido(onda)], [2, sublinha], [".cx-play", [[100, 50, [-.894, .447]], ...P("0,100! 0,0! 100,50!")], { v: [100, 100] }]]
   };
   const noPC = matchMedia("(min-width: 900px)");
   const SVG = (nome, attrs = {}) => { const x = document.createElementNS("http://www.w3.org/2000/svg", nome); Object.entries(attrs).forEach(([a, v]) => x.setAttribute(a, v)); return x; };
@@ -6639,46 +6656,139 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     return { seg, tab, ini };
   }
-  /* o fio cose as letras: passa por trás de umas hastes e pela frente das seguintes, e só troca nos intervalos e nos buracos, onde não há tinta e a troca não se vê */
-  const tela = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-  function tinta(linha) { // devolve (x, y) => há letra neste ponto da linha?
-    const e = getComputedStyle(linha), w = linha.offsetWidth, h = linha.offsetHeight, t = linha.textContent.trim(), no = linha.firstChild, letra = document.createRange(), q = linha.getBoundingClientRect();
-    Object.assign(tela.canvas, { width: w, height: h });
-    tela.font = `800 ${["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded"][Math.round((parseFloat(e.fontStretch) - 50) / 12.5)]} ${e.fontSize} ${e.fontFamily}`;
-    [...t].forEach((l, i) => { // letra a letra, no sítio e com a largura que tem na página
-      letra.setStart(no, i); letra.setEnd(no, i + 1);
-      const r = letra.getBoundingClientRect(), m = tela.measureText(l = l.toUpperCase());
-      tela.setTransform(r.width / m.width * w / q.width, 0, 0, 1, (r.left - q.left) * w / q.width, 0);
-      tela.fillText(l, 0, parseFloat(e.paddingTop) + (parseFloat(e.lineHeight) + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2);
-    });
-    const { data } = tela.getImageData(0, 0, w, h);
-    return (x, y) => x >= 0 && y >= 0 && x < w && y < h && data[((y | 0) * w + (x | 0)) * 4 + 3] > 90;
-  }
-  const PASSO = 1.5;
-  function coser(tab, ha, meia) { // os pontos que ficam à frente: onde começam e acabam, e as duas margens da fita, cortadas a direito para caberem no intervalo
-    const frente = [];
-    let k = 1, hastes = 0, aberto = null, antes = null;
-    for (let s = 0; s < tab.at(-1)[0]; s += PASSO) {
-      while (tab[k][0] < s) k++;
-      const [s0, x0, y0] = tab[k - 1], [s1, x1, y1] = tab[k], l = s1 - s0 || 1, ux = (x1 - x0) / l, uy = (y1 - y0) / l, x = x0 + ux * (s - s0), y = y0 + uy * (s - s0);
-      const deitado = Math.abs(ux) > .5, dx = deitado ? 0 : -meia / uy, dy = deitado ? meia / ux : 0; // o corte: na vertical ou, se o fio sobe a pique, na horizontal
-      const lados = [[x - dx, y - dy], [x + dx, y + dy]];
-      let n = 0;
-      for (let i = -4; i <= 4; i++) n += ha(x + dx * i / 4, y + dy * i / 4);
-      if (n) (aberto ||= antes ? [antes] : []).push(lados);
-      else if (aberto) {
-        aberto.push(lados);
-        if (hastes++ % 2) frente.push({ de: s - (aberto.length - 1) * PASSO, ate: s, a: aberto.map(p => p[0]), b: aberto.map(p => p[1]) });
-        aberto = null;
-      }
-      antes = lados;
+  /* o fio passa por entre as letras: por cima de uma, por trás da seguinte e, no O, no A ou no B, entra pelo buraco.
+     Por baixo delas vai o fio inteiro; por cima vai uma cópia, que só se vê nas letras que ele cobre. A fronteira entre as duas cai sempre onde não há tinta, por isso não se nota */
+  const letras = {}; // a letra do site em cada largura, para o canvas a desenhar igual à página: "a caminho", "pronta" ou "falhou"
+  function temLetra(w) {
+    if (!letras[w]) {
+      letras[w] = "a caminho";
+      new FontFace(`Fio${w}`, "url(fontes/anybody-700-800-latin.woff2)", { weight: "800", stretch: `${w}%` }).load()
+        .then(f => { document.fonts.add(f); letras[w] = "pronta"; }, () => { letras[w] = "falhou"; }).then(tracarFila);
     }
-    return frente;
+    return letras[w] !== "a caminho";
   }
-  function fita(p, n) { // a fita até ao passo n; a ponta fica entre dois passos, para avançar sem saltos
-    const i = Math.min(p.a.length - 1, Math.floor(n)), f = n - i;
-    const lado = m => (f > 0 && m[i + 1] ? [...m.slice(0, i + 1), m[i].map((v, c) => v + (m[i + 1][c] - v) * f)] : m.slice(0, i + 1)).map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`);
-    return `M${lado(p.a).join("L")}L${lado(p.b).reverse().join("L")}z`;
+  const larguraDe = c => parseFloat(c.sec.querySelector(".dc-linhas").style.fontStretch);
+  function coser(c, x0, y0, d, grossura) { // devolve os contornos das zonas onde o fio passa à frente das letras da frase, que começa em x0, y0
+    const K = noPC.matches ? 1.5 : 2, M = 3, frase = c.sec.querySelector(".dc-frase"), W = Math.ceil((frase.clientWidth + 2 * M) * K), H = Math.ceil((frase.clientHeight + 2 * M) * K);
+    const folha = desenhar => {
+      const t = Object.assign(document.createElement("canvas"), { width: W, height: H }).getContext("2d", { willReadFrequently: true });
+      t.setTransform(K, 0, 0, K, M * K, M * K);
+      desenhar(t);
+      return new Uint32Array(t.getImageData(0, 0, W, H).data.buffer);
+    };
+    const caixas = [0]; // onde está cada letra. Cada uma leva a sua cor, para se saber em qual toca o fio
+    const tinta = folha(t => {
+      let y = 0;
+      frase.querySelectorAll(".dc-linhas > span").forEach(l => {
+        const e = getComputedStyle(l), texto = l.textContent.trim().toUpperCase(), alto = parseFloat(e.lineHeight);
+        t.font = `800 ${e.fontSize} Fio${larguraDe(c)}`;
+        const m = t.measureText(texto), base = y + parseFloat(e.paddingTop) + (alto + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+        [...texto].forEach((letra, i) => {
+          if (letra === " ") return;
+          const x = t.measureText(texto.slice(0, i + 1)).width, dx = t.measureText(letra).width;
+          t.fillStyle = `rgb(${caixas.length * 8} 0 0)`;
+          t.fillText(letra, x - dx, base);
+          caixas.push([x - dx - 4, x + 4].map(v => (v + M) * K));
+        });
+        y += parseFloat(e.paddingTop) + alto + parseFloat(e.paddingBottom);
+      });
+    });
+    console.assert(caixas.length < 32, "fio: a frase tem letras a mais");
+    const fita = folha(t => {
+      Object.assign(t, { lineWidth: grossura + 3, lineCap: "round", lineJoin: "round" });
+      t.translate(-x0, -y0);
+      t.stroke(new Path2D(d));
+    });
+    const haTinta = i => tinta[i] >>> 24 > 40, haFita = i => fita[i] >>> 24 > 0;
+    // 1. as manchas onde o fio toca na tinta, e em que letras
+    const mancha = new Int16Array(W * H), manchas = [0], pilha = [];
+    const alastra = (i, pode) => { mancha[i] = manchas.length; pilha.push(i); while (pilha.length) { const p = pilha.pop(), x = p % W; for (const q of [x && p - 1, x < W - 1 && p + 1, p >= W && p - W, p + W < W * H && p + W]) if (q !== false && !mancha[q] && pode(q, p)) { mancha[q] = manchas.length; pilha.push(q); } } };
+    for (let i = 0; i < W * H; i++) {
+      if (mancha[i] || !haFita(i) || !haTinta(i)) continue;
+      const m = { letras: 0, x: 0, y: 0, n: 0 };
+      alastra(i, q => {
+        if (!haFita(q) || !haTinta(q)) return false;
+        if (tinta[q] >>> 24 > 200) m.letras |= 1 << Math.round((tinta[q] & 255) / 8);
+        m.x += q % W; m.y += q / W | 0; m.n++;
+        return true;
+      });
+      manchas.push(m);
+    }
+    // 2. segue o fio e alterna: cada letra é um passo; as que têm buraco são dois, se o fio lá passar por dentro
+    const primeira = v => 31 - Math.clz32(v & -v);
+    const buraco = i => { // o vão onde está o ponto i é um buraco fechado da letra?
+      const [de, ate] = caixas[primeira(manchas[atual].letras)], vistos = new Set([i]), fila = [i];
+      for (const p of fila) for (const q of [p - 1, p + 1, p - W, p + W]) {
+        if (q < 0 || q >= W * H || q % W < de || q % W > ate) return false;
+        if (!vistos.has(q) && !haTinta(q)) { vistos.add(q); fila.push(q); }
+      }
+      return true;
+    };
+    let atual = 0, vao = [], frente = false;
+    c.tab.forEach(([s1, x1, y1], k) => {
+      if (!k) return;
+      const [s0, xa, ya] = c.tab[k - 1], n = Math.ceil((s1 - s0) * K);
+      for (let j = 0; j < n; j++) {
+        const x = (xa + (x1 - xa) * j / n - x0 + M) * K | 0, y = (ya + (y1 - ya) * j / n - y0 + M) * K | 0, i = y * W + x, m = x >= 0 && y >= 0 && x < W && y < H ? mancha[i] : -1;
+        if (!m) vao.push(i);
+        if (m <= 0 || m === atual) { if (m === atual) vao = []; continue; }
+        if (manchas[m].frente === undefined) {
+          const mesma = atual && manchas[atual].letras & manchas[m].letras;
+          if (!mesma || vao.length && buraco(vao[vao.length >> 1])) frente = !frente;
+          manchas[m].frente = frente;
+        } else frente = manchas[m].frente;
+        atual = m;
+        vao = [];
+      }
+    });
+    // as que o fio só toca de raspão ficam como a mancha mais próxima da mesma letra
+    manchas.forEach(m => {
+      if (!m || m.frente !== undefined) return;
+      const perto = manchas.filter(o => o && o.frente !== undefined && o.letras & m.letras).map(o => [Math.hypot(o.x / o.n - m.x / m.n, o.y / o.n - m.y / m.n), o.frente]).sort((a, b) => a[0] - b[0])[0];
+      m.raspao = perto ? perto[1] : false;
+    });
+    // 3. cada mancha cresce um pouco para o vão à volta, até meio caminho da vizinha
+    let borda = [];
+    for (let i = 0; i < W * H; i++) if (mancha[i]) borda.push(i);
+    for (let passo = 0; passo < 5 * K; passo++) {
+      const nova = [];
+      for (const p of borda) for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < W * H && !mancha[q] && haFita(q)) { mancha[q] = mancha[p]; nova.push(q); }
+      borda = nova;
+    }
+    const dentro = i => { const m = manchas[mancha[i]]; return !!m && (m.frente ?? m.raspao); };
+    // 4. o contorno das que ficam à frente, sem os degraus dos píxeis
+    const arestas = new Map(), junta = (a, b) => arestas.has(a) ? arestas.get(a).push(b) : arestas.set(a, [b]), L = W + 1;
+    for (let i = 0; i < W * H; i++) {
+      if (!mancha[i] || !dentro(i)) continue;
+      const x = i % W, y = i / W | 0, v = y * L + x;
+      if (!y || !dentro(i - W)) junta(v, v + 1);
+      if (x === W - 1 || !dentro(i + 1)) junta(v + 1, v + 1 + L);
+      if (y === H - 1 || !dentro(i + W)) junta(v + 1 + L, v + L);
+      if (!x || !dentro(i - 1)) junta(v + L, v);
+    }
+    const contornos = [];
+    while (arestas.size) {
+      const inicio = arestas.keys().next().value, volta = [];
+      let v = inicio;
+      do {
+        volta.push([v % L, v / L | 0]);
+        const saidas = arestas.get(v), n = saidas.pop();
+        if (!saidas.length) arestas.delete(v);
+        v = n;
+      } while (v !== inicio);
+      contornos.push(alisar(volta).map(([x, y]) => [x / K - M + x0, y / K - M + y0]));
+    }
+    return contornos;
+  }
+  function alisar(volta) { // tira os pontos que se desviam menos de um píxel da reta entre os vizinhos
+    const fica = new Set([0]), longe = (a, b) => {
+      const [xa, ya] = volta[a], [xb, yb] = volta[b % volta.length], l = Math.hypot(xb - xa, yb - ya);
+      let pior = .8, onde = 0;
+      for (let i = a + 1; i < b; i++) { const [x, y] = volta[i], d = l ? Math.abs((xb - xa) * (y - ya) - (yb - ya) * (x - xa)) / l : Math.hypot(x - xa, y - ya); if (d > pior) { pior = d; onde = i; } }
+      if (onde) { fica.add(onde); longe(a, onde); longe(onde, b); }
+    };
+    longe(0, volta.length);
+    return volta.filter((_, i) => fica.has(i));
   }
   const troco = (pts, seg, i, j) => `M${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}${seg.slice(i, j).join("")}`;
 
@@ -6693,29 +6803,47 @@ document.addEventListener("DOMContentLoaded", () => {
       const r = c.sec.querySelector(onde).getBoundingClientRect();
       return [r.left - q.left, r.top - q.top, r.width, r.height];
     };
-    const pts = [], partes = [], cima = [], baixo = [0, 1];
+    const pts = [], partes = [], cima = [], baixo = [0, 1], grossura = pc ? 13 : 10;
+    const vizinha = pc && c.nome === "capa" && c.sec.querySelector(".dc-lado").getBoundingClientRect().left - 12; // no PC a fotografia da capa está logo ao lado
+    const espaco = (x, lado) => (lado > 0 ? (vizinha || document.documentElement.clientWidth) - q.left - x : x + q.left) - grossura / 2 - 3; // quanto há até à borda do ecrã
+    let deLinha = false;
     if (c.entra) pts.push([c.entra === "casa" ? pc ? margem(c.sec) : 8 : c.anterior.saida, -9, baixo]); // entra por onde saiu da cena de cima
     const naMargem = l => l === "d" ? W - lado : l === "e" ? lado : W / 2;
     FIOS[c.nome](pc).forEach(([onde, desenho, o = {}]) => {
       if (onde === "via") { // desce pela margem, ao lado do texto
-        const t = c.sec.querySelector(".cx-texto").getBoundingClientRect(), x = naMargem(desenho);
-        return pts.push([x, t.top - q.top + 10, baixo], [x, t.bottom - q.top - 10, baixo]);
+        const t = c.sec.querySelector(".cx-texto").getBoundingClientRect(), x = naMargem(desenho), a = pts.at(-1);
+        const y = deLinha ? a[1] + Math.max(12, Math.abs(x - a[0])) : -1;
+        deLinha = false;
+        return pts.push(...[y, t.top - q.top + 10, t.bottom - q.top - 10].filter((v, i) => i ? v > y + 20 : v > 0).map(v => [x, v, baixo])); // sempre a descer
       }
       let [x, y, w, h] = caixa(onde);
       if (o.f) { x -= o.f; y -= o.f; w += 2 * o.f; h += 2 * o.f; }
-      if (typeof desenho === "function") desenho = desenho(w, h);
+      const px = o.px || typeof desenho === "function";
+      if (typeof desenho === "function") desenho = desenho(w, h, grossura);
       let ex = w / 100, ey = h / 100;
-      if (o.px) ex = ey = 1;
+      if (px) ex = ey = 1;
       if (o.v) { ex = ey = Math.min(w / o.v[0], h / o.v[1]); x += (w - o.v[0] * ex) / 2; y += (h - o.v[1] * ey) / 2; }
+      const a = pts.at(-1);
+      if (deLinha) { // de uma linha da frase para outra, ou para um desenho que fique para trás, dá uma volta redonda, sem sair do ecrã nem tocar no que está ao lado
+        const x1 = x + desenho[0][0] * ex, dy = y + desenho[0][1] * ey - a[1], [lado] = a[2], linha = typeof onde === "number";
+        const raio = Math.min(linha ? Math.abs(dy) / 2 : 34, pc && c.sec.matches(lado > 0 ? ".sai-d:not(.cx-mutant-blast)" : ".sai-e") ? 24 : espaco(a[0], lado));
+        if (linha || (x1 - a[0]) * lado < raio) pts.push([a[0] + lado * raio, a[1] + (linha ? dy / 2 : Math.min(raio, dy / 2)), [0, Math.sign(dy)]]);
+      }
+      else if (a && (typeof onde === "number" || desenho[0][2] === D)) { // à chegada à frase também, se vier rente a ela
+        const [d] = desenho[0][2], x1 = x + desenho[0][0] * ex, raio = Math.min(34, espaco(x1, -d));
+        if ((x1 - a[0]) * d < 2 * raio) pts.push([x1 - d * raio, y + desenho[0][1] * ey - raio, baixo]);
+      }
+      deLinha = typeof onde === "number";
       const de = pts.length;
-      desenho.forEach(p => pts.push([x + p[0] * ex, y + p[1] * ey, p[2]]));
-      partes.push([o, de, pts.length - 1, h]);
-      if (o.cima) { const [a, b, e, f] = o.cima === true ? [-12, -12, 112, 112] : o.cima; cima.push([x + a * w / 100, y + b * h / 100, (e - a) * w / 100, (f - b) * h / 100]); }
+      const rumo = ([u, v], l = Math.hypot(u * ex, v * ey)) => [u * ex / l, v * ey / l];
+      desenho.forEach(p => pts.push([x + p[0] * ex, y + p[1] * ey, Array.isArray(p[2]) ? rumo(p[2]) : p[2]]));
+      partes.push([{ ...o, linha: deLinha }, de, pts.length - 1, h, x, y, ex]);
+      if (o.cima) { const [a, b, e, f] = o.cima === true ? [-12, -12, 112, 112] : o.cima; const topo = pc ? y + b * h / 100 : Math.max(y + b * h / 100, rf.bottom - q.top); cima.push([x + a * w / 100, topo, (e - a) * w / 100, y + f * h / 100 - topo]); }
     });
     if (c.sai) { // sai para a margem, ao lado do texto, e desce até ao fim da cena
       const [ux, uy] = pts.at(-1), via = c.sai === "m" && !pc ? "e" : c.sai, x = naMargem(via);
       const texto = c.sec.querySelector(".cx-texto")?.getBoundingClientRect().top - q.top || 0;
-      const y = Math.min(H - 6, Math.max(uy + Math.min(180, 40 + Math.abs(x - ux) * .5), !pc && texto > uy ? texto + 6 : 0));
+      const y = !pc && texto > uy + 20 ? texto + 6 : Math.min(H - 6, uy + Math.min(180, 40 + Math.abs(x - ux) * .5)); // no telemóvel chega à margem antes de o texto começar
       pts.push([x, y, baixo], [x, H + 9, baixo]);
       const chao = c.sec.querySelector(".cx-telhados, .cx-serra");
       if (chao) { const y = c.cena.getBoundingClientRect().top - q.top; cima.push([x - 20, y, 40, H - y + 2]); }
@@ -6723,21 +6851,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const { seg, tab, ini } = curva(pts), g = c.g;
     c.tab = tab;
+    const primeira = partes.find(p => p[0].linha);
+    c.letras = primeira ? ini[Math.max(0, primeira[1] - 1)] : -1; // onde chega à frase; -1 se não passa por entre as letras
     c.total = tab.at(-1)[0];
     c.pedacos = []; // traços que vão aparecendo: { x: elemento, de, ate: em que parte do fio, v: quanto já se vê }
     c.marcos = []; // o que acende quando o fio lá chega: { s, x }
     c.sec.querySelectorAll(".pincel, .cx-bandeiras").forEach(x => x.remove());
-    [g, c.porCima, c.pontos].forEach(x => x.replaceChildren());
+    [g, c.porCima].forEach(x => x.replaceChildren());
+    const contornos = letras[larguraDe(c)] !== "pronta" || partes.some(([o]) => o.pincel) ? [] : coser(c, rf.left - q.left, rf.top - q.top, troco(pts, seg, 0, seg.length), grossura);
+    const caixasDe = contornos.map(p => { const x = p.map(q => q[0]), y = p.map(q => q[1]), a = Math.min(...x), b = Math.min(...y); return [a, b, Math.max(...x) - a, Math.max(...y) - b]; });
     const guarda = (x, i, j) => { x.style.visibility = "hidden"; c.pedacos.push({ x, de: ini[i], ate: ini[j], v: 0 }); return x; };
-    const tapa = (de, ate, f) => tab.some(([s, x, y]) => s >= de && s <= ate && cima.some(([a, b, w, h]) => x > a - f && x < a + w + f && y > b - f && y < b + h + f));
+    const tapa = (de, ate, f) => tab.some(([s, x, y]) => s >= de && s <= ate && cima.concat(caixasDe).some(([a, b, w, h]) => x > a - f && x < a + w + f && y > b - f && y < b + h + f));
     const pinta = (classe, i, j, folga, onde) => [g, ...(tapa(ini[i], ini[j], folga) ? [c.porCima] : [])].forEach(pai => pai[onde](guarda(SVG("path", { class: classe, d: troco(pts, seg, i, j) }), i, j))); // por cima das fotografias vai uma cópia
     // o fio vai aos bocados: em cada imagem só se redesenha o bocado onde está a ponta
     for (let i = 0, j; i < seg.length; i = j) {
       for (j = i + 1; j < seg.length && ini[j] - ini[i] < 240;) j++;
       pinta("t", i, j, 12, "append");
     }
-    partes.forEach(([o, i, j, h]) => {
-      if (o.pincel) c.svg.prepend(guarda(SVG("path", { class: "pincel", d: troco(pts, seg, i, j), "stroke-width": h * (h > 90 ? .5 : .55) }), i, j));
+    partes.forEach(([o, i, j, h, ox, oy, escala]) => {
+      if (o.pincel) { // as cerdas de um pincel, cada uma a começar e a acabar no seu sítio
+        const [a, b] = [pts[i], pts[j]], l = Math.sign(b[0] - a[0]), acaso = n => { const v = Math.sin(n * 12.99 + h) * 43758.5; return v - Math.floor(v); };
+        for (let n = -6; n <= 6; n++) {
+          const dy = n * h * .05, cerda = curva([[a[0] - l * h * (.1 + .22 * acaso(n)), a[1] + dy, a[2]], [b[0] + l * h * (.5 * acaso(n + 40) - .05), b[1] + dy, b[2]]]);
+          c.svg.prepend(guarda(SVG("path", { class: "pincel", d: `M${(a[0] - l * h * (.1 + .22 * acaso(n))).toFixed(1)} ${(a[1] + dy).toFixed(1)}${cerda.seg.join("")}`, "stroke-width": (h * (.045 + .035 * acaso(n + 80))).toFixed(1), pathLength: (ini[j] - ini[i]).toFixed(1) }), i, j));
+        }
+      }
+      o.formas?.forEach(([cor, d, origem, espera, onde = ""]) => {
+        const x = SVG("path", { class: "forma", d, fill: cor, style: `transform-origin:${origem};transition-delay:${espera}ms` });
+        g.appendChild(SVG("g", { transform: `translate(${ox} ${oy}) scale(${escala}) ${onde}` })).append(x);
+        c.marcos.push({ s: ini[j], x });
+      });
       if (o.faixas) ["f3", "f2", "f1"].forEach(f => pinta("faixa " + f, i, j, 40, "prepend"));
       if (o.prende) c.marcos.push({ s: ini[j], x: c.sec.querySelector(o.prende) });
       if (o.cheio) { const x = SVG("path", { class: "petalas", d: troco(pts, seg, i + o.cheio[0], i + o.cheio[1]) + "z" }); g.prepend(x); c.marcos.push({ s: ini[j], x }); }
@@ -6758,10 +6901,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
-    const letras = [...frase.querySelectorAll(".dc-linhas > span")].map(l => [rf.left - q.left + l.offsetLeft, rf.top - q.top + l.offsetTop, tinta(l)]);
-    (partes.some(([o]) => o.pincel) ? [] : coser(tab, (x, y) => letras.some(([a, b, ha]) => ha(x - a, y - b)), pc ? 6.5 : 5)).forEach(p => c.pedacos.push({ ...p, x: c.pontos.appendChild(SVG("path", { style: "visibility:hidden" })), v: 0 }));
-    c.porCima.style.display = cima.length ? "" : "none";
-    c.porCima.style.clipPath = `path("${cima.map(([x, y, w, h]) => `M${x.toFixed(0)} ${y.toFixed(0)}h${w.toFixed(0)}v${h.toFixed(0)}h${-w.toFixed(0)}z`).join("")}")`;
+    c.porCima.style.display = cima.length || contornos.length ? "" : "none";
+    c.porCima.style.clipPath = `path("${cima.map(([x, y, w, h]) => `M${x.toFixed(0)} ${y.toFixed(0)}h${w.toFixed(0)}v${h.toFixed(0)}h${-w.toFixed(0)}z`).join("")}${contornos.map(p => `M${p.map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join("L")}z`).join("")}")`;
     c.s = -1;
   }
   function mostrar(c) { // só mexe no que mudou desde a última imagem
@@ -6769,8 +6910,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const v = Math.max(0, Math.min(p.ate, c.s) - p.de);
       if (v === p.v) return;
       if (!v || !p.v) p.x.style.visibility = v ? "" : "hidden";
-      if (v && p.a) p.x.setAttribute("d", fita(p, v / PASSO));
-      else if (v) p.x.style.strokeDasharray = v < p.ate - p.de ? `${v.toFixed(1)} 99999` : "none";
+      if (v) p.x.style.strokeDasharray = v < p.ate - p.de ? `${v.toFixed(1)} 99999` : "none";
       p.v = v;
     });
     c.marcos.forEach(m => { const on = c.s >= m.s; if (on !== m.on) m.x.classList.toggle("on", m.on = on); });
@@ -6782,19 +6922,21 @@ document.addEventListener("DOMContentLoaded", () => {
   function tracarFila() { // poucos milésimos em cada imagem, para as medidas não prenderem o movimento
     aTracar ||= requestAnimationFrame(() => {
       const inicio = performance.now(), mudou = new Set();
+      let sobram = false;
       aTracar = 0;
       for (const c of porTracar) {
+        if (!temLetra(larguraDe(c))) continue; // volta cá quando ela chegar
         porTracar.delete(c);
         const medida = `${c.sec.offsetWidth} ${c.sec.offsetHeight}`;
         if (!c.sec.offsetWidth || medida === c.medida) continue;
         c.medida = medida;
         tracar(c);
         mudou.add(c.fio);
-        if (performance.now() - inicio > 5) break;
+        if (performance.now() - inicio > 5) { sobram = true; break; }
       }
       mudou.forEach(medirFio);
       acordar();
-      if (porTracar.size) tracarFila();
+      if (sobram) tracarFila();
     });
   }
   const CELA = 8;
@@ -6837,10 +6979,12 @@ document.addEventListener("DOMContentLoaded", () => {
     ligado = !!f.alvo && avancar(f, dt);
     if (ligado) requestAnimationFrame(riscar);
   }
+  const pousou = c => c.frase.classList.contains("assente") || c.frase.querySelector(".dc-linhas > span").getAnimations()[0]?.currentTime > 340 || c.frase.getBoundingClientRect().bottom < 0; // aos 340 ms já não se vê a letra mexer (menos de 1 px); a que ficou para trás num salto também não conta
   function avancar(f, dt) {
     const topo = f.cenas[0].sec.getBoundingClientRect().top, noFim = scrollY > 0 && scrollY + innerHeight > document.documentElement.scrollHeight - 6;
     const ler = y => { const i = Math.max(0, Math.min(f.alvo.length - 1.001, (y - topo) / CELA)), a = Math.floor(i); return f.alvo[a] + ((f.alvo[a + 1] ?? f.total) - f.alvo[a]) * (i - a); };
-    const alvo = Math.max(f.s, noFim ? f.total : ler(innerHeight * (.76 + .2 * Math.max(0, 1 - scrollY / 400)) + f.avanco));
+    const porCair = f.cenas.find(c => c.tab && c.letras + c.de >= f.s && !pousou(c)); // só passa por entre as letras depois de elas assentarem
+    const alvo = Math.max(f.s, Math.min(porCair ? porCair.de + porCair.letras : f.total, noFim ? f.total : ler(innerHeight * (.76 + .2 * Math.max(0, 1 - scrollY / 400)) + f.avanco)));
     const w = 2 / f.t, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = f.s - alvo, q = (f.v + w * d) * dt;
     f.v = (f.v - w * q) * e;
     f.s = Math.min(f.total, Math.max(alvo + (d + q) * e, ler(-60))); // o que já saiu por cima do ecrã está sempre riscado
@@ -6850,9 +6994,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (noFim && c.cena) c.sec.classList.add("viva");
       if (!c.tab) return;
       const s = Math.max(0, Math.min(c.total, f.s - c.de));
+      if (c.letras >= 0 && s > c.letras + 1 && !c.frase.classList.contains("a-vista")) c.frase.classList.add("assente"); // passou-se por ela a correr: já não cai
       if (s !== c.s) { c.s = s; mostrar(c); }
     });
-    return !parou;
+    return !parou || !!porCair?.frase.classList.contains("a-vista");
   }
   addEventListener("scroll", acordar, { passive: true });
   const cenaDe = new Map();
@@ -6861,8 +7006,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const aAcordar = new IntersectionObserver(vistos => vistos.forEach(v => { if (v.isIntersecting) { v.target.closest("section").classList.add("viva"); aAcordar.unobserve(v.target); } }), { rootMargin: "0px 0px -34% 0px" });
   function comFio(sec, nome, entra, sai) {
     const linha = classe => SVG("svg", { class: "dc-linha" + classe, "aria-hidden": "true" }), svg = linha(""), fio = nome === "capa" ? FIO.capa : FIO.pagina;
-    const c = { sec, svg, g: svg.appendChild(SVG("g")), porCima: linha(" por-cima"), pontos: linha(" por-cima pontos"), nome, entra, sai, fio, anterior: fio.cenas.at(-1), cena: sec.querySelector(".cx-cena") };
-    sec.prepend(svg, c.porCima, c.pontos);
+    const c = { sec, svg, g: svg.appendChild(SVG("g")), porCima: linha(" por-cima"), nome, entra, sai, fio, anterior: fio.cenas.at(-1), cena: sec.querySelector(".cx-cena"), frase: sec.querySelector(".dc-frase") };
+    sec.prepend(svg, c.porCima);
+    c.frase.addEventListener("animationend", e => { if (e.animationName === "dc-cai" && !e.target.nextElementSibling) { c.frase.classList.add("assente"); acordar(); } });
     fio.cenas.push(c);
     cenaDe.set(sec, c);
     medir.observe(sec);
@@ -6872,8 +7018,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* no início fica uma desculpa, ao acaso em cada visita: assim muda sem guardar nada no aparelho */
-  FIOS.capa = pc => [[1, reta], ...(casa.querySelectorAll(".dc-linhas > span").length > 2 ? [[2, espelho(reta)], [3, onda]] : [[2, espelho(dupla)]]), ...(pc ? [] : [[".dc-lado", (w, h) => [[w + 8, 6, [0, 1]], [w + 8, h - 10, [0, 1]]], { px: true }]]),
-    [".dc-ir", (w, h) => { const b = casa.querySelector(".dc-ir button"), x = b.offsetWidth * .85, y = h - b.offsetHeight; return [...(pc ? [[w * .93, y * .3], ...roda(w * .6, y * .44, y * .42, y * .27, 60, 420)] : []), [x, y + 8, [0, 1]]]; }, { px: true, prende: ".dc-ir button" }]];
+  FIOS.capa = pc => [[1, reta], ...(casa.querySelectorAll(".dc-linhas > span").length > 2 ? [[2, invertido(reta)], [3, onda]] : [[2, invertido(onda)], [2, sublinha]]), ...(pc ? [] : [[".dc-lado", (w, h) => [[w + 8, 6, [0, 1]], [w + 8, h - 10, [0, 1]]]]]),
+    [".dc-ir", (w, h) => { const b = casa.querySelector(".dc-ir button"), x = b.offsetWidth * .85, y = h - b.offsetHeight; return [...(pc ? roda(w * .62, y * .46, y * .3, y * .26, 125, 415) : []), [x, y + 8, [0, 1]]]; }, { prende: ".dc-ir button" }]];
   const casa = el("homeDesculpa");
   {
     const [linhas, resposta, texto, k] = DESCULPAS[Math.floor(Math.random() * DESCULPAS.length)], [f] = filmeDe(k);
@@ -6884,7 +7030,13 @@ document.addEventListener("DOMContentLoaded", () => {
     img.loading = "eager";
     img.fetchPriority = "high";
     comFio(casa, "capa");
-    window.acertarCapa = () => { casa.querySelector(".dc-frase").innerHTML = fraseHTML(...fraseCheia(linhas)); };
+    window.acertarCapa = () => { // com a letra já carregada; só refaz a frase se as linhas mudarem, para ela não cair duas vezes
+      const frase = casa.querySelector(".dc-frase"), novo = document.createElement("div"), resumo = x => x.querySelector(".dc-linhas").style.fontStretch + x.textContent;
+      novo.innerHTML = fraseHTML(...fraseCheia(linhas));
+      if (resumo(novo) === resumo(frase)) return;
+      frase.replaceChildren(...novo.childNodes);
+      if (frase.classList.contains("a-vista")) frase.classList.add("assente");
+    };
   }
   /* do início para a página: o fio dá a volta ao botão, foge pelo fundo do ecrã e a página sobe atrás dele */
   function seguirFio(botao) {
