@@ -1,7 +1,7 @@
 /* Da Caderneta para a página do filme e de volta: os quadrados do ecrã viram-se e juntam-se na fotografia (GSAP).
-   Sem este ficheiro, ou com "menos movimento" ligado, fica a passagem simples do index.html (entrarFilme). */
+   Sem este ficheiro fica a passagem simples do index.html (entrarFilme). */
 (() => {
-  if (!window.gsap || !window.SplitText || !window.CustomEase || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.gsap || !window.SplitText || !window.CustomEase) return;
   gsap.registerPlugin(CustomEase, SplitText);
   CustomEase.create("mola", "M0,0 C0.11,0 0.2,0.5 0.31,0.9 0.38,1.09 0.49,1.07 0.6,1.012 0.7,0.985 0.82,1 1,1");
   CustomEase.create("chega", "M0,0 C0.12,0.55 0.27,1.012 0.52,1.012 0.72,1.012 0.82,1 1,1"); // pouco ressalto, para os voos longos
