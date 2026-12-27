@@ -1,17 +1,5 @@
 [
  {
-  "id": "auto-87235ea286",
-  "title": "Tentação Irresistível é a primeira série do ano da RTP2",
-  "source": "Séries da TV",
-  "url": "https://www.seriesdatv.pt/noticias/estreias/2026/12/tentacao-irresistivel-e-a-primeira-serie-do-ano-da-rtp2/",
-  "section": "Séries",
-  "resumo": [
-   "A minissérie britânica Tentação Irresistível (Falling) vai estrear na RTP2 no primeiro dia do ano, 1 de janeiro, às 22h...."
-  ],
-  "img": "",
-  "sortDate": "2026-12-26"
- },
- {
   "id": "auto-586cc3e896",
   "title": "Minissérie de Nuno Markl baseada em factos reais está no Top das Minhas Favoritas da RTP Play",
   "source": "Magazine.HD",
@@ -22,7 +10,8 @@
    "Esta comédia leva-te numa viagem no tempo até aos anos 80."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/laura-dutra-1986-1024x576.webp",
-  "sortDate": "2026-12-26"
+  "sortDate": "2026-12-26",
+  "contexto": "A série \"1986\" é uma comédia portuguesa sobre a juventude em Lisboa nesse ano, escrita por Nuno Markl com Ana Markl e Filipe Homem Fonseca e realizada por Henrique Oliveira. Estreou na RTP1 em março de 2018, com todos os episódios disponíveis de uma vez na RTP Play, algo pouco habitual na estação. No elenco destacam-se Miguel Moura e Silva e Laura Dutra."
  },
  {
   "id": "auto-c0c20b38a3",
@@ -35,32 +24,8 @@
    "Agora, acaba de estrear na Netflix e já está no Top."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/renato-seabra-portugal-criminal-1024x576.webp",
-  "sortDate": "2026-12-26"
- },
- {
-  "id": "auto-fd6354235e",
-  "title": "Filme com a última performance de Clint Eastwood chega finalmente à RTP1",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/filme-ultima-performance-clint-eastwood-rtp1/",
-  "section": "Televisão",
-  "resumo": [
-   "Clint Eastwood protagoniza este western sobre um antigo campeão de rodeios que parte para o México numa missão inesperada."
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/clint-1024x576.webp",
-  "sortDate": "2026-12-26"
- },
- {
-  "id": "auto-e83a40d17c",
-  "title": "Avenida Portugal 2 da Globo acaba de receber o seu primeiro e curioso Trailer",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/avenida-portugal-2-trailer-globo-caua-reymond-adriana-esteves-debora-falabella/",
-  "section": "Cinema",
-  "resumo": [
-   "2027 está quase a chegar e um dos projetos mais aguardados na televisão é \"Avenida Brasil 2\".",
-   "Que acaba de receber o seu primeiro trailer."
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/caua-reymond-1024x576.webp",
-  "sortDate": "2026-12-26"
+  "sortDate": "2026-12-26",
+  "contexto": "\"Portugal Criminal\" é um programa de true crime da SIC em que cada episódio analisa um caso da história criminal portuguesa, fruto de meses de investigação das equipas da estação. A temporada tem sete episódios. Não foi possível confirmar em fontes independentes a data da chegada à Netflix Portugal."
  },
  {
   "id": "auto-7fa3575a4c",
