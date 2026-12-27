@@ -292,6 +292,11 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .section-kicker.is-muted { color: var(--muted); }
 .section-action { font-family: var(--font-body); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 .section-action:hover { color: var(--accent-texto); }
+/* ligações baixas: a área de toque cresce sem mexer no desenho */
+.section-action, .canal-wa a { position: relative; }
+.section-action::after, .canal-wa a::after { content: ""; position: absolute; inset: -10px -8px; }
+/* o iPhone faz zoom sozinho em campos com letra abaixo de 16px */
+@media (hover: none) { #globalSearchInput, #mobileSearchInput { font-size: 16px; } }
 
 .meta-line {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
@@ -5130,7 +5135,7 @@ function showTooltip(el, clientX, clientY) {
 function prepararGraficos() {
   document.querySelectorAll("#view-publico .chart-interactive").forEach(el => {
     el.setAttribute("tabindex", "0");
-    el.setAttribute("role", "img");
+    if (el.tagName !== "LI") el.setAttribute("role", "img"); // numa lista, o papel de imagem partia-a para os leitores de ecrã
     el.setAttribute("aria-label", [el.dataset.ttTitle, el.dataset.ttVal, el.dataset.ttDesc].filter(Boolean).join(". "));
     el.closest("svg")?.setAttribute("role", "group");
   });
@@ -6771,10 +6776,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const accoes = (k, partilha = "") => `<div class="jg-accoes" data-accoes="${k}" data-partilha="${partilha}">${accoesDe(k, partilha)}</div>`;
   window.pintarGratis = () => document.querySelectorAll("[data-accoes]").forEach(x => { x.innerHTML = accoesDe(x.dataset.accoes, x.dataset.partilha); });
+  // cópias leves em fotos/capa-*.webp: as originais atrasavam a primeira imagem no telemóvel
+  const COPIAS = "a-cancao-de-lisboa a-gaiola-dourada a-herdade alice alma-viva aquele-querido-mes-de-agosto balas-e-bolinhos bem-bom capitaes-de-abril coisa-ruim filme-da-treta grand-tour kilas-o-mau-da-fita mal-viver mutant-blast nayola o-lugar-do-morto o-patio-das-cantigas os-maias sao-jorge variacoes".split(" ");
   // a fotografia leva à página do filme; os de fora da Caderneta, à RTP Play ou ao trailer
   function fotoHTML(k, bloco = "") {
     const [f, capa] = filmeDe(k), fora = FORA[k];
-    return `<${fora ? `a href="${esc(naRTP(f)?.url || trailer(f))}" target="_blank" rel="noopener noreferrer"` : `button type="button" data-cromo="${k}"`} class="dc-foto"><span class="media-frame" data-title="${esc(f[0])}"><img src="${esc(capa[0])}" alt="Imagem de ${esc(f[0])}" loading="lazy" referrerpolicy="no-referrer" style="object-position:${capa[1]}"><span class="ff-cred">Foto: ${esc(capa[2])}</span></span>${bloco}</${fora ? "a" : "button"}>`;
+    return `<${fora ? `a href="${esc(naRTP(f)?.url || trailer(f))}" target="_blank" rel="noopener noreferrer"` : `button type="button" data-cromo="${k}"`} class="dc-foto"><span class="media-frame" data-title="${esc(f[0])}"><img src="${esc(COPIAS.includes(k) ? `fotos/capa-${k}.webp` : capa[0])}" alt="Imagem de ${esc(f[0])}" loading="lazy" referrerpolicy="no-referrer" style="object-position:${capa[1]}"><span class="ff-cred">Foto: ${esc(capa[2])}</span></span>${bloco}</${fora ? "a" : "button"}>`;
   }
 
   /* O FIO: um traço só, que nunca se levanta. Em cada cena risca a desculpa, transforma-se num desenho do filme e segue para a cena seguinte.
@@ -7401,6 +7408,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   tudo();
 })();
+</script>
+<script>
+// ecrãs de toque: o :hover ficava preso no botão depois de tocar
+if (matchMedia("(hover: none)").matches) {
+  const tira = regras => [...regras].forEach(r => {
+    if (r.cssRules) tira(r.cssRules);
+    if (r.selectorText?.includes(":hover")) r.selectorText = r.selectorText.replaceAll(":hover", ":not(*)");
+  });
+  [...document.styleSheets].forEach(folha => tira(folha.cssRules));
+}
 </script>
 </body>
 </html>
