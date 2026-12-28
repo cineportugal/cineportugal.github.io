@@ -138,7 +138,7 @@ def pagina_filme(n, filmes, fichas):
             + f"""<p><a href="../#filme/{chave}">Abrir no CinePortugal, com imagens e onde ver</a></p>
 <h2>Outros filmes portugueses</h2>
 """
-            + "".join(f'<p><a href="{chave_filme(f[0])}.html">{e(f[0])} ({f[1]})</a></p>\n' for f in vizinhos)
+            + "".join(f'<p><a href="{chave_filme(f[0])}">{e(f[0])} ({f[1]})</a></p>\n' for f in vizinhos)
             + """<p><a href="./">Os 50 filmes da Caderneta</a></p>
 """ + FIM)
 
@@ -156,7 +156,7 @@ def gerar_filmes(filmes, fichas):
 <h1>50 filmes portugueses</h1>
 <p>São os filmes da Caderneta do CinePortugal: <a href="../#caderneta">abre-a e marca os que já viste</a>.</p>
 """
-        + "".join(f'<p><a href="{chave_filme(f[0])}.html">{e(f[0])}</a> ({f[1]}), de {e(f[2])}</p>\n' for f in filmes)
+        + "".join(f'<p><a href="{chave_filme(f[0])}">{e(f[0])}</a> ({f[1]}), de {e(f[2])}</p>\n' for f in filmes)
         + FIM, encoding="utf-8")
     return len(filmes)
 
