@@ -247,10 +247,6 @@ main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-ma
 }
 .mobile-drawer :focus-visible { outline-color: var(--accent); }
 .mobile-drawer.is-open { display: block; }
-.mobile-nav-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-bottom: 14px; }
-.mobile-nav-list .nav-btn { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--rule-light); font-size: 12px; }
-.mobile-nav-list .nav-btn.is-active::after { display: none; }
-.mobile-nav-list .nav-btn.is-active { color: var(--accent-texto); }
 .mobile-search-box { display: flex; border: 1px solid var(--rule); background: var(--bg); }
 .mobile-search-box input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 12px; font-family: var(--font-mono); font-size: 12px; }
 .mobile-search-box button { padding: 10px 14px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; background: var(--invert-bg); color: var(--invert-ink); }
@@ -2166,6 +2162,40 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
   .ff-fita .media-frame { min-width: calc(165px * var(--r)); }
   .ff-mais { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* ==================== MENU DE 5 PORTAS ==================== */
+.barra-baixo { display: none; }
+.folha { position: fixed; z-index: 945; width: 560px; max-width: calc(100vw - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 22px 12px; background: var(--bg); color: var(--ink); border-top: 6px solid var(--vermelho); box-shadow: 0 18px 40px rgba(0,0,0,.28); visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .18s ease, transform .22s cubic-bezier(.23,1,.32,1), visibility 0s .22s; }
+.folha.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .18s ease, transform .22s cubic-bezier(.23,1,.32,1); }
+.folha > div:not(.is-open) { display: none; }
+.folha :focus-visible { outline-color: var(--accent); }
+.folha-tit { display: none; }
+.folha-itens { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.folha-itens button { display: block; text-align: left; padding: 11px 0; border-bottom: 1px solid var(--rule-light); }
+.folha-itens b { display: block; font-size: 17px; font-weight: 700; }
+.folha-itens span { font-size: 13.5px; color: var(--muted); }
+.folha-itens .novo { color: #fff; font-size: 8.5px; }
+.folha-itens button:is(:hover, .is-active) b { color: var(--accent-texto); }
+.folha-veu { display: none; }
+@media (max-width: 720px) {
+  body { padding-bottom: 66px; }
+  .barra-baixo { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; height: 66px; background: #0f0f0e; border-top: 3px solid var(--vermelho); }
+  .barra-baixo button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #b9b7b0; white-space: nowrap; }
+  .barra-baixo svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .barra-baixo .is-active { color: #fff; }
+  .barra-baixo .is-active svg { stroke: #ff5148; }
+  .folha { left: 0; right: 0; bottom: 66px; width: auto; max-width: none; max-height: calc(100dvh - 140px); padding: 16px var(--pad) 6px; transform: translateY(24px); box-shadow: none; }
+  .folha-tit { display: block; margin: 0 0 4px; font-family: var(--font-display); font-weight: 800; font-stretch: 70%; font-size: 34px; line-height: 1; text-transform: uppercase; color: var(--vermelho); }
+  .folha-itens { display: block; }
+  .folha-itens button { width: 100%; }
+  .folha-veu { display: block; position: fixed; inset: 0; z-index: 940; background: rgba(10,5,5,.55); visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility 0s .2s; }
+  .folha-veu.is-open { visibility: visible; opacity: 1; transition: opacity .2s ease; }
+}
+/* mudar de página: a barra de baixo fica no sítio, o painel fecha-se logo */
+:is(.dc-desce, .muda) .barra-baixo { view-transition-name: barra; }
+:is(.dc-desce, .muda)::view-transition-group(barra) { z-index: 4; }
+:is(.dc-desce, .muda)::view-transition-old(barra) { display: none; }
+:is(.dc-desce, .muda)::view-transition-new(barra) { animation: none; }
+.muda :is(.folha, .folha-veu) { transition: none; }
 </style>
 </head>
 <body>
@@ -2198,46 +2228,72 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
           <button type="button" class="theme-toggle" id="themeToggle" title="Alternar entre tema claro e escuro">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="i-lua" d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10z"/><g class="i-sol"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span id="themeLabel">Câmara Escura</span>
           </button>
-          <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menu" title="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="i-menu" d="M3 6h18M3 12h18M3 18h18"/><path class="i-x" d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Pesquisar" title="Pesquisar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="i-menu" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21"/><path class="i-x" d="M5 5l14 14M19 5L5 19"/></svg></button>
         </div>
       </div>
 
       <nav class="primary-nav" aria-label="Secções principais">
         <button type="button" class="nav-btn is-active" data-view="inicio">Início</button>
-        <button type="button" class="nav-btn" data-view="jogar">Jogar<span class="novo">novo</span></button>
-        <button type="button" class="nav-btn" data-view="cinema">Cinema</button>
-        <button type="button" class="nav-btn" data-view="series">Séries</button>
-        <button type="button" class="nav-btn" data-view="televisao">Televisão</button>
-        <button type="button" class="nav-btn" data-view="eventos">Festivais &amp; Eventos</button>
-        <button type="button" class="nav-btn" data-view="estreias">Estreias</button>
-        <button type="button" class="nav-btn" data-view="ondever">Onde ver</button>
-        <button type="button" class="nav-btn" data-view="realizadores">Pessoas</button>
-        <button type="button" class="nav-btn" data-view="publico">Público &amp; Factos</button>
+        <button type="button" class="nav-btn" data-grupo="noticias" aria-expanded="false" aria-controls="folha">Notícias</button>
+        <button type="button" class="nav-btn" data-grupo="ver" aria-expanded="false" aria-controls="folha">Ver filmes</button>
+        <button type="button" class="nav-btn" data-grupo="agenda" aria-expanded="false" aria-controls="folha">Agenda</button>
+        <button type="button" class="nav-btn" data-grupo="descobrir" aria-expanded="false" aria-controls="folha">Descobrir<span class="novo">novo</span></button>
       </nav>
     </div>
 
     <button type="button" class="mini-logo" data-view="inicio" aria-label="CinePortugal, voltar ao início"><svg viewBox="-243 -230 9424 1810" aria-hidden="true"><use href="#marca-cine" transform="matrix(1 0 0 -1 0 1350)"/></svg><svg viewBox="-243 -230 9424 1810" aria-hidden="true"><use href="#marca-port" transform="matrix(1 0 0 -1 0 1350)"/></svg></button>
 
     <div class="mobile-drawer" id="mobileDrawer">
-      <div class="mobile-nav-list">
-        <button type="button" class="nav-btn is-active" data-view="inicio">Início</button>
-        <button type="button" class="nav-btn" data-view="jogar">Jogar<span class="novo">novo</span></button>
-        <button type="button" class="nav-btn" data-view="cinema">Cinema</button>
-        <button type="button" class="nav-btn" data-view="series">Séries</button>
-        <button type="button" class="nav-btn" data-view="televisao">Televisão</button>
-        <button type="button" class="nav-btn" data-view="eventos">Festivais &amp; Eventos</button>
-        <button type="button" class="nav-btn" data-view="estreias">Estreias</button>
-        <button type="button" class="nav-btn" data-view="ondever">Onde ver</button>
-        <button type="button" class="nav-btn" data-view="realizadores">Pessoas</button>
-        <button type="button" class="nav-btn" data-view="publico">Público &amp; Factos</button>
-        <button type="button" class="nav-btn" data-view="sobre">Sobre</button>
-      </div>
       <form class="mobile-search-box" id="mobileSearchForm" role="search">
         <input type="search" id="mobileSearchInput" placeholder="Notícias, filmes, pessoas..." aria-label="Pesquisar no site">
         <button type="submit">IR</button>
       </form>
     </div>
   </header>
+
+  <div class="folha-veu"></div>
+  <div class="folha" id="folha">
+    <div data-g="noticias" role="group" aria-label="Notícias">
+      <p class="folha-tit" aria-hidden="true">Notícias</p>
+      <div class="folha-itens">
+        <button type="button" data-view="cinema"><b>Cinema</b><span>Longas, curtas e bilheteira</span></button>
+        <button type="button" data-view="series"><b>Séries</b><span>Séries portuguesas</span></button>
+        <button type="button" data-view="televisao"><b>Televisão</b><span>RTP, SIC, TVI e documentários</span></button>
+      </div>
+    </div>
+    <div data-g="ver" role="group" aria-label="Ver filmes">
+      <p class="folha-tit" aria-hidden="true">Ver filmes</p>
+      <div class="folha-itens">
+        <button type="button" data-view="estreias"><b>Estreias</b><span>O que chega aos cinemas, dia a dia</span></button>
+        <button type="button" data-view="ondever"><b>Onde ver</b><span>Grátis e nas plataformas</span></button>
+      </div>
+    </div>
+    <div data-g="agenda" role="group" aria-label="Agenda">
+      <p class="folha-tit" aria-hidden="true">Agenda</p>
+      <div class="folha-itens">
+        <button type="button" data-view="eventos"><b>Mês a mês</b><span>Ciclos, festivais e prémios</span></button>
+        <button type="button" data-view="festivais"><b>Festivais</b><span>Os festivais de cinema em Portugal</span></button>
+      </div>
+    </div>
+    <div data-g="descobrir" role="group" aria-label="Descobrir">
+      <p class="folha-tit" aria-hidden="true">Descobrir</p>
+      <div class="folha-itens">
+        <button type="button" data-view="jogar"><b>Jogo do dia<span class="novo">novo</span></b><span>Adivinha o filme português</span></button>
+        <button type="button" data-view="caderneta"><b>Caderneta</b><span>50 filmes para ires descobrindo</span></button>
+        <button type="button" data-view="desculpa"><b>Qual é a tua desculpa?</b><span>E o filme que lhe responde</span></button>
+        <button type="button" data-view="realizadores"><b>Pessoas</b><span>Atores, realizadores e equipas</span></button>
+        <button type="button" data-view="publico"><b>Público &amp; Factos</b><span>Números, curiosidades e gráficos</span></button>
+        <button type="button" data-view="sobre"><b>Sobre</b><span>Quem faz o site e contacto</span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="barra-baixo" aria-label="Secções principais">
+    <button type="button" data-view="inicio" class="is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10"/></svg>Início</button>
+    <button type="button" data-grupo="noticias" aria-expanded="false" aria-controls="folha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Notícias</button>
+    <button type="button" data-grupo="ver" aria-expanded="false" aria-controls="folha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg>Ver filmes</button>
+    <button type="button" data-grupo="agenda" aria-expanded="false" aria-controls="folha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Agenda</button>
+    <button type="button" data-grupo="descobrir" aria-expanded="false" aria-controls="folha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Descobrir</button>
+  </nav>
 
   <section class="breaking-bar" aria-label="Última Hora">
     <div class="wrap">
@@ -5764,8 +5820,34 @@ function pedirMosaico() {
   ["gsap/gsap.min.js", "gsap/CustomEase.min.js", "gsap/SplitText.min.js", "caderneta.js"].forEach(src =>
     document.head.append(Object.assign(document.createElement("script"), { src, async: false }))); // async: false = pela ordem da lista
 }
-const MENU = { caderneta: "jogar", filme: "jogar", festivais: "eventos", desculpa: "inicio" }; // secções sem botão próprio no menu
+const MENU = { filme: "caderneta" }; // secções sem botão próprio no menu
 // a página nova começa no topo: o cabeçalho chega já grande (a apagar-se a meio, o logótipo pequeno dava dois logótipos)
+// o menu tem 5 portas: a marcada é a que tem lá dentro a página em que se está
+function marcarMenu(v) {
+  document.querySelectorAll(".primary-nav [data-view], .barra-baixo [data-view], #folha [data-view]").forEach(b => b.classList.toggle("is-active", b.dataset.view === v));
+  document.querySelectorAll("[data-grupo]").forEach(b => b.classList.toggle("is-active", !!document.querySelector(`#folha [data-g="${b.dataset.grupo}"] [data-view="${v}"]`)));
+}
+function fecharFolha() {
+  document.querySelectorAll("#folha, .folha-veu").forEach(x => x.classList.remove("is-open"));
+  document.querySelectorAll("[data-grupo]").forEach(b => b.setAttribute("aria-expanded", "false"));
+}
+function abrirFolha(botao, teclado) {
+  const folha = document.getElementById("folha");
+  fecharFolha();
+  document.getElementById("mobileDrawer").classList.remove("is-open");
+  document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
+  folha.querySelectorAll("[data-g]").forEach(g => g.classList.toggle("is-open", g.dataset.g === botao.dataset.grupo));
+  botao.setAttribute("aria-expanded", "true");
+  folha.classList.add("is-open");
+  document.querySelector(".folha-veu").classList.add("is-open");
+  if (innerWidth > 720) {
+    const r = botao.getBoundingClientRect();
+    folha.style.top = `${r.bottom}px`;
+    folha.style.left = `${Math.max(8, Math.min(r.left - 22, document.documentElement.clientWidth - folha.offsetWidth - 8))}px`;
+    folha.style.maxHeight = `${innerHeight - r.bottom - 8}px`;
+  } else folha.style.cssText = "";
+  if (teclado) folha.querySelector("[data-g].is-open button").focus({ preventScroll: true });
+}
 function cabecalhoInteiro() {
   const cab = document.querySelector(".masthead");
   cab.classList.remove("colado");
@@ -5799,7 +5881,8 @@ function openView(viewName) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("is-active"));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add("is-active");
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("is-active", b.dataset.view === (MENU[viewName] || viewName)));
+  marcarMenu(MENU[viewName] || viewName);
+  fecharFolha();
   document.getElementById("mobileDrawer").classList.remove("is-open");
   document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
   document.getElementById("breakingDrawer").classList.remove("is-open");
@@ -6039,7 +6122,22 @@ document.getElementById("view-noticias").addEventListener("click", e => {
 document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
   const open = document.getElementById("mobileDrawer").classList.toggle("is-open");
   document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", String(open));
+  if (open) { fecharFolha(); document.getElementById("mobileSearchInput").focus(); }
 });
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-grupo]");
+  if (b) return b.getAttribute("aria-expanded") === "true" ? fecharFolha() : abrirFolha(b, e.detail === 0);
+  if (!e.target.closest("#folha")) fecharFolha();
+});
+document.addEventListener("focusin", e => { if (!e.target.closest("#folha, [data-grupo]")) fecharFolha(); });
+document.addEventListener("keydown", e => {
+  const aberto = e.key === "Escape" && document.querySelector('[data-grupo][aria-expanded="true"]');
+  if (aberto) { fecharFolha(); aberto.focus(); }
+});
+// no computador o painel fica preso ao botão; a rolar ou a mudar o tamanho, o cabeçalho muda e fecha-se
+addEventListener("scroll", () => { if (innerWidth > 720) fecharFolha(); }, { passive: true });
+addEventListener("resize", () => fecharFolha());
 
 document.getElementById("breakingToggleBtn")?.addEventListener("click", () => {
   const open = document.getElementById("breakingDrawer").classList.toggle("is-open");
