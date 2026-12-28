@@ -10,19 +10,8 @@
    "É tempo de olharmos para \"Portugal e o Mundo\"."
   ],
   "img": "https://cdn-images.rtp.pt/icm/images/b2/b238e4d75a42bd046c2c47223c98b828_N.jpg?",
-  "sortDate": "2026-12-27"
- },
- {
-  "id": "auto-1d93cf6cce",
-  "title": "Filme vencedor de Óscares com Meryl Streep é a verdadeira pérola escondida da RTP Play",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/filme-drama-historico-vencedor-oscares-meryl-streep-perola-escondida-rtp-play-escolha-sofia/",
-  "section": "Festivais",
-  "resumo": [
-   "\"A Escolha de Sofia\" é um dos muitos filmes que marcam a carreira memorável de Meryl Streep e podes vê-lo de forma gratuita."
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/meryl-streep-escolha-sofia-1024x576.webp",
-  "sortDate": "2026-12-27"
+  "sortDate": "2026-12-27",
+  "contexto": ""
  },
  {
   "id": "auto-2ce06f8564",
@@ -34,7 +23,8 @@
    "Esta minissérie histórica de cinco episódios que adapta um clássico da literatura portuguesa chega à RTP2."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/o-ano-da-morte-de-ricardo-reis-rtp2-1024x576.webp",
-  "sortDate": "2026-12-27"
+  "sortDate": "2026-12-27",
+  "contexto": "A minissérie parte do romance \"O Ano da Morte de Ricardo Reis\", de José Saramago, e deriva do filme realizado por João Botelho em 2020. Victória Guerra interpreta Marcenda, uma hóspede do hotel onde vive o heterónimo de Fernando Pessoa. Esta versão em episódios inclui cenas que não estão na versão cinematográfica."
  },
  {
   "id": "auto-b23a3eda44",
@@ -46,7 +36,8 @@
    "A nova aposta de ficção nacional da estação pública estreou no Natal e já garantiu lugar entre os conteúdos mais vistos no Streaming."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/cara-a-cara-ines-castel-branco-1024x576.webp",
-  "sortDate": "2026-12-27"
+  "sortDate": "2026-12-27",
+  "contexto": "\"Cara a Cara\" é uma minissérie de seis episódios realizada por Fernando Vendrell, que estreou na RTP2 a 25 de dezembro. Inês Castel-Branco interpreta Ofélia Cruz, uma mulher assumidamente de direita, num drama passado numa clínica e em confronto com a personagem de Joana Seixas. As primeiras críticas elogiaram a premissa e o duelo entre as duas atrizes, mas apontaram diálogos demasiado didáticos."
  },
  {
   "id": "auto-586cc3e896",
