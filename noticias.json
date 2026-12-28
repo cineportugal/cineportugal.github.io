@@ -1,5 +1,54 @@
 [
  {
+  "id": "auto-5beab209ee",
+  "title": "Portugal e o Mundo 26. Cultura em revista",
+  "source": "RTP",
+  "url": "https://www.rtp.pt/noticias/cultura/portugal-e-o-mundo-26-cultura-em-revista_v1787954",
+  "section": "Cinema",
+  "resumo": [
+   "Fazemos agora a revista do ano na área da cultura. 2026 fica marcado por grandes espetáculos, reaberturas, mas também pela partida de importantes referências da música e do cinema.",
+   "É tempo de olharmos para \"Portugal e o Mundo\"."
+  ],
+  "img": "https://cdn-images.rtp.pt/icm/images/b2/b238e4d75a42bd046c2c47223c98b828_N.jpg?",
+  "sortDate": "2026-12-27"
+ },
+ {
+  "id": "auto-1d93cf6cce",
+  "title": "Filme vencedor de Óscares com Meryl Streep é a verdadeira pérola escondida da RTP Play",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/filme-drama-historico-vencedor-oscares-meryl-streep-perola-escondida-rtp-play-escolha-sofia/",
+  "section": "Festivais",
+  "resumo": [
+   "\"A Escolha de Sofia\" é um dos muitos filmes que marcam a carreira memorável de Meryl Streep e podes vê-lo de forma gratuita."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/meryl-streep-escolha-sofia-1024x576.webp",
+  "sortDate": "2026-12-27"
+ },
+ {
+  "id": "auto-2ce06f8564",
+  "title": "Minissérie histórica de 5 episódios com Victória Guerra (Glória) chega à RTP2",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/minisserie-historica-5-episodios-victoria-guerra-chega-rtp2/",
+  "section": "Séries",
+  "resumo": [
+   "Esta minissérie histórica de cinco episódios que adapta um clássico da literatura portuguesa chega à RTP2."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/o-ano-da-morte-de-ricardo-reis-rtp2-1024x576.webp",
+  "sortDate": "2026-12-27"
+ },
+ {
+  "id": "auto-b23a3eda44",
+  "title": "Polémica minissérie de 6 episódios com Inês Castel-Branco (Rabo de Peixe) já no Top da RTP Play",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/cara-a-cara-minisserie-rtp2-top-rtp-play/",
+  "section": "Séries",
+  "resumo": [
+   "A nova aposta de ficção nacional da estação pública estreou no Natal e já garantiu lugar entre os conteúdos mais vistos no Streaming."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/cara-a-cara-ines-castel-branco-1024x576.webp",
+  "sortDate": "2026-12-27"
+ },
+ {
   "id": "auto-586cc3e896",
   "title": "Minissérie de Nuno Markl baseada em factos reais está no Top das Minhas Favoritas da RTP Play",
   "source": "Magazine.HD",
