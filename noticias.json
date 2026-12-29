@@ -1,5 +1,105 @@
 [
  {
+  "id": "auto-4bb97cd55a",
+  "title": "Cara a Cara – 01×01 – Episódio 1",
+  "source": "Séries da TV",
+  "url": "https://www.seriesdatv.pt/reviews/piloto/2026/12/cara-a-cara-01x01-episodio-1/",
+  "section": "Séries",
+  "resumo": [
+   "Estreou no dia de Natal, na RTP2, a série portuguesa Cara a Cara, que explora questões sociais e políticas prementes..."
+  ],
+  "img": "",
+  "sortDate": "2026-12-28"
+ },
+ {
+  "id": "auto-7d6ceaccfa",
+  "title": "De Blade Runner a The Big Lebowski, estes são os 4 filmes favoritos de sempre de Nuno Markl",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/blade-runner-big-lebowski-4-filmes-favoritos-sempre-nuno-markl-taskmaster/",
+  "section": "Cinema",
+  "resumo": [
+   "Nuno Markl já é considerado uma das maiores figuras do entretenimento em Portugal.",
+   "Hoje olhamos para os seus 4 filmes favoritos."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/nuno-markl-taskmaster-1024x576.webp",
+  "sortDate": "2026-12-28"
+ },
+ {
+  "id": "auto-f849dade01",
+  "title": "Emily in Paris: Tudo sobre o papel do português António Maria na série mais vista da Netflix",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/emily-paris-tudo-sobre-papel-portugues-antonio-maria-serie-netflix/",
+  "section": "Séries",
+  "resumo": [
+   "António Maria revelou vários detalhes sobre Fernando, papel que interpreta na sexta e última temporada de \"Emily In Paris\"."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/emily-in-paris-1024x576.webp",
+  "sortDate": "2026-12-28"
+ },
+ {
+  "id": "auto-178e3fc7d1",
+  "title": "Minissérie de 6 episódios com Gonçalo Waddington (Ruído) baseada em factos reais estreia finalmente na RTP1",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/minisserie-6-episodios-goncalo-waddington-factos-reais-baseada-filme-premiado-estreia-finalmente-rtp1-projecto-global/",
+  "section": "Séries",
+  "resumo": [
+   "\"Projecto Global\" estreou como filme em abril de 2026.",
+   "Agora, estreia finalmente na RTP1 em formato de minissérie com 6 episódios."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/jani-zhao-projecto-global-1024x576.webp",
+  "sortDate": "2026-12-28"
+ },
+ {
+  "id": "auto-e975d5ae24",
+  "title": "Filme baseado em série vencedora de 7 Emmys e com Sarah Jéssica Parker chega finalmente à RTP1",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/sexo-cidade-filme-baseado-serie-vencedora-7-emmys-sarah-jessica-parker-finalmente-rtp1/",
+  "section": "Séries",
+  "resumo": [
+   "Sarah Jessica Parker está de regresso!",
+   "O filme \"Sexo e a Cidade 2\", baseado na série com o mesmo nome, estreia em breve na RTP1."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/sexo-e-a-cidade-1024x576.webp",
+  "sortDate": "2026-12-28"
+ },
+ {
+  "id": "auto-d6bc3a5056",
+  "title": "SIC transmite 7 filmes para toda a família na Passagem do Ano Novo",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/sic-filmes-passagem-ano-ano-novo-james-bond-mufasa-idade-do-gelo/",
+  "section": "Televisão",
+  "resumo": [
+   "A SIC planeia uma Passagem de Ano e Ano Novo repleto de grandes filmes para todos os gostos.",
+   "Desde grandes animações a filmes de espionagem."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/06/daniel-craig-1024x576.webp",
+  "sortDate": "2026-12-28"
+ },
+ {
+  "id": "auto-e8d3f99e3f",
+  "title": "Um Campo Aberto, a Crítica: O Universal e o Singular das Perdas (Netflix Portugal)",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/campo-aberto-critica-universal-singular-das-perdas-netflix-portugal/",
+  "section": "Cinema",
+  "resumo": [
+   "\"Um Campo Aberto\", documentário da Netflix, aborda a temática do luto numa dicotomia entre o singular e o universal."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/campo-aberto-1024x576.webp",
+  "sortDate": "2026-12-28"
+ },
+ {
+  "id": "auto-4003639f8c",
+  "title": "Minissérie com 6 episódios do criador de Adolescência chega à RTP2",
+  "source": "Magazine.HD",
+  "url": "https://www.magazine-hd.com/apps/wp/tentacao-irresistivel-minisserie-rtp2-keeley-hawes-paapa-essiedu/",
+  "section": "Séries",
+  "resumo": [
+   "A nova minissérie da RTP2 com Papa Essiedu e Keeley Hawes junta fé, desejo e polémica."
+  ],
+  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/tentacao-irresistivel-rtp2-estreia-1024x576.webp",
+  "sortDate": "2026-12-28"
+ },
+ {
   "id": "auto-5beab209ee",
   "title": "Portugal e o Mundo 26. Cultura em revista",
   "source": "RTP",
