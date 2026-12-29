@@ -9,7 +9,8 @@
    "Estreou no dia de Natal, na RTP2, a série portuguesa Cara a Cara, que explora questões sociais e políticas prementes..."
   ],
   "img": "",
-  "sortDate": "2026-12-28"
+  "sortDate": "2026-12-28",
+  "contexto": "Cara a Cara é uma minissérie portuguesa de seis episódios, produzida pela David & Golias em parceria com a RTP. A história acompanha Ofélia Cruz, líder de um novo partido de extrema-direita que é candidata às legislativas, com Inês Castel-Branco e Joana Seixas nos papéis principais. Os restantes episódios passam na RTP2 entre 28 e 31 de dezembro e ficam depois disponíveis na RTP Play."
  },
  {
   "id": "auto-7d6ceaccfa",
@@ -22,7 +23,8 @@
    "Hoje olhamos para os seus 4 filmes favoritos."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/nuno-markl-taskmaster-1024x576.webp",
-  "sortDate": "2026-12-28"
+  "sortDate": "2026-12-28",
+  "contexto": "Nuno Markl é o assistente de Vasco Palmeirim no Taskmaster Portugal, da RTP, e mantém o blogue A Cave do Markl, onde escreve sobre cinema. Está também a estrear-se na realização com O Homem Que Mordeu o Cão: O Filme, que já terminou as filmagens."
  },
  {
   "id": "auto-f849dade01",
@@ -34,7 +36,8 @@
    "António Maria revelou vários detalhes sobre Fernando, papel que interpreta na sexta e última temporada de \"Emily In Paris\"."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/emily-in-paris-1024x576.webp",
-  "sortDate": "2026-12-28"
+  "sortDate": "2026-12-28",
+  "contexto": "António Maria é um ator português de 28 anos, nascido em Lisboa, que estudou na ACT e tem no currículo os filmes O Mistério do Colar de São Cajó e Hotel Amor. Em Emily in Paris, a sexta e última temporada, a personagem Fernando aparece em três episódios e é descrita como um funcionário da agência que se envolve com Julien."
  },
  {
   "id": "auto-178e3fc7d1",
@@ -47,20 +50,8 @@
    "Agora, estreia finalmente na RTP1 em formato de minissérie com 6 episódios."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/jani-zhao-projecto-global-1024x576.webp",
-  "sortDate": "2026-12-28"
- },
- {
-  "id": "auto-e975d5ae24",
-  "title": "Filme baseado em série vencedora de 7 Emmys e com Sarah Jéssica Parker chega finalmente à RTP1",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/sexo-cidade-filme-baseado-serie-vencedora-7-emmys-sarah-jessica-parker-finalmente-rtp1/",
-  "section": "Séries",
-  "resumo": [
-   "Sarah Jessica Parker está de regresso!",
-   "O filme \"Sexo e a Cidade 2\", baseado na série com o mesmo nome, estreia em breve na RTP1."
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/sexo-e-a-cidade-1024x576.webp",
-  "sortDate": "2026-12-28"
+  "sortDate": "2026-12-28",
+  "contexto": "Projecto Global é um filme de Ivo M. Ferreira, uma coprodução entre Portugal e o Luxemburgo, passada na Lisboa dos anos 80, com Jani Zhao e Gonçalo Waddington no elenco. Estreou nos cinemas em abril de 2026 e a versão em minissérie de seis episódios foi pensada para a RTP1 desde as filmagens."
  },
  {
   "id": "auto-d6bc3a5056",
@@ -73,7 +64,8 @@
    "Desde grandes animações a filmes de espionagem."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/06/daniel-craig-1024x576.webp",
-  "sortDate": "2026-12-28"
+  "sortDate": "2026-12-28",
+  "contexto": ""
  },
  {
   "id": "auto-e8d3f99e3f",
@@ -85,19 +77,8 @@
    "\"Um Campo Aberto\", documentário da Netflix, aborda a temática do luto numa dicotomia entre o singular e o universal."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/campo-aberto-1024x576.webp",
-  "sortDate": "2026-12-28"
- },
- {
-  "id": "auto-4003639f8c",
-  "title": "Minissérie com 6 episódios do criador de Adolescência chega à RTP2",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/tentacao-irresistivel-minisserie-rtp2-keeley-hawes-paapa-essiedu/",
-  "section": "Séries",
-  "resumo": [
-   "A nova minissérie da RTP2 com Papa Essiedu e Keeley Hawes junta fé, desejo e polémica."
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/tentacao-irresistivel-rtp2-estreia-1024x576.webp",
-  "sortDate": "2026-12-28"
+  "sortDate": "2026-12-28",
+  "contexto": ""
  },
  {
   "id": "auto-5beab209ee",
