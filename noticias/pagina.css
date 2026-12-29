@@ -15,7 +15,6 @@ header div { display: flex; flex-wrap: wrap; align-items: baseline; justify-cont
 nav { display: flex; flex-wrap: wrap; gap: 2px min(18px, 3.4vw); }
 nav a { padding-block: 6px; color: #fff; font-size: 16px; font-weight: 600; text-underline-offset: 4px; }
 h1 { font-size: clamp(2.1rem, 7vw, 3.2rem); font-weight: 800; margin: 34px 0 14px; }
-.aspa { margin-left: -.3em; }
 h2 { margin: 38px 0 10px; padding-top: 12px; border-top: 2px solid var(--tinta); }
 h3 { margin: 24px 0 4px; font-size: 1.25rem; }
 a { color: var(--vermelho); text-underline-offset: 3px; }

@@ -365,7 +365,6 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .home-band { margin-top: 46px; }
 .editorial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 34px; }
 .editorial-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.aspa { margin-left: -.3em; } /* a aspa fica fora da margem e a primeira letra alinha */
 .entry { border-top: 1px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; transition: transform 0.25s ease; }
 .entry:hover { transform: translateY(-3px); }
 .entry .media { margin-bottom: 12px; }
@@ -2676,7 +2675,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
         <h2 class="article-sec-label">De onde vêm as notícias</h2>
         <p class="fest-about">Todos os dias o site recolhe notícias publicadas por RTP, C7nema, Cinema Sétima Arte, Magazine.HD, Séries da TV e Observador. Mostramos o título, um excerto curto, a fotografia e o nome da fonte, com ligação ao artigo original. Os textos e as fotografias pertencem aos seus autores.</p>
         <h2 class="article-sec-label">Textos do site</h2>
-        <p class="fest-about">Os textos "Contexto &amp; Análise", as páginas dos filmes e os perfis das pessoas são escritos com inteligência artificial. Podem conter erros: confirma sempre nas fontes.</p>
+        <p class="fest-about">Os textos “Contexto &amp; Análise”, as páginas dos filmes e os perfis das pessoas são escritos com inteligência artificial. Podem conter erros: confirma sempre nas fontes.</p>
         <h2 class="article-sec-label">Quem faz o site</h2>
         <p class="fest-about">O CinePortugal é um projeto da responsabilidade de Santiago Machuca.</p>
         <div id="contacto" data-contacto hidden>
@@ -2721,7 +2720,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
         <ul class="fest-about">
           <li>O CinePortugal é um projeto gratuito que reúne informação sobre cinema e audiovisual português.</li>
           <li>Os títulos, excertos e fotografias de terceiros pertencem aos seus autores. Cada notícia indica a fonte e liga ao original.</li>
-          <li>Os textos "Contexto &amp; Análise", as páginas dos filmes e os perfis são escritos com inteligência artificial e podem conter erros.</li>
+          <li>Os textos “Contexto &amp; Análise”, as páginas dos filmes e os perfis são escritos com inteligência artificial e podem conter erros.</li>
           <li>Datas, horários, preços e programação podem mudar: confirma junto das salas e dos organizadores.</li>
           <li>Não controlamos os sites para onde as ligações apontam.</li>
           <li>Aplica-se a lei portuguesa.</li>
@@ -3248,7 +3247,7 @@ const CREATORS = [
   { id: "artur-pinheiro", fig: "D03", name: "Artur Pinheiro", role: "Direção de Arte", group: "Direção de Arte", birth: "Lisboa, 1972", education: "Escola António Arroio e Escola Superior de Teatro e Cinema", wikiQueries: [], img: "", initials: "AP", bio: "Desenha os espaços onde os filmes acontecem. Tem dois Prémios Sophia de direção de arte: 'O Grande Circo Místico', em 2020, e 'Banzo', em 2026.", works: [{ title: "O Grande Circo Místico", year: "2018" }, { title: "Amadeo", year: "2023" }, { title: "Banzo", year: "2024" }, { title: "Os Papéis do Inglês", year: "2024" }] },
   { id: "joao-rapaz", fig: "E01", name: "João Rapaz", role: "Caracterização · Efeitos especiais · Stop motion", group: "Caracterização e efeitos", birth: "", education: "Design Industrial e animação stop motion", wikiQueries: [], img: "", initials: "JR", bio: "Faz máscaras, adereços e criaturas à mão. Os efeitos de 'Diamantino' deram-lhe um Prémio Sophia, partilhado com o estúdio Irmã Lúcia.", works: [{ title: "O Frágil Som do Meu Motor", year: "2012" }, { title: "Diamantino", year: "2018" }, { title: "Mutant Blast", year: "2018" }] },
   { id: "jorge-carvalho", fig: "E02", name: "Jorge Carvalho", role: "Efeitos visuais", group: "Caracterização e efeitos", birth: "", education: "Politécnico do Porto", wikiQueries: [], img: "", initials: "JC", bio: "Dirigiu os efeitos visuais de 'Soldado Milhões', com Carlos Amaral: mais de 70% das explosões do filme são digitais e deram cinco meses de trabalho.", works: [{ title: "Al Berto", year: "2017" }, { title: "Soldado Milhões", year: "2018" }] },
-  { id: "nuno-esteves-blue", fig: "E03", name: "Nuno Esteves \"Blue\"", role: "Caracterização · Efeitos especiais", group: "Caracterização e efeitos", birth: "", education: "", wikiQueries: [], img: "", initials: "NE", bio: "Conhecido no meio por Blue, é um dos caracterizadores mais premiados do cinema português, com Prémios Sophia em 2018, 2021 e 2026.", works: [{ title: "Peregrinação", year: "2017" }, { title: "Mosquito", year: "2020" }] },
+  { id: "nuno-esteves-blue", fig: "E03", name: "Nuno Esteves “Blue”", role: "Caracterização · Efeitos especiais", group: "Caracterização e efeitos", birth: "", education: "", wikiQueries: [], img: "", initials: "NE", bio: "Conhecido no meio por Blue, é um dos caracterizadores mais premiados do cinema português, com Prémios Sophia em 2018, 2021 e 2026.", works: [{ title: "Peregrinação", year: "2017" }, { title: "Mosquito", year: "2020" }] },
 ];
 
 /* ==================== CALENDÁRIO COMPLETO DE DEZEMBRO 2026 + GRANDE LISBOA ==================== */
@@ -3885,7 +3884,12 @@ const VIEW_TITLES = {
 // email público do site: aparece em "Sobre e contacto" quando preenchido
 const CONTACTO_EMAIL = "geral@cineportugal.pt";
 
-const titulo = t => esc(t).replace(/^(&quot;|“)/, '<span class="aspa">$1</span>');
+// as aspas direitas (") passam a abrir “ e a fechar ”; uma citação que ficou por fechar é fechada (igual ao aspas() do paginas.py)
+const aspas = t => {
+  t = String(t || "").replace(/(^|[\s([—–])["“”]/g, "$1“").replace(/"/g, "”");
+  return t.lastIndexOf("“") > t.lastIndexOf("”") ? t + "”" : t;
+};
+console.assert(aspas('"Um" e (“dois") e "três') === "“Um” e (“dois”) e “três”", "aspas");
 
 function esc(str) {
   return String(str || "")
@@ -3952,7 +3956,7 @@ function renderEntry(a) {
           <span class="meta-cat">${esc(a.section || a.category)}</span>
           <span>${esc(a.date)}</span>
         </div>
-        <h3>${titulo(a.title)}</h3>
+        <h3>${esc(a.title)}</h3>
         <p>${esc(a.excerpt)}</p>
       </button>
     </article>
@@ -4320,7 +4324,7 @@ function renderHome() {
       <article class="hero-lead">
         <button type="button" class="story-click" data-article="${esc(lead.id)}">
           ${renderMedia(lead, "ratio-wide", true)}
-          <h2>${titulo(lead.title)}</h2>
+          <h2>${esc(lead.title)}</h2>
           <div class="meta-line">
             <span class="meta-cat">${esc(etiqueta)}</span>
             <span>${esc(lead.date)}</span>
@@ -4338,7 +4342,7 @@ function renderHome() {
                 <span class="meta-cat">${esc(a.section)}</span>
                 <span>${esc(a.date)}</span>
               </div>
-              <h2>${titulo(a.title)}</h2>
+              <h2>${esc(a.title)}</h2>
               <p>${esc(a.excerpt)}</p>
             </button>
           </div>
@@ -5433,7 +5437,7 @@ function openModal(type, id) {
         <span>${esc(a.date)}</span>
         <span>${esc(a.readTime)} de leitura</span>
       </div>
-      <h1 class="article-title">${titulo(a.title)}</h1>
+      <h1 class="article-title">${esc(a.title)}</h1>
       ${a.auto ? "" : `<p class="article-deck">${esc(a.excerpt)}</p>`}
       ${renderMedia(a, "ratio-wide", true, true)}
       ${pointsHtml ? `<div class="article-section">
@@ -6375,7 +6379,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "A Última Tentação de Becky": "Agora agente da CIA, Becky infiltra-se numa família na Polónia e tem de travar o plano de lançar um Quarto Reich.",
     "Zero D.C.: O Nascimento de Cristo": "Quando nasce uma criança sob o signo da rebelião, um rei aterrorizado envia os seus exércitos para a eliminar.",
     "Aqui": "Simón assume a responsabilidade por David, uma criança que conhece na travessia para uma nova vida.",
-    "David Bowie: O Último Acto": "Documentário sobre a última fase criativa de David Bowie, da crise nos anos 90 ao álbum \"Blackstar\".",
+    "David Bowie: O Último Acto": "Documentário sobre a última fase criativa de David Bowie, da crise nos anos 90 ao álbum “Blackstar”.",
     "Rose": "Durante a Guerra dos Trinta Anos, uma mulher que vive como homem chega a uma aldeia isolada para reclamar uma herança em nome de um soldado morto.",
     "Amílcar": "Documentário sobre a vida de Amílcar Cabral, um dos líderes da luta contra o domínio colonial português.",
     "Notre salut": "Setembro de 1940: Henri Marre chega a Vichy sem dinheiro nem contactos e vê no novo regime uma oportunidade.",
@@ -6457,11 +6461,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (txt === seenData || !found.length) return;
       seenData = txt;
       const items = found.filter(n => /^https:\/\//.test(n.url)).map(n => ({
-        id: n.id, title: n.title, excerpt: (n.resumo || [])[0] || "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
+        id: n.id, title: aspas(n.title), excerpt: aspas((n.resumo || [])[0]) || "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
         date: dataCurta(n.sortDate), sortDate: n.sortDate,
         section: !n.section || n.section === "Festivais" ? "Cinema" : n.section, category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português",
         ptSub: n.section !== "Festivais" ? "" : /premi|oscar|goya|nomea/.test(semAcentos(n.title)) ? "Prémios" : "Festivais", readTime: "1 min", fig: "", img: /^https:\/\//.test(n.img) ? n.img : "", fotoPropria: /^https:\/\//.test(n.img), imgCredit: "Foto: " + (n.credito || n.source),
-        sourcePoints: n.resumo || [], analysis: n.contexto || "", auto: true }));
+        sourcePoints: (n.resumo || []).map(aspas), analysis: aspas(n.contexto), auto: true }));
       // notícias sem imagem própria: fotografias do arquivo, escolhidas pelo tema do título
       // (cada entrada: palavras do título e os ids dos artigos cujas fotografias servem esse tema)
       const BANCO = [

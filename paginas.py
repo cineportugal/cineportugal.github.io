@@ -42,7 +42,7 @@ MODELO = """<!DOCTYPE html>
 <body>
 {topo}
 <main>
-<h1>{cabeca}</h1>
+<h1>{titulo}</h1>
 <p class="meta"><time datetime="{data}">{dia}</time> · {fonte}</p>
 <blockquote cite="{url}">{resumo}</blockquote>
 <p><a href="{url}" rel="noopener">Ler o artigo completo em {fonte} ↗</a></p>
@@ -57,11 +57,17 @@ MODELO = """<!DOCTYPE html>
 """
 
 
+def aspas(t):
+    """As aspas direitas (") passam a abrir “ e a fechar ” (igual ao aspas() do index.html)."""
+    t = re.sub(r'(^|[\s(\[—–])["“”]', r"\1“", t).replace('"', "”")
+    return t + "”" if t.rfind("“") > t.rfind("”") else t
+
+
 def pagina(n):
-    resumo = " ".join(n.get("resumo") or [])
+    n = {**n, "title": aspas(n["title"]), "contexto": aspas(n["contexto"])}
+    resumo = " ".join(map(aspas, n.get("resumo") or []))
     return MODELO.format(
         topo=TOPO, fundo=FUNDO,         id=n["id"], site=SITE, endereco=f"{SITE}/noticias/{n['id']}", url=e(n["url"]), titulo=e(n["title"]),
-        cabeca=re.sub("^(&quot;|“)", r'<span class="aspa">\1</span>', e(n["title"])),  # a aspa fica fora da margem
         fonte=e(n["source"]), descricao=e((resumo or n["contexto"])[:160]), resumo=e(resumo), contexto=e(n["contexto"]),
         data=e(n["sortDate"]), dia=e("/".join(reversed(n["sortDate"].split("-")))))
 
@@ -279,6 +285,7 @@ def gerar(noticias, excluidas):
 if __name__ == "__main__":
     teste = pagina({"id": "auto-0000000000", "url": "https://x.pt/?a=1&b=2", "title": "<b>", "source": "X", "sortDate": "2026-01-02", "contexto": "c"})
     assert "<b>" not in teste and "&lt;b&gt;" in teste and "a=1&amp;b=2" in teste and "02/01/2026" in teste
+    assert aspas('"Um" e (“dois") e "três') == "“Um” e (“dois”) e “três”"
     assert chave_filme("Balas & Bolinhos") == "balas-e-bolinhos" and chave_filme("Aniki Bóbó") == "aniki-bobo"
     assert dias("2026-12-26", "2027-01-06") == "26 de dezembro de 2026 a 6 de janeiro de 2027" and dias("2027-01-05", "2027-01-29") == "5 a 29 de janeiro de 2027"
     try:
