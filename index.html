@@ -3889,6 +3889,7 @@ const aspas = t => {
   t = String(t || "").replace(/(^|[\s([—–])["“”]/g, "$1“").replace(/"/g, "”");
   return t.lastIndexOf("“") > t.lastIndexOf("”") ? t + "”" : t;
 };
+const lerDados = txt => JSON.parse(txt, (_, v) => typeof v === "string" ? aspas(v) : v);
 console.assert(aspas('"Um" e (“dois") e "três') === "“Um” e (“dois”) e “três”", "aspas");
 
 function esc(str) {
@@ -6452,20 +6453,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const dataCurta = iso => { const [a, m, d] = iso.split("-"); return `${d} ${MESES[m - 1].slice(0, 3)} ${a}`; };
   console.assert(dataCurta("2026-12-07") === "07 Dez 2026", "dataCurta");
   const pronta = new Promise(r => document.addEventListener("DOMContentLoaded", r)); // só depois de se saber que página se vai abrir
-  Promise.all([PEDIDOS.filmes, pronta]).then(([txt]) => txt && juntarFilmes(JSON.parse(txt))).catch(e => console.warn("filmes.json:", e));
+  Promise.all([PEDIDOS.filmes, pronta]).then(([txt]) => txt && juntarFilmes(lerDados(txt))).catch(e => console.warn("filmes.json:", e));
   const mostrar = () => { fotosNoticias = true; if (desenhado) renderArtigos(); };
   const load = async pedido => {
     try {
       const txt = await pedido;
-      const found = JSON.parse(txt);
+      const found = lerDados(txt);
       if (txt === seenData || !found.length) return;
       seenData = txt;
       const items = found.filter(n => /^https:\/\//.test(n.url)).map(n => ({
-        id: n.id, title: aspas(n.title), excerpt: aspas((n.resumo || [])[0]) || "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
+        id: n.id, title: n.title, excerpt: (n.resumo || [])[0] || "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
         date: dataCurta(n.sortDate), sortDate: n.sortDate,
         section: !n.section || n.section === "Festivais" ? "Cinema" : n.section, category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português",
         ptSub: n.section !== "Festivais" ? "" : /premi|oscar|goya|nomea/.test(semAcentos(n.title)) ? "Prémios" : "Festivais", readTime: "1 min", fig: "", img: /^https:\/\//.test(n.img) ? n.img : "", fotoPropria: /^https:\/\//.test(n.img), imgCredit: "Foto: " + (n.credito || n.source),
-        sourcePoints: (n.resumo || []).map(aspas), analysis: aspas(n.contexto), auto: true }));
+        sourcePoints: n.resumo || [], analysis: n.contexto || "", auto: true }));
       // notícias sem imagem própria: fotografias do arquivo, escolhidas pelo tema do título
       // (cada entrada: palavras do título e os ids dos artigos cujas fotografias servem esse tema)
       const BANCO = [
