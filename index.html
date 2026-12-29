@@ -65,6 +65,7 @@ const PEDIDOS = { noticias: pedir("noticias.json"), filmes: pedir("filmes.json")
   --accent-texto: var(--accent);
   --accent-soft: rgba(122, 28, 28, 0.08);
   --img-border: #4a1212;
+  --sombra: 74, 18, 18;
   --vermelho: #c22f2a;
   --kw: #8b1a1a;
   --invert-bg: #111110;
@@ -92,6 +93,7 @@ html[data-theme="dark"] {
   --accent-texto: #d9605a;
   --accent-soft: rgba(184, 50, 50, 0.14);
   --img-border: #7a2323;
+  --sombra: 0, 0, 0; /* vermelho sobre preto pareceria luz */
   --kw: #c9605a;
   --invert-bg: #efeee8;
   --invert-ink: #0a0a09;
@@ -186,7 +188,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* sempre no topo: ao fazer scroll fica só a faixa de baixo (o top é calculado em initScrollDynamics) */
 .masthead { position: sticky; top: 0; z-index: 900; background: var(--vermelho); color: #fff; }
-.masthead.colado { box-shadow: 0 6px 20px rgba(0, 0, 0, .22); }
+.masthead.colado { box-shadow: 0 6px 20px rgba(var(--sombra), .22); }
 /* o que recebe o foco do teclado não fica escondido atrás do topo preso */
 main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-margin-top: var(--faixa, 60px); }
 .masthead :focus-visible { outline-color: #fff; }
@@ -243,7 +245,7 @@ main :where(a, button, input, select, textarea, summary, [tabindex]) { scroll-ma
   display: none; position: absolute; left: 0; right: 0; top: 100%;
   max-height: calc(100dvh - 130px); overflow-y: auto; overscroll-behavior: contain;
   padding: 14px var(--pad) 18px; background: var(--surface); color: var(--ink);
-  border-bottom: 2px solid var(--rule); box-shadow: 0 18px 32px rgba(0, 0, 0, .25);
+  border-bottom: 2px solid var(--rule); box-shadow: 0 18px 32px rgba(var(--sombra), .25);
 }
 .mobile-drawer :focus-visible { outline-color: var(--accent); }
 .mobile-drawer.is-open { display: block; }
@@ -363,6 +365,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .home-band { margin-top: 46px; }
 .editorial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 34px; }
 .editorial-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.aspa { margin-left: -.3em; } /* a aspa fica fora da margem e a primeira letra alinha */
 .entry { border-top: 1px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; transition: transform 0.25s ease; }
 .entry:hover { transform: translateY(-3px); }
 .entry .media { margin-bottom: 12px; }
@@ -925,7 +928,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   padding: 10px 13px;
   font-size: 12.5px;
   line-height: 1.42;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 32px rgba(var(--sombra), 0.45);
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.15s ease, transform 0.15s ease;
@@ -1175,7 +1178,7 @@ body.modal-open .pulse-dot { animation-play-state: paused; } /* a piscar por tr�
 .modal-sheet {
   position: relative; width: min(100%, 880px); max-height: 90dvh; overflow-y: auto; overflow-x: hidden;
   padding: 0; margin: 0; background: var(--bg); color: var(--ink); border: 1px solid var(--rule-light);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65); transform: translateY(28px) scale(0.97);
+  box-shadow: 0 28px 80px rgba(var(--sombra), 0.65); transform: translateY(28px) scale(0.97);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); -webkit-overflow-scrolling: touch;
 }
 .modal-backdrop.is-open .modal-sheet { transform: translateY(0) scale(1); }
@@ -1238,7 +1241,7 @@ body.modal-open .pulse-dot { animation-play-state: paused; } /* a piscar por tr�
   border: 2px solid var(--rule);
   box-shadow:
     0 0 0 1px var(--accent),
-    0 14px 36px rgba(0, 0, 0, 0.48),
+    0 14px 36px rgba(var(--sombra), 0.48),
     inset 0 0 18px rgba(255, 255, 255, 0.08);
 }
 .loupe-lens.is-visible {
@@ -2164,7 +2167,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 }
 /* ==================== MENU DE 5 PORTAS ==================== */
 .barra-baixo { display: none; }
-.folha { position: fixed; z-index: 945; width: 560px; max-width: calc(100vw - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 22px 12px; background: var(--bg); color: var(--ink); border-top: 6px solid var(--vermelho); box-shadow: 0 18px 40px rgba(0,0,0,.28); visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.97); transition: opacity .15s cubic-bezier(.23,1,.32,1), transform .15s cubic-bezier(.23,1,.32,1), visibility 0s .15s; }
+.folha { position: fixed; z-index: 945; width: 560px; max-width: calc(100vw - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 22px 12px; background: var(--bg); color: var(--ink); border-top: 6px solid var(--vermelho); box-shadow: 0 18px 40px rgba(var(--sombra),.28); visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.97); transition: opacity .15s cubic-bezier(.23,1,.32,1), transform .15s cubic-bezier(.23,1,.32,1), visibility 0s .15s; }
 .folha.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .2s cubic-bezier(.23,1,.32,1), transform .2s cubic-bezier(.23,1,.32,1); }
 .folha { overflow-x: hidden; }
 .folha > div { transition: opacity .2s cubic-bezier(.23,1,.32,1), translate .25s cubic-bezier(.23,1,.32,1); }
@@ -3882,6 +3885,8 @@ const VIEW_TITLES = {
 // email público do site: aparece em "Sobre e contacto" quando preenchido
 const CONTACTO_EMAIL = "geral@cineportugal.pt";
 
+const titulo = t => esc(t).replace(/^(&quot;|“)/, '<span class="aspa">$1</span>');
+
 function esc(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -3947,7 +3952,7 @@ function renderEntry(a) {
           <span class="meta-cat">${esc(a.section || a.category)}</span>
           <span>${esc(a.date)}</span>
         </div>
-        <h3>${esc(a.title)}</h3>
+        <h3>${titulo(a.title)}</h3>
         <p>${esc(a.excerpt)}</p>
       </button>
     </article>
@@ -4315,7 +4320,7 @@ function renderHome() {
       <article class="hero-lead">
         <button type="button" class="story-click" data-article="${esc(lead.id)}">
           ${renderMedia(lead, "ratio-wide", true)}
-          <h2>${esc(lead.title)}</h2>
+          <h2>${titulo(lead.title)}</h2>
           <div class="meta-line">
             <span class="meta-cat">${esc(etiqueta)}</span>
             <span>${esc(lead.date)}</span>
@@ -4333,7 +4338,7 @@ function renderHome() {
                 <span class="meta-cat">${esc(a.section)}</span>
                 <span>${esc(a.date)}</span>
               </div>
-              <h2>${esc(a.title)}</h2>
+              <h2>${titulo(a.title)}</h2>
               <p>${esc(a.excerpt)}</p>
             </button>
           </div>
@@ -5428,7 +5433,7 @@ function openModal(type, id) {
         <span>${esc(a.date)}</span>
         <span>${esc(a.readTime)} de leitura</span>
       </div>
-      <h1 class="article-title">${esc(a.title)}</h1>
+      <h1 class="article-title">${titulo(a.title)}</h1>
       ${a.auto ? "" : `<p class="article-deck">${esc(a.excerpt)}</p>`}
       ${renderMedia(a, "ratio-wide", true, true)}
       ${pointsHtml ? `<div class="article-section">
@@ -6483,6 +6488,8 @@ document.addEventListener("DOMContentLoaded", () => {
       ALL_ARTICLES = [...own, ...items];
       mostrar(); window.refreshWheel();
       if (desenhado && !activeModalType && location.hash.startsWith("#artigo/")) abrirEndereco(); // ligação para uma notícia automática
+      const antiga = /^#artigo\/(auto-[0-9a-f]{10})$/.exec(location.hash);
+      if (antiga && !items.some(n => n.id === antiga[1])) location.replace("/noticias/" + antiga[1]); // já saiu da lista: fica a página própria, ou o aviso de que não existe
     } catch (e) { console.warn("noticias.json:", e); }
     finally { if (!fotosNoticias) mostrar(); } // sem notícias novas, ficam as que vêm na página
   };

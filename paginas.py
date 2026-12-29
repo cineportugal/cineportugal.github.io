@@ -42,7 +42,7 @@ MODELO = """<!DOCTYPE html>
 <body>
 {topo}
 <main>
-<h1>{titulo}</h1>
+<h1>{cabeca}</h1>
 <p class="meta"><time datetime="{data}">{dia}</time> · {fonte}</p>
 <blockquote cite="{url}">{resumo}</blockquote>
 <p><a href="{url}" rel="noopener">Ler o artigo completo em {fonte} ↗</a></p>
@@ -61,6 +61,7 @@ def pagina(n):
     resumo = " ".join(n.get("resumo") or [])
     return MODELO.format(
         topo=TOPO, fundo=FUNDO,         id=n["id"], site=SITE, endereco=f"{SITE}/noticias/{n['id']}", url=e(n["url"]), titulo=e(n["title"]),
+        cabeca=re.sub("^(&quot;|“)", r'<span class="aspa">\1</span>', e(n["title"])),  # a aspa fica fora da margem
         fonte=e(n["source"]), descricao=e((resumo or n["contexto"])[:160]), resumo=e(resumo), contexto=e(n["contexto"]),
         data=e(n["sortDate"]), dia=e("/".join(reversed(n["sortDate"].split("-")))))
 
@@ -268,6 +269,10 @@ def gerar(noticias, excluidas):
                                       + "".join(f"<url><loc>{u}</loc></url>\n" for u in fixas)
                                       + "".join(f"<url><loc>{u}</loc>{f'<lastmod>{dia[1]}</lastmod>' if dia else ''}</url>\n" for u, dia in artigos) + "</urlset>\n", encoding="utf-8")
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    # a Cloudflare e o GitHub mostram-na em qualquer endereço que não exista, por isso as ligações partem da raiz
+    (RAIZ / "404.html").write_text(re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', simples("Página não encontrada", "Este endereço não existe no CinePortugal.", "",
+        "<h1>Esta página não existe</h1>\n<p>O endereço pode ter uma gralha, ou a página já não está no site.</p>\n"
+        '<p>Procura o que querias nas <a href="../#noticias">notícias</a>, nos <a href="../filmes/">filmes</a> ou nos <a href="../festivais/">festivais</a>, ou volta ao <a href="../">início</a>.</p>\n')).replace('"../', '"/'), encoding="utf-8")
     return len(artigos)
 
 
