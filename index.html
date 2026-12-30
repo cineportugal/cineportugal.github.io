@@ -296,9 +296,9 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .fest-link, .sabia-fim :is(a, button), .event-note button, .sessoes li a { position: relative; }
 .fest-link::after, .sabia-fim :is(a, button)::after, .event-note button::after, .sessoes li a::after { content: ""; position: absolute; inset: -8px -6px; }
 .linha-toda { grid-column: 1 / -1; }
-.ver-mais { display: block; width: 100%; margin-top: 22px; padding: 14px 18px; border: 2px solid var(--rule); color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-align: center; text-transform: uppercase; transition: background-color .15s ease, color .15s ease; }
+.ver-mais { display: block; width: 100%; margin-top: 22px; padding: 14px 18px; border: 2px solid var(--rule); color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-align: center; text-transform: uppercase; transition: background-color .15s ease, color .15s ease, transform .15s ease; }
 .ver-mais.linha-toda { margin-top: 0; }
-.ver-mais:active { background: var(--ink); color: var(--bg); }
+.ver-mais:active { background: var(--ink); color: var(--bg); transform: scale(.97); }
 @media (hover: hover) { .ver-mais:hover { background: var(--ink); color: var(--bg); } }
 /* o iPhone faz zoom sozinho em campos com letra abaixo de 16px */
 @media (hover: none) { #globalSearchInput, #mobileSearchInput { font-size: 16px; } }
@@ -1926,6 +1926,11 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 @keyframes muda-fica { to { transform: translateY(-8vh); filter: brightness(.5); } }
 @keyframes muda-entra { from { transform: translateY(calc(100% - var(--topo))); } }
 .muda .view.is-active .reveal { transition: none; opacity: 1; transform: none; }
+/* "Ver mais": a página nasce do próprio botão e abre até encher o ecrã; a de trás recua */
+.muda.cresce::view-transition-old(root) { animation: cresce-fica .5s cubic-bezier(.32,.72,0,1) both; }
+.muda.cresce::view-transition-new(root) { animation: cresce-abre .5s cubic-bezier(.32,.72,0,1) both; }
+@keyframes cresce-fica { to { transform: scale(.95); filter: brightness(.55); } }
+@keyframes cresce-abre { from { clip-path: var(--de); } to { clip-path: inset(var(--topo) 0 0 0); } }
 .dc-desce::view-transition-old(root), .dc-desce::view-transition-new(root) { mix-blend-mode: normal; animation: dc-sobe .8s cubic-bezier(.32,.04,.15,1) both; }
 .dc-desce::view-transition-new(root) { animation-name: dc-chega; clip-path: inset(var(--topo) 0 0 0); }
 @keyframes dc-sobe { to { transform: translateY(calc(var(--topo) - 100%)); } }
@@ -5936,17 +5941,20 @@ function cabecalhoInteiro() {
   cab.querySelector(".mini-logo").getAnimations().forEach(a => a.finish());
 }
 let entradas = 0;
-function entrarPagina(v) { // o filme e a Caderneta já têm a sua passagem
+function entrarPagina(v, botao) { // o filme e a Caderneta já têm a sua passagem
   if (v === vista || v === "filme" || vista === "filme" || !document.startViewTransition) return openView(v);
   const raiz = document.documentElement, vez = ++entradas;
   raiz.classList.add("muda");
+  const b = botao?.getBoundingClientRect(); // medido antes de a página mudar
+  raiz.classList.toggle("cresce", !!b);
+  if (b) raiz.style.setProperty("--de", `inset(${b.top}px ${raiz.clientWidth - b.right}px ${innerHeight - b.bottom}px ${b.left}px)`);
   document.startViewTransition(() => {
     openView(v);
     cabecalhoInteiro();
     const main = document.querySelector("main");
     [main, main.querySelector(".view.is-active")].forEach(x => x.getAnimations().forEach(a => a.finish())); // a página chega inteira, sem aparecer aos poucos
     raiz.style.setProperty("--topo", `${Math.max(0, main.getBoundingClientRect().top)}px`);
-  }).finished.finally(() => { if (vez === entradas) raiz.classList.remove("muda"); });
+  }).finished.finally(() => { if (vez === entradas) raiz.classList.remove("muda", "cresce"); });
 }
 function openView(viewName) {
   if (!Object.hasOwn(VIEW_TITLES, viewName)) viewName = "inicio";
@@ -6067,7 +6075,7 @@ document.addEventListener("click", e => {
     return;
   }
   const viewBtn = e.target.closest("[data-view]");
-  if (viewBtn && !(viewBtn.href && (e.ctrlKey || e.metaKey || e.shiftKey))) { e.preventDefault(); entrarPagina(viewBtn.dataset.view); return; }
+  if (viewBtn && !(viewBtn.href && (e.ctrlKey || e.metaKey || e.shiftKey))) { e.preventDefault(); entrarPagina(viewBtn.dataset.view, viewBtn.matches(".ver-mais") ? viewBtn : null); return; }
 });
 
 document.getElementById("modalCloseBtn")?.addEventListener("click", closeModal);
