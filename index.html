@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#c22f2a">
+<meta name="theme-color" content="#d00608">
 <meta name="description" content="Filmes portugueses para descobrir e onde os ver, estreias nos cinemas, festivais e agenda, um jogo por dia e notícias do cinema português.">
 <title>CinePortugal — Cinema português: filmes, estreias, festivais e notícias</title>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
@@ -61,12 +61,12 @@ const PEDIDOS = { noticias: pedir("noticias.json"), filmes: pedir("filmes.json")
   --muted: #5f5d57;
   --rule: #0f0f0e;
   --rule-light: #d9d6cf;
-  --accent: #7a1c1c;
+  --accent: #8e0408;
   --accent-texto: var(--accent);
   --accent-soft: rgba(122, 28, 28, 0.08);
   --img-border: #4a1212;
   --sombra: 74, 18, 18;
-  --vermelho: #c22f2a;
+  --vermelho: #d00608;
   --kw: #8b1a1a;
   --invert-bg: #111110;
   --invert-ink: #f3f2ed;
@@ -89,8 +89,8 @@ html[data-theme="dark"] {
   --muted: #95938b;
   --rule: #e4e2da;
   --rule-light: #2b2a27;
-  --accent: #b83232;
-  --accent-texto: #d9605a;
+  --accent: #c4121a;
+  --accent-texto: #ff5a50;
   --accent-soft: rgba(184, 50, 50, 0.14);
   --img-border: #7a2323;
   --sombra: 0, 0, 0; /* vermelho sobre preto pareceria luz */
@@ -355,7 +355,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-family: var(--font-display); font-size: clamp(1.9rem, 2.9vw, 2.7rem); font-weight: 750;
   font-stretch: 77%; line-height: 1.02; text-transform: uppercase; transition: background-color .2s ease;
 }
-.hero-lead .story-click:hover h2 { background: #a82824; }
+.hero-lead .story-click:hover h2 { background: #a80004; }
 .hero-lead p { margin: 0; font-size: 17px; color: var(--ink-soft); max-width: 62ch; }
 .hero-rail { padding-left: clamp(18px, 2.5vw, 30px); display: flex; flex-direction: column; }
 .rail-label {
@@ -456,7 +456,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 .ev-seguir { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0 0 30px; }
 .ev-seguir .fest-poster { min-height: 170px; }
 .ev-seguir .fest-name { font-size: 1.75rem; }
-.bilhete.z-Norte { --cor: #1f3a5f; } .bilhete.z-Centro { --cor: #7a1c1c; } .bilhete.z-Sul { --cor: #6b4a14; } .bilhete.z-Ilhas { --cor: #17494d; } .bilhete.z-Fora { --cor: #3f2a52; }
+.bilhete.z-Norte { --cor: #1f3a5f; } .bilhete.z-Centro { --cor: #8e0408; } .bilhete.z-Sul { --cor: #6b4a14; } .bilhete.z-Ilhas { --cor: #17494d; } .bilhete.z-Fora { --cor: #3f2a52; }
 .ag-meses { columns: 2; column-gap: 34px; margin-top: 4px; }
 .ag-mes { break-inside: avoid; margin-bottom: 24px; }
 .ag-mes h3 { margin: 0; padding-bottom: 6px; border-bottom: 2px solid var(--rule); font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; }
@@ -768,7 +768,7 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  background: #b83232;
+  background: #c4121a;
   color: #efeee8;
   padding: 3px 7px;
 }
@@ -1395,7 +1395,7 @@ main:focus { outline: none; }
 @property --muted { syntax: "<color>"; inherits: true; initial-value: #5f5d57; }
 @property --rule { syntax: "<color>"; inherits: true; initial-value: #0f0f0e; }
 @property --rule-light { syntax: "<color>"; inherits: true; initial-value: #d9d6cf; }
-@property --accent { syntax: "<color>"; inherits: true; initial-value: #7a1c1c; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #8e0408; }
 @property --accent-soft { syntax: "<color>"; inherits: true; initial-value: rgba(122, 28, 28, 0.08); }
 @property --img-border { syntax: "<color>"; inherits: true; initial-value: #4a1212; }
 @property --invert-bg { syntax: "<color>"; inherits: true; initial-value: #111110; }
@@ -1472,12 +1472,12 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
 .novo { margin-left: 5px; padding: 2px 4px; vertical-align: top; background: var(--vermelho); color: #fff; font: 700 8.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .jg-so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .jg-titulo { display: block; margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 60%; text-transform: uppercase; line-height: .92; }
-.jg-vermelho { position: relative; overflow: hidden; background: #7a1c1c; color: #fff; }
+.jg-vermelho { position: relative; overflow: hidden; background: #8e0408; color: #fff; }
 .jg-vermelho::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 215deg at 100% 0, transparent 0 8deg, rgba(255,255,255,.13) 8deg 30deg, transparent 30deg); pointer-events: none; }
 button.jg-vermelho:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
 .jg-canhoto { position: relative; color: var(--ink); }
 .jg-canhoto::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: -7px; height: 14px; background: radial-gradient(circle, var(--bg) 5px, transparent 5.5px) 0 0 / 22px 14px space no-repeat; }
-.jg-cta { min-height: 40px; padding: 0 16px; background: #7a1c1c; color: #fff; font: 700 12px var(--font-body); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.jg-cta { min-height: 40px; padding: 0 16px; background: #8e0408; color: #fff; font: 700 12px var(--font-body); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
 .jg-lk { min-height: 40px; font: 700 11.5px var(--font-body); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
 .jg-lk:hover { color: var(--accent-texto); }
 .jg-meta { margin: 6px 0 0; font: 700 12.5px var(--font-body); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
@@ -1620,7 +1620,7 @@ html[data-theme="dark"] .jg-carimbo { color: #4cc38a; }
 .sem-foto .media-fallback strong, .ff-foto .media-fallback strong { display: none; }
 .sem-cred { position: absolute; z-index: 2; top: 4px; right: 4px; padding: 3px 9px; background: rgba(0,0,0,.66); color: #fff; font: 400 10px var(--font-mono); }
 .sem-bloco { position: absolute; z-index: 2; left: 0; bottom: 0; width: calc(100% - 26px); padding: 14px 18px; background: var(--vermelho); color: #fff; transition: background-color .2s ease; }
-.sem-foto:hover .sem-bloco { background: #a82824; }
+.sem-foto:hover .sem-bloco { background: #a80004; }
 .larga .sem-bloco { width: 47%; }
 .sem-tag { display: block; margin-bottom: 5px; font: 700 12.5px var(--font-body); }
 .sem-bloco strong, .sem-cheio strong { display: block; font: 800 2rem/.94 var(--font-display); font-stretch: 66%; text-transform: uppercase; }
@@ -1680,14 +1680,14 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 .dc-foto .media-fallback strong { display: none; }
 .dc-casa .media-frame { aspect-ratio: 3 / 2; }
 .dc-bloco { position: relative; z-index: 2; display: block; width: fit-content; max-width: calc(100% - 26px); margin-top: -30px; padding: 16px 26px 16px 18px; background: var(--vermelho); color: #fff; transition: background-color .2s ease; }
-.dc-foto:hover .dc-bloco { background: #a82824; }
+.dc-foto:hover .dc-bloco { background: #a80004; }
 .dc-bloco strong { display: block; font: 800 2.35rem/.98 var(--font-display); font-stretch: 62%; text-transform: uppercase; text-wrap: balance; }
 .dc-bloco > span { display: block; margin-top: 8px; font: 700 14px/1.3 var(--font-body); }
 .dc-ir { margin-top: 14px; }
 .dc-ir .jg-cta { width: 100%; min-height: 54px; padding: 0 22px; background: var(--vermelho); font-size: 14.5px; transform-origin: 85% 0; }
 .dc-ir .on { animation: dc-balanca 1.9s ease-in-out; }
 @keyframes dc-balanca { 0%, 100% { transform: rotate(0); } 18% { transform: translateY(4px) rotate(-1.3deg); } 40% { transform: rotate(.8deg); } 62% { transform: rotate(-.4deg); } 82% { transform: rotate(.15deg); } }
-.dc-ir .jg-cta:hover { background: #a82824; }
+.dc-ir .jg-cta:hover { background: #a80004; }
 
 /* a página: cenas de um lado ao outro do ecrã. Um só risco atravessa-as todas e, em cada uma, transforma-se num desenho */
 #view-desculpa { --lado: max(var(--pad), calc(50vw - var(--max) / 2 + var(--pad))); margin-block: calc(-1 * clamp(24px, 3.6vw, 44px)) -64px; animation: none; }
@@ -1718,10 +1718,10 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-abre h1 { grid-column: 1 / -1; }
 .cx-abre .dc-texto { max-width: 47vw; margin: 34px 0 0; font-size: 19px; }
 .cx-pergunta { height: 200px; margin-top: 30px; }
-.cx-fim { --fundo: #c22f2a; --letra: #fff; --risco: #ffe14d; padding-bottom: 76px; }
+.cx-fim { --fundo: #d00608; --letra: #fff; --risco: #ffe14d; padding-bottom: 76px; }
 .cx-play { width: 118px; height: 124px; margin: 56px 26px 0 auto; }
 .cx-fim .jg-accoes { margin-top: 34px; }
-.cx-fim .jg-cta { min-height: 52px; background: #fff; color: #7a1c1c; font-size: 14px; }
+.cx-fim .jg-cta { min-height: 52px; background: #fff; color: #8e0408; font-size: 14px; }
 .cx-fim .jg-cta:last-child { background: transparent; color: #fff; border: 2px solid #fff; }
 /* 1. parado? o risco é um coração a bater, e a lagosta senta-se em cima da cena seguinte */
 .cx-mutant-blast { --fundo: #0f0f0e; --letra: #f3f2ed; z-index: 1; padding-bottom: 0; }
@@ -1802,7 +1802,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-selo { position: absolute; z-index: 2; right: 14px; bottom: -26px; margin: 0; padding: 10px 16px 12px; border: 5px solid var(--vermelho); background: var(--fundo); color: var(--vermelho); font: 800 1.6rem/.96 var(--font-display); font-stretch: 66%; text-transform: uppercase; text-align: center; transform: rotate(-5deg); opacity: 0; }
 .viva .cx-selo { opacity: 1; animation: jg-carimbo .65s .9s cubic-bezier(.2,1.2,.3,1) both; }
 .cx-chamada { position: relative; height: 96px; margin: 54px 0 0; }
-.cx-chamada svg { position: absolute; z-index: 1; right: 0; top: 0; width: 132px; height: 96px; overflow: visible; fill: #c22f2a; }
+.cx-chamada svg { position: absolute; z-index: 1; right: 0; top: 0; width: 132px; height: 96px; overflow: visible; fill: #d00608; }
 .vejo .cx-chamada svg { animation: cx-toca 2.8s infinite ease-in-out; }
 @keyframes cx-toca { 0%, 52%, 100% { transform: rotate(-14deg); } 6% { transform: rotate(-19deg) translateY(-3px); } 13% { transform: rotate(-9.5deg); } 20% { transform: rotate(-18deg) translateY(-2px); } 27% { transform: rotate(-10.5deg); } 34% { transform: rotate(-16.5deg) translateY(-1px); } 43% { transform: rotate(-12.5deg); } }
 /* 8. passam os tanques, e o risco dá um cravo */
@@ -1813,7 +1813,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-cravo { position: absolute; left: 6px; bottom: 40px; width: 104px; height: 390px; }
 .cx-capitaes-de-abril > .cx-texto { margin-left: 104px; min-height: 345px; } /* o cravo cabe inteiro ao lado */
 .cx-capitaes-de-abril .cx-resposta { font-size: 2.7rem; }
-.petalas { fill: #c22f2a; stroke: none; opacity: 0; transform: scale(.1); transform-box: fill-box; transform-origin: 50% 85%; transition: opacity .3s, transform 1s cubic-bezier(.2,1.25,.3,1); }
+.petalas { fill: #d00608; stroke: none; opacity: 0; transform: scale(.1); transform-box: fill-box; transform-origin: 50% 85%; transition: opacity .3s, transform 1s cubic-bezier(.2,1.25,.3,1); }
 .petalas.on { opacity: 1; transform: none; }
 .forma { stroke: none; opacity: 0; transform: scale(.05); transition: opacity .2s, transform .9s cubic-bezier(.2,1.35,.3,1); }
 .forma.on { opacity: 1; transform: none; }
@@ -1825,7 +1825,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .cx-giz { position: relative; height: 178px; margin: 40px 46px 6px 0; }
 .cx-giz b { position: absolute; padding: 3px 9px 4px; background: #ffe14d; color: #0f0f0e; font: 800 1.3rem/1 var(--font-display); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); }
 .cx-tarja { display: flex; align-items: center; gap: 10px; margin-top: 14px; font: 800 1.75rem/1 var(--font-display); font-stretch: 68%; text-transform: uppercase; text-align: left; }
-.cx-tarja span { position: relative; padding: 5px 10px 6px; background: #c22f2a; }
+.cx-tarja span { position: relative; padding: 5px 10px 6px; background: #d00608; }
 .cx-tarja span::after { content: ""; position: absolute; inset: 0; background: #0f0f0e; transition: transform .45s cubic-bezier(.65,0,.35,1); transform-origin: 100% 0; }
 .cx-tarja[aria-expanded="true"] span::after { transform: scaleX(0); }
 /* 10. a fila para a bilheteira: 278 pontos, um por cada mil pessoas */
@@ -2233,16 +2233,17 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .muda :is(.folha, .folha-veu) { transition: none; }
 /* Compositing: luz, verniz e papel. Tudo parado, para não pesar. */
 :root { --grain-opacity: .12; --luz: radial-gradient(90% 60% at 50% 0%, rgba(255, 214, 170, .26), transparent 70%), radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(122, 28, 28, .16)); }
-html[data-theme="dark"] { --grain-opacity: .1; --luz: radial-gradient(90% 60% at 50% 0%, rgba(194, 47, 42, .22), transparent 70%), radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 0, .5)); }
+html[data-theme="dark"] { --letras: linear-gradient(170deg, #ff8070, #ff3b30 52%, #d41016); --grain-opacity: .1; --luz: radial-gradient(90% 60% at 50% 0%, rgba(194, 47, 42, .22), transparent 70%), radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 0, .5)); }
 body::after { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: var(--luz); }
-:root { --vermelho: #d00608; --tinta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncG type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncB type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root { --vermelho: #d00608; --letras: linear-gradient(170deg, #d4080a, #96030a 52%, #4a0004); --tinta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncG type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncB type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 :is(.masthead, .hero-lead h2, .hero-lead .story-click:hover h2, .article-title, .filter-btn.is-active, .chart-toggle-btn.is-active, .jg-cta, .dc-bloco, .sem-bloco, .sem-capa, .gt-vermelha .gt-verso, .cx-num, .ff-nome, .rtp-grelha em, .jg-vermelho) {
   background-color: #b00408;
   background-image: var(--tinta), linear-gradient(112deg, transparent 40%, rgba(255, 26, 34, .6) 51%, transparent 63%), radial-gradient(110% 130% at 12% 0%, #ee0508, transparent 60%), linear-gradient(158deg, #d20407 0%, #9d0208 45%, #2e0004 100%);
   background-blend-mode: soft-light, normal, normal, normal;
 }
 :is(.jg-vermelho, .jg-ticket .jg-cta) { background-color: #7d0508; background-image: var(--tinta), linear-gradient(112deg, transparent 40%, rgba(255, 50, 30, .4) 51%, transparent 63%), linear-gradient(158deg, #b80a0d 0%, #6e0308 55%, #2b0003 100%); }
-.hero-lead h2 { --kw: #ffd3c9; }
+:is(.dc-casa > h2, :is(h1, h2, h3, h4) .kw, .fact-num, .conta strong) { background-image: var(--letras); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:is(.hero-lead h2, .article-title) .kw { background-image: none; color: #ffd3c9; }
 .hero-lead h2, .dc-bloco, .jg-cta, .article-title, .sem-bloco { box-shadow: inset 0 1px 0 rgba(255, 150, 120, .55), inset 0 -18px 30px -20px rgba(0, 0, 0, .6), 0 14px 26px -12px rgba(var(--sombra), .75); }
 .media-frame { box-shadow: 0 18px 32px -18px rgba(var(--sombra), .6); }
 
@@ -3063,7 +3064,7 @@ const BASE_ARTICLES = [
 /* ==================== FESTIVAIS PORTUGUESES ==================== */
 // em JSON, uma linha por festival: o paginas.py também os lê. ed = edição de 2026; v = vencedores de 2026; busca = como aparece nas notícias
 const FESTIVALS = [
-  {"name": "IndieLisboa", "city": "Lisboa", "region": "Lisboa", "zona": "Centro", "type": "Principal", "genero": "Autor", "when": "29 abr – 9 mai 2027", "inicio": "2027-04-29", "fim": "2027-05-09", "meses": [4, 5], "desde": 2004, "ed": 23, "cor": "#7a1c1c", "local": "Cinema São Jorge e outras salas, Lisboa", "desc": "Festival generalista que cruza ficção, documentário, animação e cinema experimental, com forte destaque para novas obras portuguesas.", "mais": "Competição Internacional e Competição Nacional, para longas e curtas, e a secção IndieJúnior para os mais novos. A abertura costuma ser no Cinema São Jorge, com sessões em várias salas da cidade.", "n": "Mais de 32 mil espectadores em 2026, acima do total de 2025.", "v": [["Melhor longa", "Barrio Triste", "Stillz"], ["Melhor longa portuguesa", "Cochena", "Diogo Allen"], ["Melhor curta", "How to Catch a Butterfly", "Kiriko Mechanicus"], ["Melhor curta portuguesa", "A Solidão dos Lagartos", "Inês Nunes"], ["Melhor realização portuguesa", "A Providência e a Guitarra", "João Nicolau"]], "fonte": ["Cinema Sétima Arte", "https://www.cinema7arte.com/indielisboa-2026-ja-sao-conhecidos-os-filmes-vencedores-desta-edicao/"], "url": "https://indielisboa.com"},
+  {"name": "IndieLisboa", "city": "Lisboa", "region": "Lisboa", "zona": "Centro", "type": "Principal", "genero": "Autor", "when": "29 abr – 9 mai 2027", "inicio": "2027-04-29", "fim": "2027-05-09", "meses": [4, 5], "desde": 2004, "ed": 23, "cor": "#8e0408", "local": "Cinema São Jorge e outras salas, Lisboa", "desc": "Festival generalista que cruza ficção, documentário, animação e cinema experimental, com forte destaque para novas obras portuguesas.", "mais": "Competição Internacional e Competição Nacional, para longas e curtas, e a secção IndieJúnior para os mais novos. A abertura costuma ser no Cinema São Jorge, com sessões em várias salas da cidade.", "n": "Mais de 32 mil espectadores em 2026, acima do total de 2025.", "v": [["Melhor longa", "Barrio Triste", "Stillz"], ["Melhor longa portuguesa", "Cochena", "Diogo Allen"], ["Melhor curta", "How to Catch a Butterfly", "Kiriko Mechanicus"], ["Melhor curta portuguesa", "A Solidão dos Lagartos", "Inês Nunes"], ["Melhor realização portuguesa", "A Providência e a Guitarra", "João Nicolau"]], "fonte": ["Cinema Sétima Arte", "https://www.cinema7arte.com/indielisboa-2026-ja-sao-conhecidos-os-filmes-vencedores-desta-edicao/"], "url": "https://indielisboa.com"},
   {"name": "Doclisboa", "city": "Lisboa", "region": "Lisboa", "zona": "Centro", "type": "Principal", "genero": "Documentário", "when": "Outubro (em 2026, 15 – 25)", "inicio": "", "fim": "", "meses": [10], "desde": 2002, "ed": 24, "cor": "#1f3a5f", "local": "Culturgest, São Jorge, Cinemateca e Cinema Ideal", "desc": "Referência internacional dedicada ao documentário e ao cinema do real, ocupando salas históricas como o Cinema São Jorge e a Culturgest.", "mais": "Organizado pela Apordoc, tem Competição Internacional e Competição Portuguesa e o Nebulae, espaço dedicado à indústria criado em 2019.", "n": "198 filmes de 51 países em 2026.", "v": [["Grande Prémio", "Car la Lune", "Éric Baudelaire"], ["Melhor filme português", "A Voz de Todos – Jornal do Fundão", "Manuel Mozos"], ["Melhor realização", "13 Alfinetes", "João Pedro Rodrigues e João Rui Guerra da Mata"]], "fonte": ["RTP / Lusa", "https://www.rtp.pt/noticias/cultura/filmes-de-eric-baudelaire-e-manuel-mozos-premiados-no-festival-doclisboa_n1774088"], "url": "https://doclisboa.org"},
   {"name": "Curtas Vila do Conde", "city": "Vila do Conde", "region": "Centro & Norte", "zona": "Norte", "type": "Principal", "genero": "Curtas", "when": "9 – 18 jul 2027", "inicio": "2027-07-09", "fim": "2027-07-18", "meses": [7], "desde": 1993, "ed": 34, "cor": "#17494d", "local": "Teatro Municipal de Vila do Conde", "desc": "Um dos mais prestigiados festivais europeus de curta-metragem, animação, cinema experimental e videoclipes.", "mais": "Ficção, animação, documentário e cinema experimental até 60 minutos, com secções próprias para os mais novos (Curtinhas) e para estudantes (Take One!).", "n": "244 filmes de 44 países em 2026.", "v": [["Grande Prémio", "Nothing Happens After Your Absence", "Ibrahim Omar"], ["Melhor filme português", "From Silence to Word", "João Pedro Barriga"], ["Prémio do público", "À quoi rêvent les Maknines", "Sarra Ryma"]], "fonte": ["Observador", "https://observador.pt/2026/07/25/filme-sobre-impacto-da-guerra-no-sudao-vence-grande-premio-internacional-de-vila-do-conde/"], "url": "https://festival.curtas.pt"},
   {"name": "Fantasporto", "city": "Porto", "region": "Porto", "zona": "Norte", "type": "Principal", "genero": "Terror e fantástico", "when": "26 fev – 7 mar 2027", "inicio": "2027-02-26", "fim": "2027-03-07", "meses": [2, 3], "desde": 1981, "ed": 46, "cor": "#3f2a52", "local": "Batalha Centro de Cinema, Porto", "desc": "Histórico festival de cinema fantástico, terror, autoral e internacional com base no Batalha Centro de Cinema.", "mais": "Competições de Cinema Fantástico, Semana dos Realizadores (Prémio Manoel de Oliveira), Orient Express, dedicada ao cinema asiático, e Prémio de Cinema Português.", "n": "Mais 20% de espectadores em 2026.", "v": [["Melhor filme", "The Dollmaker", "José Maria Cicala"], ["Melhor filme português", "Cativos", "Luís Alves"]], "fonte": ["RTP / Lusa", "https://www.rtp.pt/noticias/cultura/futuro-do-fantasporto-passa-por-mais-apoios-e-mais-salas_n1724336"], "url": "https://fantasporto.com"},
@@ -3077,7 +3078,7 @@ const FESTIVALS = [
   {"name": "Shortcutz Lisboa", "city": "Lisboa", "region": "Lisboa", "zona": "Centro", "type": "Independente", "genero": "Curtas", "when": "Terças às 21h (ano inteiro)", "inicio": "", "fim": "", "meses": [], "desde": 2010, "cor": "#111110", "local": "Sociedade Guilherme Cossoul, Rua Nova da Piedade 66", "desc": "Circuito semanal independente de curtas-metragens na Cossoul, ponto de encontro direto entre realizadores, técnicos e público.", "mais": "Três curtas por noite, duas delas em competição para Melhor Curta do Mês. A entrada é livre.", "busca": "Shortcutz", "url": "https://shortcutznetwork.com/lisboa/"},
   {"name": "HaHaArt Film Festival", "city": "Pombal", "region": "Centro & Norte", "zona": "Centro", "type": "Independente", "genero": "Comédia", "when": "Outubro (em 2026, 21 – 26)", "inicio": "", "fim": "", "meses": [10], "desde": 2022, "ed": 5, "cor": "#6b4a14", "local": "Pombal", "desc": "Festival de cinema dedicado à comédia em múltiplas formas, reunindo curtas e longas nacionais e internacionais.", "mais": "Organizado pelo Cineclube de Pombal com o Município. Só comédia: curtas até 40 minutos e longas a partir de 60.", "n": "Mais de 70 filmes em 2026.", "v": [["Melhor longa", "Óculos de Sol Pretos", "Pedro Ramalhete"], ["Melhor curta", "The End", "Niki Lindroth von Bahr"]], "fonte": ["Região de Leiria", "https://www.regiaodeleiria.pt/2026/10/niki-lindroth-von-bahr-e-pedro-ramalhete-vencem-hahaart-film-festival-em-pombal/"], "busca": "HaHaArt", "url": "https://hahaartfilmfestival.pt"},
   {"name": "Encontros de Cinema do Fundão", "city": "Fundão", "region": "Centro & Norte", "zona": "Centro", "type": "Independente", "genero": "Autor", "when": "Junho", "inicio": "", "fim": "", "meses": [6], "desde": 2010, "cor": "#2f4a35", "local": "A Moagem, Fundão", "desc": "Mostra intimista de cinema de autor que alia projeções a debates, concertos e oficinas no interior do país.", "mais": "Organizados pelo Cineclube Gardunha com o Município do Fundão, juntam projeções e conversas entre quem faz e quem vê.", "busca": "Encontros de Cinema do Fund", "url": "https://encontrosdecinemadofundao.cm-fundao.pt"},
-  {"name": "Maia International Film Festival", "city": "Maia", "region": "Centro & Norte", "zona": "Norte", "type": "Independente", "genero": "Autor", "when": "Abril / maio (em 2026, 29 abr – 2 mai)", "inicio": "", "fim": "", "meses": [4, 5], "desde": 2024, "ed": 3, "cor": "#7a1c1c", "local": "Fórum da Maia", "desc": "Festival dedicado à ficção, documentário e animação contemporânea, sediado no Fórum da Maia.", "mais": "É um dos mais jovens do circuito nacional.", "busca": "Maia International", "url": "https://maiaiff.com"},
+  {"name": "Maia International Film Festival", "city": "Maia", "region": "Centro & Norte", "zona": "Norte", "type": "Independente", "genero": "Autor", "when": "Abril / maio (em 2026, 29 abr – 2 mai)", "inicio": "", "fim": "", "meses": [4, 5], "desde": 2024, "ed": 3, "cor": "#8e0408", "local": "Fórum da Maia", "desc": "Festival dedicado à ficção, documentário e animação contemporânea, sediado no Fórum da Maia.", "mais": "É um dos mais jovens do circuito nacional.", "busca": "Maia International", "url": "https://maiaiff.com"},
   {"name": "CineEco Seia", "city": "Seia", "region": "Centro & Norte", "zona": "Centro", "type": "Independente", "genero": "Natureza", "when": "8 – 16 out 2027", "inicio": "2027-10-08", "fim": "2027-10-16", "meses": [10], "desde": 1995, "ed": 32, "cor": "#2f4a35", "local": "Casa Municipal da Cultura, Seia", "desc": "Festival Internacional de Cinema Ambiental na Serra da Estrela, pioneiro na programação ecológica em Portugal.", "mais": "Realiza-se sem interrupções desde 1995, organizado pelo Município de Seia. Dedicado ao cinema ambiental, junta competição, conversas, exposições e ações com escolas.", "n": "Mais de 3.000 espectadores e 87 filmes de 34 países em 2026.", "v": [["Grande Prémio Ambiente", "Derek vs Derek", "James Dawson"], ["Melhor longa em português", "Rua do Pescador Nº 6", "Bárbara Paz"]], "fonte": ["Cinema Sétima Arte", "https://www.cinema7arte.com/derek-vs-derke-vence-cineeco-2026/"], "busca": "CineEco|Cine ?Eco", "url": "https://cineeco.pt/"},
   {"name": "LEFFEST", "city": "Lisboa", "region": "Lisboa", "zona": "Centro", "type": "Principal", "genero": "Autor", "when": "Novembro (em 2026, 6 – 15)", "inicio": "", "fim": "", "meses": [11], "desde": 0, "ed": 20, "cor": "#6b4a14", "local": "Medeia Nimas, São Jorge e NOS Vasco da Gama, Lisboa", "desc": "O festival que traz a Lisboa os grandes nomes do cinema mundial, com antestreias, competição e conversas com realizadores e atores.", "mais": "É dirigido pelo produtor Paulo Branco. Em 2026 David Cronenberg presidiu ao júri, e Willem Dafoe, Abel Ferrara e Catherine Breillat falaram com o público.", "n": "11 filmes em competição em 2026.", "v": [["Grande Prémio", "Everytime", "Sandra Wollner"]], "fonte": ["RTP", "https://www.rtp.pt/noticias/cultura/everytime-o-filme-vencedor-da-20a-edicao-do-leffest_n1779856"], "busca": "LEFFEST|Leffest", "url": "https://leffest.com"},
   {"name": "MONSTRA", "city": "Lisboa", "region": "Lisboa", "zona": "Centro", "type": "Principal", "genero": "Animação", "when": "11 – 21 mar 2027", "inicio": "2027-03-11", "fim": "2027-03-21", "meses": [3], "desde": 2000, "ed": 25, "cor": "#6d1f4b", "local": "Cinema São Jorge e outros espaços, Lisboa", "desc": "Festival de Animação de Lisboa, para adultos e para crianças: longas, curtas e a MONSTRINHA, só para os mais novos.", "mais": "Tem competição de longas, curtas, filmes de estudantes e filmes portugueses, com o Prémio Vasco Granja.", "n": "Mais de 490 filmes em mais de 120 sessões, em 2026.", "v": [["Melhor longa e prémio do público", "A Pequena Amélie ou a Personagem da Chuva", "Maïlys Vallade e Liane-Cho Han"], ["Melhor curta portuguesa", "Cão Sozinho", "Marta Reis Andrade"], ["Melhor curta", "Safo", "Rosana Urbes"]], "fonte": ["Notícias ao Minuto", "https://www.noticiasaominuto.com/cultura/2959946/curta-cao-sozinho-venceu-grande-premio-vasco-granjaspa-do-monstra-2026"], "busca": "MONSTRA|Monstra", "url": "https://monstrafestival.com"},
@@ -7330,7 +7331,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (o.cima ? c.porCima : g).append(x); c.marcos.push({ s: ini[j], x });
       }
       if (o.bandeiras) {
-        const cores = ["#c22f2a", "#ffe14d", "#f3f2ed", "#ff8a5c"], corda = document.createElement("div");
+        const cores = ["#d00608", "#ffe14d", "#f3f2ed", "#ff8a5c"], corda = document.createElement("div");
         corda.className = "cx-bandeiras";
         c.svg.after(corda);
         for (let n = 0; n < o.bandeiras; n++) {

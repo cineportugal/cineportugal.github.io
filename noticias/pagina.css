@@ -1,7 +1,7 @@
 @font-face { font-family: Anybody; font-weight: 700 800; font-stretch: 60% 80%; font-display: swap; src: url(../fontes/anybody-700-800-latin.woff2) format("woff2"); }
 @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../fontes/barlow-400-latin.woff2) format("woff2"); }
 @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../fontes/barlow-600-latin.woff2) format("woff2"); }
-:root { color-scheme: light dark; --fundo: #fff; --tinta: #0f0f0e; --vermelho: #7a1c1c; --marca: #c22f2a; --linha: #d9d6cf; }
+:root { color-scheme: light dark; --fundo: #fff; --tinta: #0f0f0e; --vermelho: #8e0408; --marca: #d00608; --linha: #d9d6cf; }
 @media (prefers-color-scheme: dark) { :root { --fundo: #0a0a09; --tinta: #efeee8; --vermelho: #e06c6c; --linha: #2b2a27; } }
 body { margin: 0; background: var(--fundo); color: var(--tinta); font: 18px/1.6 Barlow, "Helvetica Neue", Arial, sans-serif; }
 header > *, main, footer > * { max-width: 44rem; margin: 0 auto; }
@@ -27,5 +27,7 @@ li { padding: 10px 0; border-bottom: 1px solid var(--linha); line-height: 1.45; 
 .bilhete h1 { margin: 26px 0 22px; }
 footer { padding-block: 24px 44px; border-top: 6px solid var(--marca); font-size: 16px; }
 .botao { display: inline-block; padding: 11px 20px; background: var(--marca); color: #fff; font-weight: 600; text-decoration: none; }
-.botao:hover { background: #7a1c1c; }
+.botao:hover { background: #8e0408; }
 .redes { display: flex; flex-wrap: wrap; gap: 4px 22px; } .redes a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: inherit; font-weight: 600; font-size: 15px; text-decoration: none; } .redes a:hover span { text-decoration: underline; }
+/* Compositing: o mesmo vermelho com degradê, brilho e grão da página principal. */
+header, .botao { background-color: #b00408; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncG type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncB type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(112deg, transparent 40%, rgba(255, 26, 34, .6) 51%, transparent 63%), radial-gradient(110% 130% at 12% 0%, #ee0508, transparent 60%), linear-gradient(158deg, #d20407 0%, #9d0208 45%, #2e0004 100%); background-blend-mode: soft-light, normal, normal, normal; }
