@@ -9,7 +9,9 @@
    "Projecto Global, nova série criada por Ivo Ferreira (Sul) e inspirada nas atividades das FP25 nos anos 80 em Portugal,..."
   ],
   "img": "",
-  "sortDate": "2026-12-29"
+  "sortDate": "2026-12-29",
+  "contexto": "Projecto Global estreou nos cinemas em abril de 2026 e a RTP1 prepara agora a versão televisiva, em seis episódios. A estreia está marcada para 11 de janeiro, às 22h30, com emissão semanal às segundas-feiras. A história passa-se nos anos 80, em Lisboa, e acompanha três membros das FP-25. Ivo M. Ferreira assina também o argumento, com Hélder Beja.",
+  "pt": 2
  },
  {
   "id": "auto-809781b1f0",
@@ -22,7 +24,9 @@
    "Estes são os 4 filmes da sua vida."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/01/palmeirim.webp",
-  "sortDate": "2026-12-29"
+  "sortDate": "2026-12-29",
+  "contexto": "Vasco Palmeirim é apresentador da RTP1, onde conduz os programas Joker e Taskmaster, e também locutor na Rádio Comercial. A lista junta Pulp Fiction, Se7en, Mad Max: Estrada da Fúria e Clue, um policial cómico baseado no jogo Cluedo. O artigo descreve os filmes, mas não cita as razões do apresentador.",
+  "pt": 1
  },
  {
   "id": "auto-dd98841a48",
@@ -34,7 +38,9 @@
    "De Rei Ghob à Operação Levante, \"PJ 7\" é a minissérie RTP Play que revisita alguns dos casos criminais mais mediáticos em Portugal."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/francisco-leitao-pj7-1024x576.webp",
-  "sortDate": "2026-12-29"
+  "sortDate": "2026-12-29",
+  "contexto": "PJ 7 é uma série documental portuguesa de 8 episódios, de 2023, realizada por Paulo André Ferreira. Cada episódio é dedicado a uma investigação da Polícia Judiciária, como os casos Rei Ghob, Meia Culpa ou a Operação Levante. Não tem atores: reúne 27 testemunhos de profissionais da PJ e imagens de arquivo. Está disponível na RTP Play.",
+  "pt": 1
  },
  {
   "id": "auto-58b5e4a24b",
@@ -47,20 +53,9 @@
    "Vê todas as séries disponíveis."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/attackontitan-1024x576.webp",
-  "sortDate": "2026-12-29"
- },
- {
-  "id": "auto-637e3872c8",
-  "title": "Onde ver o dérbi Benfica vs Sporting em direto na televisão portuguesa?",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/onde-ver-derbi-benfica-vs-sporting-direto-televisao-portuguesa/",
-  "section": "Televisão",
-  "resumo": [
-   "Para acabar o ano em grande, chega o grande dérbi lisboeta.",
-   "Assim sendo, o Benfica recebe o Sporting hoje, 29 de dezembro, às 20h45"
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/gianluca-prestianni-benfica-1024x576.webp",
-  "sortDate": "2026-12-29"
+  "sortDate": "2026-12-29",
+  "contexto": "A coleção de anime da RTP Play inclui Demon Slayer, Tokyo Ghoul, Fullmetal Alchemist: Brotherhood, Attack on Titan, Haikyu!! e Steins;Gate. O serviço é de acesso livre, sem subscrição, mas os títulos só estão disponíveis em Portugal, por causa dos direitos de transmissão.",
+  "pt": 0
  },
  {
   "id": "auto-e95efa3dfb",
@@ -72,7 +67,9 @@
    "O catálogo gratuito da RTP Play está prestes a perder \"Silêncio\", o drama de Martin Scorsese sobre padres portugueses no Japão."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/11/silencio-rtp1-martin-scorsese-1024x576.webp",
-  "sortDate": "2026-12-29"
+  "sortDate": "2026-12-29",
+  "contexto": "Silêncio, de Martin Scorsese, deixa a RTP Play a 31 de dezembro. O filme, baseado no romance de Shusaku Endo, segue dois jesuítas que viajam para o Japão do século XVII à procura do seu mentor, que terá renegado a fé. Tem Andrew Garfield, Adam Driver e Liam Neeson no elenco e recebeu uma nomeação aos Óscares, para melhor fotografia.",
+  "pt": 0
  },
  {
   "id": "auto-4bb97cd55a",
