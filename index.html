@@ -1634,9 +1634,10 @@ html[data-theme="dark"] .sem-cheio.sabia { background: #1d1d1a; }
 .sem-luzes i { aspect-ratio: 1; background: #3b3934; }
 .sem-luzes i.on { background: var(--vermelho); }
 /* ao chegar ao ecrã, uma vez: o feixe abre, os blocos entram da esquerda e os quadrados acendem-se um a um */
+.sem-capa::after { will-change: transform; }
 .sem-capa.a-vista::after { animation: feixe 1.3s .15s cubic-bezier(.22,1,.36,1) backwards; }
 .sem-bloco:not(.a-vista) { opacity: 0; } /* não com clip-path: o observador deixava de o ver */
-.sem-bloco.a-vista { animation: varre .55s .1s cubic-bezier(.65,0,.35,1) backwards; }
+.sem-bloco.a-vista { animation: entra-bloco .6s .1s cubic-bezier(.23,1,.32,1) backwards; }
 .sem-luzes:not(.a-vista) i.on { background: #3b3934; }
 .sem-luzes.a-vista i.on { animation: acende .3s calc(.2s + var(--i) * 11ms) ease-out backwards; }
 @keyframes feixe { from { --abre: 8deg; } }
@@ -2158,10 +2159,12 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 .ff-fita .media-frame { flex: var(--r) 1 0; min-width: calc(205px * var(--r)); aspect-ratio: var(--r); border: 0; scroll-snap-align: center; }
 .ff-meio .ff-fita { margin: 28px 0 0; }
 .ff-mais { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0 0 10px; padding: 0; }
-#view-filme.a-entrar .ff-nome { animation: varre .5s .28s cubic-bezier(.65,0,.35,1) both; }
+#view-filme.a-entrar .ff-nome { animation: entra-bloco .6s .28s cubic-bezier(.23,1,.32,1) both; }
 #view-filme.a-entrar .ff-nome h1 { animation: sobe .6s .46s cubic-bezier(.22,1,.36,1) both; }
 #view-filme.a-entrar .ff-bil > .jg-vermelho, #view-filme.a-entrar .ff-bil > .jg-canhoto { animation: imprime .5s .4s cubic-bezier(.33,1,.68,1) both; }
 #view-filme.a-entrar .ff-bil > .jg-canhoto { animation-delay: .62s; animation-duration: .6s; }
+/* só transform e opacidade: recortar o bloco (clip-path) obrigava a redesenhar o degradê e o grão a cada fotograma */
+@keyframes entra-bloco { from { opacity: 0; transform: translate3d(0, 22px, 0); } }
 @keyframes varre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes sobe { from { opacity: 0; transform: translateY(34%); } }
 @keyframes imprime { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-8px 0 0 0); } }
