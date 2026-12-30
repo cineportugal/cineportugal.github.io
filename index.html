@@ -2252,7 +2252,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events
 
 /* Primeiro ecrã: a pergunta num bloco grande; no telemóvel, topo e Última Hora encolhem para a resposta caber. */
 .dc-casa > h2 { padding: 16px 18px 12px; background-color: var(--vermelho); color: #fff; font-size: clamp(3.2rem, 16.5vw, 4.6rem); line-height: .9; box-shadow: inset 0 1px 0 rgba(255, 150, 120, .55), 0 14px 26px -12px rgba(var(--sombra), .75); }
-@media (min-width: 900px) { .dc-casa > h2 { font-size: clamp(3rem, 5.2vw, 4.4rem); } .dc-casa > h2 br { display: none; } }
+@media (min-width: 900px) { .dc-casa > h2 { font-size: clamp(3rem, 5.2vw, 4.4rem); } .dc-casa > h2 br { display: none; } .dc-casa > h2 { padding-block: 11px 8px; } .dc-casa { row-gap: 12px; } .dc-casa .dc-frase { width: 92%; } }
 @media (max-width: 720px) {
   .masthead-top { align-items: center; padding-block: 10px; }
   .marca-linha { display: block; width: min(232px, 100%); }
