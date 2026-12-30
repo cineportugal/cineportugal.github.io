@@ -33,7 +33,7 @@ MODELO = """<!DOCTYPE html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{endereco}">
-<meta property="og:image" content="{site}/partilha.jpg">
+<meta property="og:image" content="{site}/partilha.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -69,7 +69,7 @@ def pagina(n):
     return MODELO.format(
         topo=TOPO, fundo=FUNDO,         id=n["id"], site=SITE, endereco=f"{SITE}/noticias/{n['id']}", url=e(n["url"]), titulo=e(n["title"]),
         fonte=e(n["source"]), descricao=e((resumo or n["contexto"])[:160]), resumo=e(resumo), contexto=e(n["contexto"]),
-        data=e(n["sortDate"]), dados=ld({"@type": "NewsArticle", "headline": n["title"], "datePublished": n["sortDate"], "url": f"{SITE}/noticias/{n['id']}", "image": f"{SITE}/partilha.jpg",
+        data=e(n["sortDate"]), dados=ld({"@type": "NewsArticle", "headline": n["title"], "datePublished": n["sortDate"], "url": f"{SITE}/noticias/{n['id']}", "image": f"{SITE}/partilha.jpg?v=2",
             "inLanguage": "pt-PT", "isBasedOn": n["url"], "author": {"@type": "Organization", "name": "CinePortugal", "url": SITE}, "publisher": {"@type": "Organization", "name": "CinePortugal", "url": SITE}}),
         dia=e("/".join(reversed(n["sortDate"].split("-")))))
 
@@ -117,7 +117,7 @@ CABECA = """<!DOCTYPE html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descricao}">
 <meta property="og:url" content="{endereco}">
-<meta property="og:image" content="{site}/partilha.jpg">
+<meta property="og:image" content="{site}/partilha.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -198,7 +198,7 @@ def pagina_festival(f, todos):
     genero = "Cinema de autor" if f["genero"] == "Autor" else f["genero"]
     descricao = f"{f['name']}: {quando(f)}, {f['local']}. {f['desc']}"
     dados = ld({"@type": "Festival", "name": f"{f['name']} {ano}", "startDate": f["inicio"], "endDate": f["fim"], "description": f["desc"],
-                "url": f"{SITE}/festivais/{chave}", "image": f"{SITE}/partilha.jpg", "sameAs": f["url"],
+                "url": f"{SITE}/festivais/{chave}", "image": f"{SITE}/partilha.jpg?v=2", "sameAs": f["url"],
                 "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                 "location": {"@type": "Place", "name": f["local"], "address": {"@type": "PostalAddress", "addressLocality": f["city"], "addressCountry": "PT"}}}) if ano else ""
     ficha = [("Quando", quando(f) if ano else f["when"]), ("Onde", f["local"]), ("O que mostra", genero), ("Edição", f.get("ed") and f"{f['ed'] + 1}.ª em 2027"), ("Desde", f["desde"])]
