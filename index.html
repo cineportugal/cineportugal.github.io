@@ -2239,8 +2239,8 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
 html[data-theme="dark"] { --letras: linear-gradient(170deg, #ff8070, #ff3b30 52%, #d41016); --grain-opacity: .1; --luz: radial-gradient(90% 60% at 50% 0%, rgba(194, 47, 42, .22), transparent 70%), radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0, 0, 0, .5)); }
 body::after { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: var(--luz); }
 :root { --vermelho: #d00608; --letras: linear-gradient(170deg, #d4080a, #96030a 52%, #4a0004); --tinta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncG type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncB type='linear' slope='1.3' intercept='-.15'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
-/* Degradê só nas peças grandes; botões, etiquetas e a resposta ficam em vermelho liso. */
-:is(.masthead, .dc-casa > h2, .hero-lead h2, .hero-lead .story-click:hover h2, .article-title, .sem-bloco, .sem-capa, .gt-vermelha .gt-verso, .ff-nome, .jg-vermelho) {
+/* Degradê só nos títulos de secção e de janela; legendas sobre fotografias, botões e etiquetas ficam em vermelho liso. */
+:is(.masthead, .dc-casa > h2, .article-title, .sem-capa, .gt-vermelha .gt-verso, .ff-nome, .jg-vermelho) {
   background-color: #b00408;
   background-image: var(--tinta), linear-gradient(112deg, transparent 40%, rgba(255, 26, 34, .6) 51%, transparent 63%), radial-gradient(110% 130% at 12% 0%, #ee0508, transparent 60%), linear-gradient(158deg, #d20407 0%, #9d0208 45%, #2e0004 100%);
   background-blend-mode: soft-light, normal, normal, normal;
@@ -2248,10 +2248,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events
 .jg-vermelho { background-color: #7d0508; background-image: var(--tinta), linear-gradient(112deg, transparent 40%, rgba(255, 50, 30, .4) 51%, transparent 63%), linear-gradient(158deg, #b80a0d 0%, #6e0308 55%, #2b0003 100%); }
 :is(:is(h1, h2, h3, h4) .kw, .fact-num, .conta strong) { background-image: var(--letras); -webkit-background-clip: text; background-clip: text; color: transparent; }
 :is(.hero-lead h2, .article-title) .kw { background-image: none; color: #ffd3c9; }
-:is(.breaking-tag, .filter-btn.is-active, .chart-toggle-btn.is-active, .jg-cta, .dc-bloco, .cx-num, .rtp-grelha em) { background-color: #c40608; background-image: var(--tinta); background-blend-mode: soft-light; }
+:is(.breaking-tag, .filter-btn.is-active, .chart-toggle-btn.is-active, .jg-cta, .dc-bloco, .hero-lead h2, .sem-bloco, .cx-num, .rtp-grelha em) { background-color: #c40608; background-image: var(--tinta); background-blend-mode: soft-light; }
 .jg-ticket .jg-cta { background-color: #8e0408; }
-.dc-bloco, .jg-cta { box-shadow: 0 12px 22px -14px rgba(var(--sombra), .7); }
-.hero-lead h2, .article-title, .sem-bloco { box-shadow: inset 0 1px 0 rgba(255, 150, 120, .55), inset 0 -18px 30px -20px rgba(0, 0, 0, .6), 0 14px 26px -12px rgba(var(--sombra), .75); }
+#view-filme .jg-vermelho { background-color: #c40608; background-image: var(--tinta); background-blend-mode: soft-light; }
+.dc-bloco, .hero-lead h2, .sem-bloco, .jg-cta { box-shadow: 0 12px 22px -14px rgba(var(--sombra), .7); }
+.article-title { box-shadow: inset 0 1px 0 rgba(255, 150, 120, .55), inset 0 -18px 30px -20px rgba(0, 0, 0, .6), 0 14px 26px -12px rgba(var(--sombra), .75); }
 .media-frame { box-shadow: 0 18px 32px -18px rgba(var(--sombra), .6); }
 
 /* «Última hora» é um bilhete: picotado, meias-luas nos lados e a luz de «no ar». */
