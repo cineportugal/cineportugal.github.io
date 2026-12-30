@@ -6,6 +6,6 @@
 .assetsignore
 wrangler.jsonc
 node_modules
+ferramentas
 *.py
-excluidas.txt
 README.md

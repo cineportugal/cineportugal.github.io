@@ -1,10 +1,10 @@
 """Páginas simples para os motores de pesquisa: noticias/<id>.html, filmes/<chave>.html, festivais/<nome>.html,
 agenda/, factos/, sitemap.xml e robots.txt.
-Correr depois de noticias.json ter os textos de contexto: python3 paginas.py
+Correr depois de noticias.json ter os textos de contexto: python3 ferramentas/paginas.py
 Sem fotografias: as das notícias e dos filmes pertencem aos sites de origem."""
 import datetime, hashlib, html, json, pathlib, re, textwrap, unicodedata
 
-RAIZ = pathlib.Path(__file__).parent
+RAIZ = pathlib.Path(__file__).resolve().parent.parent  # a raiz do site, um nível acima
 PASTA = RAIZ / "noticias"
 FILMES = RAIZ / "filmes"
 SITE = "https://cineportugal.pt"  # ligado na Cloudflare (wrangler.jsonc); não criar ficheiro CNAME
@@ -301,6 +301,6 @@ if __name__ == "__main__":
         print(gerar_festivais(*ler("FESTIVALS", "EVENTOS", "STATS", "SABIAS", "PREMIOS"), datetime.date.today().isoformat()), "páginas de festivais")
     except (ValueError, KeyError) as erro:  # o index.html mudou de forma: ficam as páginas que já existem, e as notícias saem na mesma
         print("Páginas de filmes e festivais por atualizar:", erro)
-    excluidas = RAIZ / "excluidas.txt"
+    excluidas = RAIZ / "ferramentas" / "excluidas.txt"
     print(gerar(json.loads((RAIZ / "noticias.json").read_text(encoding="utf-8")),
                 set(excluidas.read_text(encoding="utf-8").split()) if excluidas.exists() else set()), "páginas de notícias")

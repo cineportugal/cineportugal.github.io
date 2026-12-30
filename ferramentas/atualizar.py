@@ -5,7 +5,7 @@ import glob, json, hashlib, html, os, paginas, re, sys, time, unicodedata, urlli
 from email.utils import parsedate_to_datetime
 
 FICHEIRO = "noticias.json"
-EXCLUIDAS = "excluidas.txt"  # endereços de notícias retiradas, um por linha: não voltam a entrar
+EXCLUIDAS = "ferramentas/excluidas.txt"  # endereços de notícias retiradas, um por linha: não voltam a entrar
 DIAS = 60        # notícias mais antigas do que isto saem do site
 MAXIMO = 40      # por secção
 PAGINAS = 4      # páginas de cada feed: quem não as tem repete a primeira ou dá erro, e fica por aí
