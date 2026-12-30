@@ -13,7 +13,7 @@ e = html.escape
 
 # o topo e o fundo de todas as páginas, com ligações entre elas
 TOPO = """<header><div><a class="marca" href="../">CinePortugal</a>
-<nav><a href="../">Início</a> <a href="../filmes/">Filmes</a> <a href="../festivais/">Festivais</a> <a href="../agenda/">Agenda</a> <a href="../factos/">Factos</a></nav></div></header>"""
+<nav><a href="../">Início</a> <a href="../noticias/">Notícias</a> <a href="../filmes/">Filmes</a> <a href="../festivais/">Festivais</a> <a href="../agenda/">Agenda</a> <a href="../factos/">Factos</a></nav></div></header>"""
 FUNDO = """<footer><div><p><a class="botao" href="../">Entrar no CinePortugal</a></p>
 <p><a href="../#privacidade">Privacidade e termos</a></p>
 <p>Todas as sextas, um filme português no teu WhatsApp: <a href="https://whatsapp.com/channel/0029Vb9zMjLADTO7hOhSRy2Q" target="_blank" rel="noopener">segue o canal ↗</a></p>
@@ -38,7 +38,7 @@ MODELO = """<!DOCTYPE html>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="pagina.css">
-</head>
+{dados}</head>
 <body>
 {topo}
 <main>
@@ -69,7 +69,9 @@ def pagina(n):
     return MODELO.format(
         topo=TOPO, fundo=FUNDO,         id=n["id"], site=SITE, endereco=f"{SITE}/noticias/{n['id']}", url=e(n["url"]), titulo=e(n["title"]),
         fonte=e(n["source"]), descricao=e((resumo or n["contexto"])[:160]), resumo=e(resumo), contexto=e(n["contexto"]),
-        data=e(n["sortDate"]), dia=e("/".join(reversed(n["sortDate"].split("-")))))
+        data=e(n["sortDate"]), dados=ld({"@type": "NewsArticle", "headline": n["title"], "datePublished": n["sortDate"], "url": f"{SITE}/noticias/{n['id']}", "image": f"{SITE}/partilha.jpg",
+            "inLanguage": "pt-PT", "isBasedOn": n["url"], "author": {"@type": "Organization", "name": "CinePortugal", "url": SITE}, "publisher": {"@type": "Organization", "name": "CinePortugal", "url": SITE}}),
+        dia=e("/".join(reversed(n["sortDate"].split("-")))))
 
 
 # ---------- os 50 filmes da Caderneta: os dados estão no index.html ----------
@@ -267,8 +269,14 @@ def gerar(noticias, excluidas):
     for n in noticias:
         if ID.fullmatch(n.get("id", "")) and n.get("contexto") and n.get("url", "").startswith("https://") and n["url"] not in excluidas:
             (PASTA / f"{n['id']}.html").write_text(pagina(n), encoding="utf-8")
+    # a lista de todas, mês a mês, para que se chegue a cada uma sem ser pelo sitemap
+    todas = sorted(((re.search(r'<time datetime="([\d-]+)"', t)[1], re.search(r"<h1>(.*?)</h1>", t)[1], f.stem) for f in PASTA.glob("auto-*.html") for t in [f.read_text(encoding="utf-8")]), reverse=True)
+    corpo = "<h1>Notícias do cinema português</h1>\n"
+    for mes in dict.fromkeys(d[:7] for d, _, _ in todas):
+        corpo += f"<h2>{MESES[int(mes[5:]) - 1].capitalize()} de {mes[:4]}</h2>\n" + lista(f'<a href="{i}">{t}</a> <span class="meta">{d[8:]}/{d[5:7]}</span>' for d, t, i in todas if d[:7] == mes)
+    (PASTA / "index.html").write_text(simples("Notícias do cinema português", "As notícias do cinema, das séries e da televisão portuguesa, mês a mês, com ligação para a fonte de cada uma.", "noticias/", corpo + '<p><a href="../#cinema">Ver com fotografias no CinePortugal</a></p>\n'), encoding="utf-8")
     # endereços sem .html: a Cloudflare serve-os assim, e os com .html reencaminham
-    fixas = [f"{SITE}/{p.name}/{'' if f.stem == 'index' else f.stem}" for p in (FILMES, RAIZ / "festivais", RAIZ / "agenda", RAIZ / "factos") for f in sorted(p.glob("*.html"))]
+    fixas = [f"{SITE}/{p.name}/{'' if f.stem == 'index' else f.stem}" for p in (FILMES, RAIZ / "festivais", RAIZ / "agenda", RAIZ / "factos") for f in sorted(p.glob("*.html"))] + [f"{SITE}/noticias/"]
     artigos = [(f"{SITE}/noticias/{f.stem}", re.search(r'<time datetime="([\d-]+)"', f.read_text(encoding="utf-8"))) for f in sorted(PASTA.glob("auto-*.html"))]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + f"<url><loc>{SITE}/</loc><lastmod>{datetime.date.today()}</lastmod></url>\n"  # o início muda todos os dias, com as notícias
@@ -278,7 +286,7 @@ def gerar(noticias, excluidas):
     # a Cloudflare e o GitHub mostram-na em qualquer endereço que não exista, por isso as ligações partem da raiz
     (RAIZ / "404.html").write_text(re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', simples("Página não encontrada", "Este endereço não existe no CinePortugal.", "",
         "<h1>Esta página não existe</h1>\n<p>O endereço pode ter uma gralha, ou a página já não está no site.</p>\n"
-        '<p>Procura o que querias nas <a href="../#noticias">notícias</a>, nos <a href="../filmes/">filmes</a> ou nos <a href="../festivais/">festivais</a>, ou volta ao <a href="../">início</a>.</p>\n')).replace('"../', '"/'), encoding="utf-8")
+        '<p>Procura o que querias nas <a href="../noticias/">notícias</a>, nos <a href="../filmes/">filmes</a> ou nos <a href="../festivais/">festivais</a>, ou volta ao <a href="../">início</a>.</p>\n')).replace('"../', '"/'), encoding="utf-8")
     return len(artigos)
 
 

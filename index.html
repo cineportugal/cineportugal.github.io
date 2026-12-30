@@ -293,6 +293,13 @@ main { padding-block: clamp(24px, 3.6vw, 44px) 64px; }
 /* ligações baixas: a área de toque cresce sem mexer no desenho */
 .section-action, .canal-wa a { position: relative; }
 .section-action::after, .canal-wa a::after { content: ""; position: absolute; inset: -10px -8px; }
+.fest-link, .sabia-fim :is(a, button), .event-note button, .sessoes li a { position: relative; }
+.fest-link::after, .sabia-fim :is(a, button)::after, .event-note button::after, .sessoes li a::after { content: ""; position: absolute; inset: -8px -6px; }
+.linha-toda { grid-column: 1 / -1; }
+.ver-mais { display: block; width: 100%; margin-top: 22px; padding: 14px 18px; border: 2px solid var(--rule); color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-align: center; text-transform: uppercase; transition: background-color .15s ease, color .15s ease; }
+.ver-mais.linha-toda { margin-top: 0; }
+.ver-mais:active { background: var(--ink); color: var(--bg); }
+@media (hover: hover) { .ver-mais:hover { background: var(--ink); color: var(--bg); } }
 /* o iPhone faz zoom sozinho em campos com letra abaixo de 16px */
 @media (hover: none) { #globalSearchInput, #mobileSearchInput { font-size: 16px; } }
 
@@ -1350,6 +1357,14 @@ body.modal-open .pulse-dot { animation-play-state: paused; } /* a piscar por tr�
 .wheel-track button:focus-visible { opacity: 1; filter: none; }
 .wheel-track button:first-child { font-weight: 700; opacity: 1; filter: none; transform: none; }
 @media (max-width: 720px) { .wheel { order: 3; flex-basis: 100%; } }
+/* no telemóvel, a primeira notícia fica grande e as outras em linha, com a fotografia ao lado */
+@media (max-width: 720px) {
+  .editorial-grid.cols-3 { row-gap: 18px; }
+  .cols-3 .entry ~ .entry .story-click { display: grid; grid-template-columns: 112px 1fr; grid-template-rows: auto 1fr; column-gap: 14px; }
+  .cols-3 .entry ~ .entry .media { grid-row: 1 / 3; margin: 0; }
+  .cols-3 .entry ~ .entry h3 { margin: 0; font-size: 1.2rem; }
+  .cols-3 .entry ~ .entry p { display: none; }
+}
 .poster-art, .poster-meta-title, .release-day-title { cursor: pointer; }
 .titulo-btn { all: unset; cursor: pointer; }
 .chart-interactive:focus-visible { outline: 2px solid var(--accent-texto); outline-offset: 2px; }
@@ -2361,6 +2376,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
           <button type="button" class="section-action" data-view="cinema">Ver tudo →</button>
         </div>
         <div class="editorial-grid cols-3" id="homeCinemaGrid"></div>
+        <button type="button" class="ver-mais" data-view="cinema">Ver mais notícias de cinema</button>
       </div>
 
       <div class="home-band">
@@ -2372,6 +2388,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
           <button type="button" class="section-action" data-view="series">Ver tudo →</button>
         </div>
         <div class="editorial-grid cols-3" id="homeSeriesGrid"></div>
+        <button type="button" class="ver-mais" data-view="series">Ver mais notícias de séries</button>
       </div>
 
       <div class="home-band">
@@ -2383,6 +2400,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
           <button type="button" class="section-action" data-view="televisao">Ver tudo →</button>
         </div>
         <div class="editorial-grid cols-3" id="homeTvGrid"></div>
+        <button type="button" class="ver-mais" data-view="televisao">Ver mais notícias de televisão</button>
       </div>
 
       <div class="home-band">
@@ -2394,6 +2412,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
           <button type="button" class="section-action" data-view="festivais">Todos os festivais e a agenda →</button>
         </div>
         <div class="festivals-grid is-teaser" id="homeFestivalsTeaser"></div>
+        <button type="button" class="ver-mais" data-view="festivais">Ver todos os festivais</button>
       </div>
     </section>
 
@@ -2813,6 +2832,7 @@ html[data-theme="dark"] .cx { --papel: #211f1b; }
         <a href="festivais/" data-view="festivais">Festivais de cinema</a>
         <a href="agenda/" data-view="eventos">Agenda</a>
         <a href="factos/" data-view="publico">Factos e números</a>
+        <a href="noticias/" data-view="noticias">Notícias</a>
       </nav>
       <div class="redes"><a href="https://www.instagram.com/cineportugal/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.3 6.7h.01" stroke-width="2.8"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@cine.portugal" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5v11.8a4 4 0 1 1-4-4M13.5 3.5c.4 2.9 2.5 4.9 5.5 5.2"/></svg><span>TikTok</span></a><a href="https://whatsapp.com/channel/0029Vb9zMjLADTO7hOhSRy2Q" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 3 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.6c.3 0 .5 0 .7.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c.8 1.5 1.9 2.5 3.4 3.200l.6-.7c.2-.2.4-.2.6-.1l1.8.900c.2.100.3.3.2.6-.2 1.100-1.300 1.800-2.200 1.800-3 0-7-4-7-6.800 0-1 .7-2.3 1.7-2.500z"/></svg><span>WhatsApp</span></a></div>
       <div class="footer-meta">Notícias com ligação à fonte original · Fotografias: Wikimedia Commons e fontes creditadas · <button type="button" class="source-link" data-view="sobre">Sobre e contacto</button> · <button type="button" class="source-link" data-view="privacidade">Privacidade e termos</button></div>
@@ -4217,7 +4237,7 @@ function renderStats(list) {
 }
 
 function renderBreaking() {
-  const sorted = porData();
+  const sorted = porData().filter(peso);
   const latest = sorted[0];
   if (!latest) return;
   document.getElementById("breakingList").innerHTML = sorted.slice(0, 4).map(a => `
@@ -4228,14 +4248,32 @@ function renderBreaking() {
   `).join("");
 }
 
-// a notícia é sobre cinema ou televisão de cá? Vê-se pelo título, sem as expressões que só falam do mercado ("nos cinemas portugueses")
+// quão nossa é a notícia: 2 cinema português, 1 séries, televisão e salas de cá, 0 o resto. Vem marcada no noticias.json ("pt");
+// sem marca, adivinha-se pelo título e pelo resumo. O nome do canal (RTP, SIC…) não chega: também passam filmes e séries de fora
+const semMercado = t => semAcentos(t).replace(/\b(cinemas|salas|espectadores) portugues\w*|\bnetflix portugal\b|\bem portugal\b/g, "");
 const NOMES_PT = [...CREATORS.map(c => c.name), ...FILMES_PT.map(f => f[2])].map(semAcentos);
-function ePortugues(a) {
-  const t = semAcentos(a.title).replace(/\b(cinemas|salas|espectadores) portugues\w*|\bnetflix portugal\b|\bem portugal\b/g, "");
-  return /\b(portugues(a|es|as)?|rtp\d?|sic|tvi|opto|cinemateca|fantasporto|indielisboa|doclisboa|motelx|monstra)\b/.test(t)
-    || NOMES_PT.some(nome => t.includes(nome));
+function peso(a) {
+  if (Number.isInteger(a.pt)) return a.pt;
+  if (!a.auto) return a.section === "Cinema" ? 2 : 1; // as escritas à mão são todas de cá
+  const t = semMercado(a.title), daCa = NOMES_PT.some(nome => t.includes(nome))
+    || /\bportugues(a|es|as)?\b|\b(cinemateca|fantasporto|indielisboa|doclisboa|motelx|monstra)\b/.test(t)
+    || /\b(filmes?|cinema|curtas?|metragens?|animacao|documentarios?|series?|minisseries?|novelas?|producao|realizador(a|es)?|cineastas?|atriz(es)?|ator(es)?) portugues(a|es|as)?\b/.test(semMercado(a.excerpt || ""));
+  return !daCa ? 0 : a.section === "Cinema" || /\b(filmes?|cinema|curtas?|cineastas?)\b/.test(t) ? 2 : 1;
 }
-console.assert(ePortugues({ title: "“Aquí”, realizado por Tiago Guedes, estreia nos cinemas portugueses" }) && !ePortugues({ title: "Vingadores bate recorde nas salas portuguesas" }), "ePortugues");
+const porPeso = lista => [...lista].sort((a, b) => peso(b) - peso(a)); // dentro de cada peso mantém-se a ordem, por data
+console.assert(peso({ auto: true, title: "“Aquí”, realizado por Tiago Guedes, estreia nos cinemas portugueses" }) && !peso({ auto: true, title: "Vingadores bate recorde nas salas portuguesas" }), "peso");
+
+// listas compridas: mostra só as primeiras e um botão para ver mais. "corte" é onde começam as outras notícias
+const abertas = {};
+function encher(id, lista, desenhar, passo, corte = 0) {
+  const n = abertas[id] ||= passo, faltam = lista.length - n;
+  document.getElementById(id).innerHTML = lista.slice(0, n).map((x, i) => (corte && i === corte ? `<h2 class="fest-year-title linha-toda">Outras notícias</h2>` : "") + desenhar(x)).join("")
+    + (faltam > 0 ? `<button type="button" class="ver-mais linha-toda" data-mais-em="${id}" data-passo="${passo}">Mostrar mais ${Math.min(passo, faltam)} de ${faltam}</button>` : "");
+}
+function encherNoticias(id, lista, minimo) {
+  const nossas = lista.filter(a => peso(a) >= minimo);
+  encher(id, [...nossas, ...lista.filter(a => peso(a) < minimo)], renderEntry, 9, nossas.length);
+}
 
 /* ==================== ESTA SEMANA NO CINEMA PORTUGUÊS ==================== */
 // Escrito à mão, com datas: estreias portuguesas nas salas e o que há de novo para ver em casa. Passada a data, o bloco
@@ -4311,14 +4349,12 @@ function renderSemana() {
 
 function renderHome() {
   const sorted = porData();
-  // destaque: a notícia portuguesa com imagem mais recente; se não houver nas últimas duas semanas, a mais recente com imagem
+  // destaque e lado: das últimas duas semanas, primeiro o cinema português, depois o resto do que é de cá
   const recente = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
   const comFoto = sorted.filter(a => (!a.auto || a.fotoPropria) && a.img && a.sortDate >= recente);
-  const lead = comFoto.find(ePortugues) || comFoto[0] || sorted[0];
-  // ao lado: mais duas portuguesas e a mais recente das outras
-  const resto = sorted.filter(a => a.id !== lead.id), daqui = resto.filter(ePortugues).slice(0, 2);
-  const rail = [...daqui, ...resto.filter(a => !daqui.includes(a))].slice(0, 3);
-  const etiqueta = ePortugues(lead) && (lead.section === "Cinema" || /\b(filmes?|cinema|curtas?)\b/i.test(lead.title)) ? "Cinema português" : lead.section;
+  const lead = porPeso(comFoto)[0] || sorted[0];
+  const resto = sorted.filter(a => a.id !== lead.id), rail = porPeso(resto.filter(a => a.sortDate >= recente)).slice(0, 3);
+  const etiqueta = peso(lead) === 2 ? "Cinema português" : lead.section;
 
   document.getElementById("homeHero").innerHTML = `
     <div class="hero-grid">
@@ -4334,8 +4370,8 @@ function renderHome() {
           <p>${esc(lead.excerpt)}</p>
         </button>
       </article>
-      <aside class="hero-rail" aria-label="Mais recentes">
-        <div class="rail-label">Mais recentes</div>
+      <aside class="hero-rail" aria-label="Mais novidades de cá">
+        <div class="rail-label">Novidades de cá</div>
         ${rail.map(a => `
           <div class="rail-item">
             <button type="button" class="story-click" data-article="${esc(a.id)}">
@@ -4353,14 +4389,12 @@ function renderHome() {
   `;
 
   document.getElementById("homeStatsStrip").innerHTML = renderStats(STATS.slice(0, 3));
-  // em Cinema, primeiro o que é português e sem repetir o que já está lá em cima
-  const cinema = resto.filter(a => a.section === "Cinema" && !rail.includes(a));
-  document.getElementById("homeCinemaGrid").innerHTML = [...cinema.filter(ePortugues), ...cinema.filter(a => !ePortugues(a))].slice(0, 6).map(renderEntry).join("");
-  // nas outras, linhas cheias de três; o que já está lá em cima só se repete se for preciso para encher a linha
+  // em cada secção, três: primeiro o que é de cá e sem repetir o que já está lá em cima, a não ser para encher a linha
   const linhas = seccao => {
-    const todas = sorted.filter(a => a.section === seccao), novas = todas.filter(a => a !== lead && !rail.includes(a)), l = novas.length < 3 ? todas : novas;
-    return l.slice(0, l.length < 6 ? 3 : 6).map(renderEntry).join("");
+    const todas = porPeso(sorted.filter(a => a.section === seccao)), novas = todas.filter(a => a !== lead && !rail.includes(a));
+    return (novas.length < 3 ? todas : novas).slice(0, 3).map(renderEntry).join("");
   };
+  document.getElementById("homeCinemaGrid").innerHTML = linhas("Cinema");
   document.getElementById("homeSeriesGrid").innerHTML = linhas("Séries");
   document.getElementById("homeTvGrid").innerHTML = linhas("Televisão");
   document.getElementById("homeFestivalsTeaser").innerHTML = porProximaVez(FESTIVALS).slice(0, 4).map(renderFestivalCard).join("");
@@ -4370,19 +4404,19 @@ function renderCinema() {
   let list = ALL_ARTICLES.filter(a => a.section === "Cinema").sort((a, b) => (b.sortDate || "").localeCompare(a.sortDate || ""));
   if (activeCinemaSub !== "Todos") list = list.filter(a => a.ptSub === activeCinemaSub);
   document.getElementById("cinemaCount").textContent = `${list.length} ${list.length === 1 ? "artigo" : "artigos"}`;
-  document.getElementById("cinemaGrid").innerHTML = list.length ? list.map(renderEntry).join("") : `<div class="empty-state">Sem artigos nesta subcategoria.</div>`;
+  if (list.length) encherNoticias("cinemaGrid", list, 2); else document.getElementById("cinemaGrid").innerHTML = `<div class="empty-state">Sem artigos nesta subcategoria.</div>`;
 }
 
 function renderSeries() {
   const list = ALL_ARTICLES.filter(a => a.section === "Séries").sort((a, b) => (b.sortDate || "").localeCompare(a.sortDate || ""));
   document.getElementById("seriesCount").textContent = `${list.length} ${list.length === 1 ? "artigo" : "artigos"}`;
-  document.getElementById("seriesGrid").innerHTML = list.map(renderEntry).join("");
+  encherNoticias("seriesGrid", list, 1);
 }
 
 function renderTelevisao() {
   const list = ALL_ARTICLES.filter(a => a.section === "Televisão").sort((a, b) => (b.sortDate || "").localeCompare(a.sortDate || ""));
   document.getElementById("tvCount").textContent = `${list.length} ${list.length === 1 ? "artigo" : "artigos"}`;
-  document.getElementById("tvGrid").innerHTML = list.map(renderEntry).join("");
+  encherNoticias("tvGrid", list, 1);
 }
 
 function renderFestivais() {
@@ -4393,7 +4427,7 @@ function renderFestivais() {
   if (activeFestType !== "Todos") list = list.filter(f => f.type === activeFestType);
   if (activeFestRegion !== "Todas") list = list.filter(f => f.region === activeFestRegion);
   document.getElementById("festivalsCount").textContent = `${list.length} de ${FESTIVALS.length} festivais`;
-  document.getElementById("festivalsGrid").innerHTML = list.length ? list.filter(f => f !== proximo || list.length < FESTIVALS.length).map(renderFestivalCard).join("") : `<div class="empty-state">Sem festivais para esta combinação de filtros.</div>`; // sem filtros, o próximo já está em cima, em grande
+  if (list.length) encher("festivalsGrid", list.filter(f => f !== proximo || list.length < FESTIVALS.length), renderFestivalCard, 6); else document.getElementById("festivalsGrid").innerHTML = `<div class="empty-state">Sem festivais para esta combinação de filtros.</div>`; // sem filtros, o próximo já está em cima, em grande
   renderFestivalYear(list);
   observeReveals();
 }
@@ -4669,7 +4703,7 @@ function renderCreators() {
 }
 
 // tudo o que se pode encontrar no site: tipo, nome, linha de baixo, texto onde também se procura, para onde leva e fotografia
-const PAGINAS = [["Qual é a tua desculpa?", "Desculpas para não ver cinema português, e o filme que responde a cada uma", "desculpa"], ["Caderneta", "50 filmes portugueses para ir descobrindo", "caderneta", "cromos colecao lista melhores filmes"], ["Jogo do dia", "Adivinha o filme português", "jogar", "jogar adivinhar pistas"], ["Onde ver", "Filmes portugueses grátis e nas plataformas", "ondever", "streaming rtp play filmin opto tvi netflix gratis online"], ["Estreias", "O que chega aos cinemas, dia a dia", "estreias", "calendario salas bilhetes"], ["Agenda", "Ciclos, festivais e prémios, mês a mês", "eventos", "eventos calendario"], ["Festivais", "Os festivais de cinema em Portugal", "festivais"], ["Pessoas", "Atores, atrizes, realizadores e equipas técnicas", "realizadores", "atores atrizes realizadoras"], ["Público & Factos", "Números, curiosidades e gráficos", "publico", "estatisticas bilheteira espectadores"], ["Séries", "Notícias de séries portuguesas", "series"], ["Televisão", "Notícias de televisão", "televisao", "tv novelas"], ["Sobre e contacto", "Quem faz o site e como falar connosco", "sobre", "email contacto"]];
+const PAGINAS = [["Qual é a tua desculpa?", "Desculpas para não ver cinema português, e o filme que responde a cada uma", "desculpa"], ["Caderneta", "50 filmes portugueses para ir descobrindo", "caderneta", "cromos colecao lista melhores filmes"], ["Jogo do dia", "Adivinha o filme português", "jogar", "jogar adivinhar pistas"], ["Onde ver", "Filmes portugueses grátis e nas plataformas", "ondever", "streaming rtp play filmin opto tvi netflix gratis online filmes bilhetes baratos casa plataformas"], ["Estreias", "O que chega aos cinemas, dia a dia", "estreias", "calendario salas bilhetes filmes hoje amanha semana fim cinema cinemas sessoes horarios horas cartaz lisboa porto"], ["Agenda", "Ciclos, festivais e prémios, mês a mês", "eventos", "eventos calendario"], ["Festivais", "Os festivais de cinema em Portugal", "festivais"], ["Pessoas", "Atores, atrizes, realizadores e equipas técnicas", "realizadores", "atores atrizes realizadoras"], ["Público & Factos", "Números, curiosidades e gráficos", "publico", "estatisticas bilheteira espectadores"], ["Séries", "Notícias de séries portuguesas", "series"], ["Televisão", "Notícias de televisão", "televisao", "tv novelas"], ["Sobre e contacto", "Quem faz o site e como falar connosco", "sobre", "email contacto"]];
 const TIPOS_PESQUISA = ["Filmes", "Pessoas", "Festivais", "Agenda", "Estreias", "RTP Play", "Factos", "Páginas", "Notícias"];
 let indice = null, tipoPesquisa = "Tudo", noticiasAbertas = 12;
 function fazerIndice() {
@@ -4754,15 +4788,21 @@ function realcar(texto, palavras, cortar) {
 }
 const linhaPesquisa = ({ e, nota }, palavras) => `<button type="button" class="pq-linha" ${e.attr}>
   ${e.foto ? `<img src="${esc(e.foto[0])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"${e.foto[1] ? ` style="object-position:${esc(e.foto[1])}"` : ""}>` : ""}
-  <span><strong>${realcar(e.nome, palavras)}</strong><small>${realcar(e.sub, palavras)}</small>${nota === 3 ? `<small class="pq-trecho">${realcar(e.texto, palavras, true)}</small>` : ""}</span></button>`;
+  <span><strong>${realcar(e.nome, palavras)}</strong><small>${realcar(e.sub, palavras)}</small>${nota === 3 && e.tipo !== "Páginas" ? `<small class="pq-trecho">${realcar(e.texto, palavras, true)}</small>` : ""}</span></button>`;
+
+const VAZIAS = new Set("a o as os um uma e de do da dos das em no na nos nas ao para por com que qual quais quando onde ha tem esta estao este ver posso quero gostava perto mim".split(" "));
 
 function renderNoticias() {
   const pedido = searchQuery.trim(), zona = document.getElementById("searchExtra"), tag = document.getElementById("newsSearchTag");
   fazerIndice();
   let q = pedido, achados = procurar(q), aviso = "";
   if (q && !achados.length) {
-    const outra = corrigir(q);
-    if (outra !== q && (achados = procurar(outra)).length) { aviso = `<p class="pq-aviso">Não há nada com «${esc(q)}». Aqui está o que há com <strong>«${esc(outra)}»</strong>.</p>`; q = outra; }
+    // uma frase ("ver filmes hoje no porto"): sem as palavras que não dizem nada; e com as gralhas corrigidas
+    const curta = q.split(/\s+/).filter(p => !VAZIAS.has(semAcentos(p).replace(/[^a-z]/g, ""))).join(" ");
+    const outra = [curta, corrigir(q), corrigir(curta)].find(x => x && x !== q && procurar(x).length);
+    if (outra) {
+      achados = procurar(outra); aviso = `<p class="pq-aviso">Não há nada com «${esc(q)}». Aqui está o que há com <strong>«${esc(outra)}»</strong>.</p>`; q = outra;
+    }
   }
   document.getElementById("clearSearchBtn").style.display = pedido ? "" : "none";
   const grupos = TIPOS_PESQUISA.map(tipo => [tipo, achados.filter(a => a.e.tipo === tipo)]).filter(g => g[1].length).sort((a, b) => a[1][0].nota - b[1][0].nota);
@@ -4780,12 +4820,12 @@ function renderNoticias() {
     zona.innerHTML = aviso + (achados.length ? grupos.filter(([tipo]) => tipo !== "Notícias" && ["Tudo", tipo].includes(tipoPesquisa)).map(([tipo, l]) => `
       <section class="pq-grupo"><h2 class="fest-year-title">${tipo}</h2><div class="pq-lista">${l.slice(0, tipoPesquisa === "Tudo" ? 6 : 60).map(a => linhaPesquisa(a, palavras)).join("")}</div>
       ${tipoPesquisa === "Tudo" && l.length > 6 ? `<button type="button" class="fest-link" data-tipo="${tipo}">Ver os ${l.length}</button>` : ""}</section>`).join("")
-      : `<div class="empty-state">Não há nada com «${esc(pedido)}». Experimenta só uma palavra: um título, um nome ou uma cidade.</div>`);
+      : `<div class="empty-state">Não há nada com «${esc(pedido)}». Experimenta só uma palavra: um título, um nome ou uma cidade. Ou vai direto a <button type="button" class="fest-link" data-view="estreias">Estreias</button> ou <button type="button" class="fest-link" data-view="ondever">Onde ver</button></div>`);
   }
   document.getElementById("pesquisaNoticias").textContent = !verNoticias || !noticias.length ? "" : pedido ? "Notícias" : "Todas as notícias";
   const primeiras = pedido ? noticias : noticias.slice(0, noticiasAbertas), faltam = noticias.length - primeiras.length;
   document.getElementById("newsGrid").innerHTML = verNoticias ? primeiras.map(renderEntry).join("") : "";
-  document.getElementById("maisNoticias").innerHTML = faltam ? `<button type="button" class="fest-link" data-mais>Mostrar mais notícias (${faltam})</button>` : "";
+  document.getElementById("maisNoticias").innerHTML = faltam ? `<button type="button" class="ver-mais" data-mais>Mostrar mais notícias (${faltam})</button>` : "";
 }
 
 function getG04Svg() {
@@ -6080,7 +6120,7 @@ document.addEventListener("keydown", e => {
 document.getElementById("cinemaFilters")?.addEventListener("click", e => {
   const btn = e.target.closest(".filter-btn");
   if (!btn) return;
-  activeCinemaSub = btn.dataset.sub;
+  activeCinemaSub = btn.dataset.sub; delete abertas.cinemaGrid;
   document.querySelectorAll("#cinemaFilters .filter-btn").forEach(b => b.classList.toggle("is-active", b === btn));
   renderCinema(); attachMediaGuards(); observeReveals();
 });
@@ -6091,9 +6131,9 @@ const ligarFiltros = (id, muda) => document.getElementById(id).addEventListener(
   document.querySelectorAll(`#${id} .filter-btn`).forEach(b => b.classList.toggle("is-active", b === btn));
   muda(btn.dataset);
 });
-ligarFiltros("festGenreFilters", d => { activeFestGenre = d.fgen; renderFestivais(); });
-ligarFiltros("festTypeFilters", d => { activeFestType = d.ftype; renderFestivais(); });
-ligarFiltros("festRegionFilters", d => { activeFestRegion = d.freg; renderFestivais(); });
+ligarFiltros("festGenreFilters", d => { activeFestGenre = d.fgen; delete abertas.festivalsGrid; renderFestivais(); });
+ligarFiltros("festTypeFilters", d => { activeFestType = d.ftype; delete abertas.festivalsGrid; renderFestivais(); });
+ligarFiltros("festRegionFilters", d => { activeFestRegion = d.freg; delete abertas.festivalsGrid; renderFestivais(); });
 ligarFiltros("eventZoneFilters", d => { activeEventZone = d.zona; renderEventos(); });
 ligarFiltros("eventTypeFilters", d => { activeEventType = d.etipo; renderEventos(); });
 
@@ -6151,6 +6191,15 @@ function runSearch(val, escrever) {
 let esperaPesquisa;
 document.getElementById("pesquisaInput").addEventListener("input", e => { clearTimeout(esperaPesquisa); esperaPesquisa = setTimeout(() => runSearch(e.target.value, true), 160); });
 document.getElementById("clearSearchBtn").addEventListener("click", () => { runSearch(""); document.getElementById("pesquisaInput").focus(); });
+document.addEventListener("click", e => {
+  const id = e.target.closest("[data-mais-em]")?.dataset.maisEm;
+  if (!id) return;
+  const antes = abertas[id];
+  abertas[id] += +e.target.closest("[data-mais-em]").dataset.passo;
+  ({ cinemaGrid: renderCinema, seriesGrid: renderSeries, tvGrid: renderTelevisao, festivalsGrid: renderFestivais })[id]();
+  attachMediaGuards(); observeReveals();
+  document.getElementById(id).querySelectorAll("article")[antes]?.querySelector("button, a").focus({ preventScroll: true }); // quem usa o teclado continua na primeira nova
+});
 document.getElementById("view-noticias").addEventListener("click", e => {
   const btn = e.target.closest("[data-pesquisa], [data-tipo], [data-mais]");
   if (!btn) return;
@@ -6238,7 +6287,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 (() => {
   // Roleta da Última Hora
-  const newest = () => porData().slice(0, 8);
+  const newest = () => porData().filter(peso).slice(0, 8);
   let list = newest();
   const wheel = document.querySelector(".wheel");
   let n = 0;
@@ -6462,7 +6511,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (txt === seenData || !found.length) return;
       seenData = txt;
       const items = found.filter(n => /^https:\/\//.test(n.url)).map(n => ({
-        id: n.id, title: n.title, excerpt: (n.resumo || [])[0] || "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
+        id: n.id, pt: n.pt, title: n.title, excerpt: (n.resumo || [])[0] || "Notícia de " + n.source + ".", source: n.source, sourceUrl: n.url,
         date: dataCurta(n.sortDate), sortDate: n.sortDate,
         section: !n.section || n.section === "Festivais" ? "Cinema" : n.section, category: n.section && n.section !== "Cinema" ? n.section : "Cinema Português",
         ptSub: n.section !== "Festivais" ? "" : /premi|oscar|goya|nomea/.test(semAcentos(n.title)) ? "Prémios" : "Festivais", readTime: "1 min", fig: "", img: /^https:\/\//.test(n.img) ? n.img : "", fotoPropria: /^https:\/\//.test(n.img), imgCredit: "Foto: " + (n.credito || n.source),
