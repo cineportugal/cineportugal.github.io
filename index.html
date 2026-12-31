@@ -1459,7 +1459,7 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
   .masthead.colado .mini-logo { visibility: visible; opacity: 1; }
 }
 
-/* ao fazer scroll, o logótipo encolhe e voa para a faixa ao ritmo do dedo (no telemóvel as palavras descem em escada antes de se alinharem); onde o browser não sabe, fica a troca */
+/* ao fazer scroll, o logótipo encolhe e voa para a faixa ao ritmo do dedo (no telemóvel as palavras descem em curva até ficarem numa linha); onde o browser não sabe, fica a troca */
 .viaja .brand-btn .marca { visibility: hidden; }
 .viaja .mini-logo { visibility: visible; opacity: 1; transition: none; }
 .viaja .mini-logo svg { transform-origin: 0 0; animation: voa 1ms linear both; animation-timeline: scroll(root); animation-range: 0 var(--dist); }
@@ -1467,6 +1467,12 @@ html[data-theme="dark"] .ico .i-sol, .menu-btn[aria-expanded="true"] .ico .i-x {
 @media (min-width: 721px) { .viaja .masthead-tools > * { animation: apaga 1ms linear both; animation-timeline: scroll(root); animation-range: 0 calc(var(--dist) * .6); } }
 @keyframes voa { from { transform: var(--de); } 50% { transform: var(--meio); } to { transform: none; } }
 @keyframes apaga { to { opacity: 0; } }
+@media (max-width: 720px) {
+  .viaja .mini-logo svg { animation-name: escada; }
+  .viaja .brand-sub { animation: sai 1ms ease-out both; animation-timeline: scroll(root); animation-range: 0 calc(var(--dist) * .38); }
+  @keyframes sai { to { opacity: 0; translate: 0 9px; } }
+  @keyframes escada { 0% { transform: var(--v0); } 12.5% { transform: var(--v1); } 25% { transform: var(--v2); } 37.5% { transform: var(--v3); } 50% { transform: var(--v4); } 62.5% { transform: var(--v5); } 75% { transform: var(--v6); } 87.5% { transform: var(--v7); } 100% { transform: none; } }
+}
 
 /* ==================== JOGAR: bilhete no início, filme do dia, Caderneta e "O que vejo hoje?" ==================== */
 .novo { margin-left: 5px; padding: 2px 4px; vertical-align: top; background: var(--vermelho); color: #fff; font: 700 8.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -5793,15 +5799,19 @@ function initScrollDynamics() {
     const cima = topo.getBoundingClientRect().top, dist = topo.offsetHeight - faixa;
     const grande = [...topo.querySelectorAll(".brand-btn .marca")].find(m => m.getClientRects().length);
     const pecas = [...mini.querySelectorAll("svg")].map((svg, i) => ({ svg, o: svg.getBoundingClientRect(), para: svg.firstElementChild.getBoundingClientRect(), de: grande.querySelector(i ? ".m-port" : ".m-cine").getBoundingClientRect() }));
-    const emEscada = grande.matches(".marca-quad"), meioCine = (pecas[0].de.top - pecas[0].para.top) / 2;
+    const emEscada = grande.matches(".marca-quad");
+    const suave = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); }, entre = (a, b, k) => a + (b - a) * k;
     pecas.forEach(({ svg, o, para, de }, i) => {
       const x = de.width / para.width, y = de.height / para.height;
       const no = (X, Y, sx, sy) => `translate(${X - o.left - sx * (para.left - o.left)}px, ${Y - o.top - sy * (para.top - o.top)}px) scale(${sx}, ${sy})`;
       svg.style.setProperty("--de", no(de.left, de.top, x, y));
-      // a meio, no telemóvel: já no tamanho final, o PORTUGAL uma linha abaixo do CINE, para não se atropelarem.
-      // No computador encolhe mais depressa do que desce, para não tocar no menu.
-      const abaixo = i ? pecas[0].para.top - para.top + pecas[0].para.height + 3 : 0;
-      svg.style.setProperty("--meio", emEscada ? no(para.left, para.top + meioCine + abaixo, 1, 1) : no((pecas[0].de.left + pecas[0].para.left) / 2 + (3 + x) / 4 * (para.left - pecas[0].para.left), (de.top + para.top) / 2, (3 + x) / 4, (3 + y) / 4));
+      // no telemóvel, um caminho curvo em 9 pontos: o tamanho e o lado chegam primeiro e o PORTUGAL só se chega ao CINE no fim, para não se atropelarem
+      if (emEscada) for (let k = 0, c = pecas[0]; k <= 8; k++) {
+        const t = k / 8, z = suave(t / .65), alto = entre(c.de.top, c.para.top, suave(t));
+        svg.style.setProperty(`--v${k}`, no(entre(de.left, para.left, z), i ? alto + entre(de.top - c.de.top, para.top - c.para.top, suave((t - .25) / .75)) : alto, entre(x, 1, z), entre(y, 1, z)));
+      }
+      // no computador encolhe mais depressa do que desce, para não tocar no menu
+      else svg.style.setProperty("--meio", no((pecas[0].de.left + pecas[0].para.left) / 2 + (3 + x) / 4 * (para.left - pecas[0].para.left), (de.top + para.top) / 2, (3 + x) / 4, (3 + y) / 4));
     });
     topo.querySelectorAll(".theme-toggle, .menu-btn").forEach(b => b.style.setProperty("--desce", `${dist + (faixa - b.offsetHeight) / 2 - (b.getBoundingClientRect().top - cima)}px`));
     topo.style.setProperty("--dist", `${dist}px`);
