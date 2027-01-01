@@ -9,7 +9,9 @@
    "Descobre aqui as 3 melhores séries estrangeiras com a participação de atores portugueses para ver na Netflix."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/alba-baptista-warrior-nun-1024x576.webp",
-  "sortDate": "2026-12-31"
+  "sortDate": "2026-12-31",
+  "pt": 1,
+  "contexto": "O artigo escolhe três séries internacionais da Netflix com atores portugueses: Narcos, com Pepe Rapazote como líder do Cartel de Cali, Warrior Nun, com Alba Baptista e Joaquim de Almeida, e White Lines, com Nuno Lopes e Paulo Pires. São produções estrangeiras, e a presença portuguesa está no elenco."
  },
  {
   "id": "auto-de7609d414",
@@ -21,7 +23,9 @@
    "\"Teorias da Conspiração\" é uma série que cruza os meandros da política com o jornalismo e estreia finalmente na RTP 2."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/goncalo-waddington-teorias-conspiracao-1024x576.webp",
-  "sortDate": "2026-12-31"
+  "sortDate": "2026-12-31",
+  "pt": 1,
+  "contexto": "A série, com 19 episódios, foi criada por Paulo Pena e Artur Ribeiro e realizada por Manuel Pureza. Foi emitida originalmente na RTP1 em 2019. Estreia na RTP2 a 4 de janeiro de 2027, às 15h00, com episódios semanais às segundas-feiras. No elenco estão Carla Maciel, como jornalista de investigação, Rúben Gomes, como inspetor da Polícia Judiciária, e Gonçalo Waddington, como advogado influente."
  },
  {
   "id": "auto-2fdb6d4e73",
@@ -33,7 +37,9 @@
    "O ano de 2027 abre com uma grande estreia na televisão portuguesa: \"First Date\", primeira obra realizada por Luís Filipe Borges."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/first-date-1024x576.webp",
-  "sortDate": "2026-12-31"
+  "sortDate": "2026-12-31",
+  "pt": 2,
+  "contexto": "\"First Date\" é uma curta-metragem de cerca de 15 minutos, de 2025, e uma comédia romântica nascida de um mal-entendido: um lisboeta diz a uma luso-americana que é açoriano e leva-a ao Pico. Tem Cristóvão Campos e Ana Lopes nos papéis principais, e o próprio Luís Filipe Borges surge como empregado de restaurante. Passa na RTP Açores a 1 de janeiro, às 23h15 locais (00h15 no continente), e fica também na RTP Play."
  },
  {
   "id": "auto-60d5b62507",
@@ -46,7 +52,9 @@
    "E agora já está disponível na televisão portuguesa."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/10/o-pecado-mora-em-cima-01-1024x576.webp",
-  "sortDate": "2026-12-31"
+  "sortDate": "2026-12-31",
+  "pt": 2,
+  "contexto": "\"O Pecado Mora Em Cima\" é uma comédia luso-brasileira sobre dois casais vizinhos, um português e um brasileiro, cujo jantar muda de rumo com uma proposta inesperada. Tem ainda Pedro Carvalho, Miguel Falabella e Marisa Orth no elenco. Segundo o ICA, fechou 2026 em quarto lugar entre os filmes portugueses estreados no ano. Está disponível para aluguer desde 31 de dezembro na Rakuten TV e nos videoclubes da MEO, Vodafone e NOS."
  },
  {
   "id": "auto-3438176819",
@@ -59,20 +67,9 @@
    "Descobre as 5 grandes apostas do mês na AMC, RTP2, AXN White, RTP1 e TVCine Emotion."
   ],
   "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/blood-of-my-blood-1024x576.webp",
-  "sortDate": "2026-12-31"
- },
- {
-  "id": "auto-5707fc97d7",
-  "title": "Nova série de Taylor Sheridan (Yellowstone) destrona Tulsa King e já é a mais vista da SkyShowtime",
-  "source": "Magazine.HD",
-  "url": "https://www.magazine-hd.com/apps/wp/serie-taylor-sheridan-yellowstone-destrona-tulsa-king-mais-vista-skyshowtime/",
-  "section": "Séries",
-  "resumo": [
-   "Taylor Sheridan voltou a surpreender com uma série que está a conquistar Portugal.",
-   "O fenómeno já tem novo rei, mas será que adivinhas qual?"
-  ],
-  "img": "https://www.magazine-hd.com/apps/wp/wp-content/uploads/2026/12/frisco-king-skyshowtime-1024x576.webp",
-  "sortDate": "2026-12-31"
+  "sortDate": "2026-12-31",
+  "pt": 1,
+  "contexto": "Das 27 estreias de janeiro na televisão portuguesa, o artigo destaca cinco: \"Tentação Irresistível\" na RTP2 (dia 1), \"The Kollective\" na AMC (dia 11), \"Projecto Global\" na RTP1 (dia 11), \"The Hunting Wives\" na TVCine Emotion (dia 14) e \"Outlander: Blood of My Blood\" na AXN White (dia 28). \"Projecto Global\" é a única portuguesa: passa-se na Lisboa dos anos 80 e segue uma jovem que se junta às FP-25."
  },
  {
   "id": "auto-e8cc1b5bd3",
@@ -214,7 +211,9 @@
    "Das 80 obras anunciadas, o festival Montanha apresenta 16 filmes produzidos nos Açores, e ainda 7 filmes de descendentes açorianos, uma produção portuguesa filmada na ilha do Pico, uma produção americana filmada em São Miguel e as primeiras imagens de novos trabalhos do próprio diretor artístico da MiratecArts, Terry Costa."
   ],
   "img": "https://www.cinema7arte.com/wp-content/uploads/2026/12/Ara-de-Rita-Bolieiro-13.a-edicao-do-Montanha-Pico-Festival-1024x576.jpg",
-  "sortDate": "2026-12-29"
+  "sortDate": "2026-12-29",
+  "pt": 2,
+  "contexto": "A 13.ª edição do Montanha Pico Festival decorre na ilha do Pico de 8 a 15 de janeiro de 2027, com sessões especiais entre 22 e 29 de janeiro. Abre com \"As Meninas Exemplares\", de João Botelho, e apresenta em antestreia \"Vindima\", de Luís Galvão Teles. O programa inclui o Encontro Audiovisual Açoriano e os Prémios Audiovisuais Açorianos, e o projeto vencedor do Prémio Curta Pico recebe até 10 000 euros para produção."
  },
  {
   "id": "auto-653a7e6bf6",
@@ -226,7 +225,9 @@
    "AS ILHAS PORTUGUESAS é uma iniciativa da AvistaVulcão/Barca13 e desenvolve-se em Lisboa em co-produção e co-programação com a Cinemateca Portuguesa e em articulação com uma rede de parceiros locais nos diferentes territórios insulares."
   ],
   "img": "https://www.cinema7arte.com/wp-content/uploads/2026/12/Ciclo-de-Cinema-Itinerante-AS-ILHAS-PORTUGUESAS.jpg",
-  "sortDate": "2026-12-29"
+  "sortDate": "2026-12-29",
+  "pt": 2,
+  "contexto": ""
  },
  {
   "id": "auto-4bb97cd55a",
